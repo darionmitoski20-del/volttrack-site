@@ -213,3 +213,35 @@ footer a:hover{color:#fff}
 .legal h1{font-size:44px}
 .legal h2{font-size:26px;margin:40px 0 12px}
 .legal p{font-size:17px;line-height:1.65;color:#374151;margin:0 0 14px}
+
+/* ===== Phone layout fixes ===== */
+@media (max-width:640px){
+  section{padding:64px 0}
+  .hero{padding:40px 0 56px}
+  .hero .wrap{gap:36px}
+  .hero h1{font-size:40px}
+  .hero .sub{font-size:17px}
+  .hero-form .btn{width:100%}
+  /* simple phone mock instead of the crowded laptop */
+  .mock{padding:0;display:flex;flex-direction:column;align-items:center}
+  .laptop,.base{display:none}
+  .badge{position:relative;left:auto;top:auto;margin:0 0 18px}
+  .phone{position:relative;right:auto;bottom:auto;width:172px;transform:scale(1.35);transform-origin:top center;margin-bottom:120px}
+  /* calculator rows: label on top, buttons below */
+  .row{flex-direction:column;align-items:stretch;gap:8px;padding:12px 14px}
+  .step{justify-content:space-between}
+  .result{padding:26px}
+  /* comparison table fits the screen */
+  .table-in{min-width:0}
+  .tr{grid-template-columns:1.7fr .75fr .75fr .75fr;font-size:13px}
+  .tr>div{padding:12px 6px}
+  .tr>div:first-child{padding-left:12px}
+  .tr:first-child{font-size:11px}
+  .tr:first-child>div:last-child{font-size:12px}
+  .big{padding:22px}
+  .ba strong{font-size:30px}
+  .mid{padding:22px}
+  .mid .btn{width:100%}
+  .plan,.plan.pro{padding:24px}
+  .form{padding:22px}
+}

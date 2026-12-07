@@ -93,7 +93,7 @@ const rowsC = [
   ['Set up in an afternoon', Y, N, Y],
 ];
 document.getElementById('compare').innerHTML =
-  '<div class="tr"><div></div><div>Time-tracking apps</div><div>Big construction software</div><div>VoltTrack</div></div>' +
+  '<div class="tr"><div></div><div>Time-tracking apps</div><div>Construction software</div><div>VoltTrack</div></div>' +
   rowsC.map(r => `<div class="tr"><div>${r[0]}</div><div>${r[1]}</div><div>${r[2]}</div><div>${r[3]}</div></div>`).join('');
 
 // ===== Counter + reveal on scroll =====
