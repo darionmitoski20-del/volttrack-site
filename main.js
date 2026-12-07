@@ -98,10 +98,10 @@ document.getElementById('compare').innerHTML =
 
 // ===== Counter + reveal on scroll =====
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const counter = document.getElementById('counter');
-if (counter && !reduce) {
+const counters = document.querySelectorAll('#counter, .m-counter');
+if (counters.length && !reduce) {
   const start = performance.now();
-  const tick = t => { const k = Math.min(1, (t - start) / 1800); counter.textContent = Math.round(857 * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
+  const tick = t => { const k = Math.min(1, (t - start) / 1800); const v = Math.round(857 * (1 - Math.pow(1 - k, 3))); counters.forEach(c => c.textContent = v); if (k < 1) requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
 }
 const io = 'IntersectionObserver' in window && !reduce ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 }) : null;

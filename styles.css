@@ -245,3 +245,28 @@ footer a:hover{color:#fff}
   .plan,.plan.pro{padding:24px}
   .form{padding:22px}
 }
+
+/* ===== Phone hero preview (replaces laptop/phone mockup) ===== */
+.mprev{display:none}
+@media (max-width:640px){
+  .mock{display:none}
+  .mprev{display:flex;flex-direction:column;gap:12px}
+  .mp-card{background:#152039;border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
+  .mp-ai{border-color:rgba(251,191,36,.45);background:linear-gradient(160deg,#1b2742,#152039)}
+  .mp-top{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:#c7cfdd;text-transform:uppercase;letter-spacing:.05em}
+  .mp-ico{width:30px;height:30px;border-radius:9px;background:#fbbf24;display:flex;align-items:center;justify-content:center}
+  .mp-num{font-family:'Space Grotesk',sans-serif;font-size:46px;font-weight:700;line-height:1;color:#fff;display:flex;align-items:baseline;gap:10px}
+  .mp-num small{font-family:'Inter',sans-serif;font-size:15px;font-weight:600;color:#c7cfdd}
+  .mp-num.sm{font-size:34px}
+  .mp-bars{display:flex;flex-direction:column;gap:8px}
+  .mp-bars span{position:relative;font-size:12px;font-weight:600;color:#e2e7f0;padding-top:12px}
+  .mp-bars span::before{content:'';position:absolute;left:0;right:0;top:0;height:6px;border-radius:99px;background:rgba(255,255,255,.1)}
+  .mp-bars span::after{content:'';position:absolute;left:0;top:0;height:6px;width:var(--w);border-radius:99px;background:#fbbf24}
+  .mp-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .mp-row .mp-top{font-size:11px}
+  .mp-btn{background:#fbbf24;color:#0d1526;font-weight:800;font-size:13px;text-align:center;padding:9px;border-radius:10px}
+  .mp-ev{font-size:12px;font-weight:600;padding:6px 8px;border-radius:8px;color:#0d1526}
+  .mp-ev.y{background:#fff3c4}.mp-ev.b{background:#dbe7ff}.mp-ev.g{background:#dcfce7}
+}
+
+.formmsg:empty{display:none}
