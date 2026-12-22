@@ -40,69 +40,27 @@ document.querySelectorAll('.lead-form').forEach(form => {
 });
 function show(el, text, cls) { if (!el) return; el.textContent = text; el.className = 'formmsg ' + cls; }
 
-// Plan buttons remember the chosen plan
-document.querySelectorAll('[data-plan]').forEach(a => a.addEventListener('click', () => {
-  const f = document.querySelector('#early-access input[name=plan]'); if (f) f.value = a.dataset.plan;
-}));
-
-// ===== Pricing toggle =====
-document.querySelectorAll('.toggle button').forEach(b => b.addEventListener('click', () => {
-  const yearly = b.dataset.bill === 'y';
-  document.querySelectorAll('.toggle button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-  document.querySelectorAll('[data-price]').forEach(p => {
-    const m = +p.dataset.price; p.textContent = '$' + (yearly ? Math.round(m * 10 / 12) : m);
-  });
-  document.querySelectorAll('.bill').forEach(x => x.textContent = yearly ? 'Billed yearly. You save 2 months.' : 'Billed monthly. Cancel anytime.');
-}));
-
-// ===== Savings calculator =====
-const calc = { hrsBid: 10, bids: 4, crew: 6, minDay: 20, rate: 60 };
-const defs = [
-  ['hrsBid', 'Hours counting devices per bid', 1, 0, 80, v => v + 'h'],
-  ['bids', 'Bids per month', 1, 0, 40, v => '' + v],
-  ['crew', 'Electricians on your crew', 1, 1, 100, v => '' + v],
-  ['minDay', 'Minutes a day each on paper hours & receipts', 5, 0, 120, v => v + 'm'],
-  ['rate', 'Average cost per hour', 5, 15, 250, v => '$' + v],
-];
-const rows = document.getElementById('calc-rows');
-defs.forEach(([k, label, step, min, max, fmt]) => {
-  const r = document.createElement('div'); r.className = 'row';
-  r.innerHTML = `<span>${label}</span><div class="step"><button type="button" aria-label="Less: ${label}">−</button><output></output><button type="button" aria-label="More: ${label}">+</button></div>`;
-  const [minus, plus] = r.querySelectorAll('button'); const out = r.querySelector('output');
-  const upd = d => { calc[k] = Math.min(max, Math.max(min, calc[k] + d)); out.textContent = fmt(calc[k]); total(); };
-  minus.onclick = () => upd(-step); plus.onclick = () => upd(step);
-  out.textContent = fmt(calc[k]); rows.appendChild(r);
+// Plan buttons fill the Plan field of the early access form
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-plan]');
+  const f = document.getElementById('f-plan');
+  if (a && f) f.value = a.dataset.plan;
 });
-function total() {
-  const h = calc.hrsBid * calc.bids + calc.crew * (calc.minDay / 60) * 5 * 4.3;
-  document.getElementById('calc-cost').textContent = '$' + Math.round(h * calc.rate).toLocaleString('en-US');
-  document.getElementById('calc-hours').textContent = Math.round(h) + ' hours';
-}
-total();
 
-// ===== Compare table =====
-const Y = '<svg aria-label="Yes" role="img" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
-const N = '<svg aria-label="No" role="img" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9aa6bd" stroke-width="2.4" stroke-linecap="round"><path d="M6 12h12"/></svg>';
-const rowsC = [
-  ['Made only for electrical contractors', N, N, Y],
-  ['AI counts devices from your plans', N, N, Y],
-  ['AI reads receipts, bid invites & punch lists', N, N, Y],
-  ['Conduit bending calculator for the crew', N, N, Y],
-  ['Hours, timesheets & payroll approval', Y, Y, Y],
-  ['One price per company, not per user', N, N, Y],
-  ['Set up in an afternoon', Y, N, Y],
-];
-document.getElementById('compare').innerHTML =
-  '<div class="tr"><div></div><div>Time-tracking apps</div><div>Construction software</div><div>VoltTrack</div></div>' +
-  rowsC.map(r => `<div class="tr"><div>${r[0]}</div><div>${r[1]}</div><div>${r[2]}</div><div>${r[3]}</div></div>`).join('');
+// ===== Design: feature tabs, savings calculator, pricing, mobile menu =====
+const $=s=>document.querySelector(s),features=[
+['AI Takeoffs','M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15M3 12H21M8 9V7H16V9M8 15V17H16V15','Count devices by room.','Upload your plans and review counts by floor, sheet or room. Ask a question about a specific device before you price the job.','Level 2 · Device count',['Receptacles|126','Light fixtures|84','Data outlets|32'],'242 devices'],
+['Time Tracking','M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M12 6V12L16 14','See hours before payroll.','Crews log time from their phones. Review weekly totals and spot who is approaching overtime.','Weekly hours',['Mike J.|38 h','Sam R.|32 h','Alex T.|36 h'],'106 crew hours'],
+['Job Sites','M2 21H22M5 21V3H15V21M15 9H20V21M8 7H11M8 11H11M8 15H11','Check progress from the office.','See completed installs, open punch items and upcoming inspections for each job site.','Riverside High School',['Installed devices|548 / 857','Open items|12','Rough-in inspection|Thu'],'64% installed'],
+['Materials','M12 2L22 7V17L12 22L2 17V7ZM2 7L12 12L22 7M12 12V22M7 4.5L17 9.5','Turn receipts into job costs.','Take a photo of a supply receipt. AI reads the line items and prices so you can track material costs by site.','Supply receipt',['EMT conduit|$124','Couplings|$36','Junction boxes|$48'],'Total $208'],
+['Bids & Reports','M5 2H15L20 7V22H5ZM14 2V8H20M9 13H16M9 17H14','Keep bid dates in sight.','Paste a bid invitation to capture the walkthrough and deadline. Owners can review the pipeline and export labor reports.','Bid calendar',['Oak Street Medical|Mon','Main Street Retail|Wed','Riverside High|Fri'],'3 bids due this week']]
+features.forEach(([name,path,h,p,title,rows,total],i)=>{
+let b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>'+name;$('.tabs').append(b)
+b.onclick=e=>{document.querySelectorAll('.tabs button').forEach(el=>el.setAttribute('aria-pressed',el===b));$('#category').textContent=name;$('#headline').textContent=h;$('#description').textContent=p;$('.sheet').innerHTML='<h3>'+title+'</h3>Demo project'+rows.map(r=>'<div>'+r.split('|')[0]+'<b>'+r.split('|')[1]+'</b></div>').join('')+'<strong>'+total+'</strong>';if(e)$('#features').scrollIntoView()};if(!i)b.onclick()})
+function compute(){let h=+$('#time').value,r=+$('#rate').value;$('#hours').value=h;$('#dollars').value='$'+r;$('#cost').textContent='$'+Math.round(h*r*4.3).toLocaleString('en-US')}
+$('#savings').oninput=compute;compute()
+let yearly=false
+function price(){ $('.cards').innerHTML=[['Starter',99,'Up to 10',6,30],['Pro',199,'Up to 25',15,100],['Business',399,'Unlimited',40,'Unlimited']].map(([n,c,w,a,q])=>'<article><h3>'+n+'</h3><p><b>$'+(yearly?10*c:c)+'</b> / '+(yearly?'year':'month')+'</p>'+w+' workers<p>'+a+' plan readings per month<br>'+q+' questions about plans</p><a class="btn access" href="#early-access" data-plan="'+n+'">Get early access</a></article>').join('')}
+price();$('#annual').onclick=function(){yearly=!yearly;this.setAttribute('aria-pressed',yearly);this.textContent=yearly?'Switch to monthly':'Bill yearly · 2 months free';price()}
+$('.menu').onclick=()=>$('.menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'));$('nav').onclick=()=>{$('nav').classList.remove('open');$('.menu').setAttribute('aria-expanded',false)}
 
-// ===== Counter + reveal on scroll =====
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const counters = document.querySelectorAll('#counter, .m-counter');
-if (counters.length && !reduce) {
-  const start = performance.now();
-  const tick = t => { const k = Math.min(1, (t - start) / 1800); const v = Math.round(857 * (1 - Math.pow(1 - k, 3))); counters.forEach(c => c.textContent = v); if (k < 1) requestAnimationFrame(tick); };
-  requestAnimationFrame(tick);
-}
-const io = 'IntersectionObserver' in window && !reduce ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 }) : null;
-document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));

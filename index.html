@@ -3,336 +3,64 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VoltTrack: The AI app for electrical contractors</title>
+<title>VoltTrack | Software for electrical contractors</title>
 <meta name="description" content="AI counts every device on your electrical plans. Crew hours from the phone, receipts scanned by AI, bids, inspections and team chat in one app. Built for electrical contractors.">
 <meta property="og:title" content="VoltTrack: The AI app for electrical contractors">
 <meta property="og:description" content="Stop counting plans by hand. AI does the takeoff, your crew logs hours from their phones. Get early access and 50% off your first month.">
 <meta property="og:image" content="assets/og-image.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#101113">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/hero.jpg">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-<header class="nav">
-  <div class="wrap">
-    <a href="#top" class="logo"><i><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#0d1526"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></i>VoltTrack</a>
-    <nav class="nav-links" aria-label="Main">
-      <a href="#ai" class="ai">AI tools</a>
-      <a href="#video">Demo video</a>
-      <a href="#calculator">Savings</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#faq">FAQ</a>
-      <a href="#early-access" class="btn btn-y">Get early access</a>
-    </nav>
-  </div>
-</header>
+<header class="wrap"><a class="brand" href="#top"><i class="bolt"></i>VoltTrack</a><nav aria-label="Main"><a href="#features">Features</a><a href="#video">Demo video</a><a href="#savings">Savings calculator</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav><a class="btn access" href="#early-access">Get early access</a><button class="menu" aria-label="Menu" aria-expanded="false">☰</button></header>
 
 <main id="top">
-<!-- HERO -->
-<section class="hero">
-  <div class="wrap">
-    <div class="hero-copy reveal">
-      <span class="pill">For electrical contractors</span>
-      <h1>Stop counting plans at night. <span class="y">Let AI do the takeoff.</span></h1>
-      <p class="sub">VoltTrack is the app that runs your electrical company. AI counts every device on your drawings. Your crew logs hours from their phones. You see every job, every dollar and every deadline in one place.</p>
-      <ul class="ticks">
-        <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Full device takeoff in minutes, not weekends</li>
-        <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>No more paper timesheets or lost receipts</li>
-        <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Never miss a bid date or an inspection again</li>
-      </ul>
-      <form class="hero-form lead-form" data-source="hero" novalidate>
-        <label for="hero-email" class="sr">Work email</label>
-        <input id="hero-email" name="email" type="email" placeholder="Your work email" autocomplete="email" required>
-        <button type="submit" class="btn btn-y">Get early access</button>
-        <input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
-      </form>
-      <p class="formmsg" role="status" aria-live="polite"></p>
-      <div class="hero-links">
-        <a href="#video" class="watch"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#fbbf24"><path d="M8 5v14l11-7z"/></svg>Watch it in 60 seconds</a>
-      </div>
-      <p class="note">Early access: first month 50% off. No credit card needed. Built inside a real electrical contracting company.</p>
-    </div>
+<div class="hero"><div class="wrap copy"><small>Built for electrical contractors</small><h1>Every job.<br><em>Under control.</em></h1><p>Count devices on your plans with AI, track crew hours, and see what each job costs in one place.</p><div class="row"><a class="btn access" href="#early-access">Get early access</a><a class="btn ghost" href="https://darionmitoski20-del.github.io/volttrack-demo/app"><i class="play"></i>Try live demo</a></div><div class="note"><b>✓</b>50% off your first month &nbsp; · &nbsp; No credit card required</div></div></div>
 
-    <div class="mprev" aria-hidden="true">
-      <div class="mphone">
-        <div class="mphone-notch"></div>
-        <div class="mphone-screen">
-          <div class="mps-head"><span class="mps-logo"><svg width="14" height="14" viewBox="0 0 24 24" fill="#0d1526"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></span><b>VoltTrack</b><span class="mps-av">MJ</span></div>
-          <div class="mps-hi">Hi Mike 👋<small>Riverside High School</small></div>
-          <div class="mps-today"><div><small>TODAY</small><b>7.5h</b></div><span>+ Add hours</span></div>
-          <div class="mps-card">
-            <div class="mps-row"><small>AI PLAN READER</small><em>Level 2</em></div>
-            <div class="mps-big"><span class="m-counter">857</span> devices</div>
-            <div class="mps-bar"><i style="width:64%"></i></div>
-            <div class="mps-row"><span>548 done</span><span>64%</span></div>
-          </div>
-          <div class="mps-list">
-            <div><span class="d g"></span>Classroom 202 receptacles<b>Done</b></div>
-            <div><span class="d y"></span>Corridor fixtures<b class="o">In progress</b></div>
-            <div><span class="d b"></span>Rough-in inspection<b class="n">Thu</b></div>
-          </div>
-        </div>
-      </div>
-    </div>
+<div id="features"><div class="wrap tabs" role="group" aria-label="Features"></div></div>
+<section class="wrap section split" id="example"><div><small id="category"></small><h2 id="headline"></h2><p id="description"></p><a href="https://darionmitoski20-del.github.io/volttrack-demo/app"><em>Explore the demo</em></a></div><div class="sheet" aria-live="polite"></div></section>
 
-    <div class="mock reveal" aria-hidden="true">
-      <div class="badge"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg></i><span><small style="display:block;font-size:12px;color:#5b6478;font-weight:600">AI Plan Reader</small><b><span id="counter">857</span> devices counted</b></span></div>
-      <div class="laptop"><div class="screen">
-        <div class="bar"><b style="font-size:12px">VoltTrack</b><span style="display:flex;gap:6px"><span class="chip y">Scan receipt</span><span class="chip">New bid</span><span class="chip">Job site</span></span></div>
-        <div style="padding:14px;display:flex;flex-direction:column;gap:10px">
-          <b style="font-family:'Space Grotesk',sans-serif;font-size:15px">Hi, here is your company today</b>
-          <div class="stats4">
-            <div class="stat"><small>Hours this week</small><b>312h</b><small style="color:#15803d">+18h vs last week</small></div>
-            <div class="stat"><small>Cost this week</small><b>$21,480</b><small>labor + material</small></div>
-            <div class="stat"><small>Job sites</small><b>6</b><small>4 active</small></div>
-            <div class="stat"><small>Open punch items</small><b>23</b><small style="color:#b45309">3 job sites</small></div>
-          </div>
-          <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:8px;font-size:10px">
-            <div class="stat"><b style="font-size:11px">Job sites</b>
-              <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:4px;margin-top:6px;color:#5b6478"><span>Site</span><span>Crew</span><span>Hours</span></div>
-              <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:4px;border-top:1px solid #eef1f6;padding-top:4px;margin-top:4px"><b>Riverside High School</b><span>5</span><span>142h</span></div>
-              <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:4px;border-top:1px solid #eef1f6;padding-top:4px;margin-top:4px"><b>Oak Street Medical</b><span>3</span><span>96h</span></div>
-              <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:4px;border-top:1px solid #eef1f6;padding-top:4px;margin-top:4px"><b>Main Street Retail</b><span>2</span><span>74h</span></div>
-            </div>
-            <div class="stat"><b style="font-size:11px">This week</b>
-              <div style="background:#fff6dc;border-radius:5px;padding:4px 6px;margin-top:6px">Tue · Bid due</div>
-              <div style="background:#e8efff;border-radius:5px;padding:4px 6px;margin-top:4px">Wed · Walkthrough</div>
-              <div style="background:#e7f6ec;border-radius:5px;padding:4px 6px;margin-top:4px">Thu · Rough-in inspection</div>
-            </div>
-          </div>
-        </div>
-      </div></div>
-      <div class="base"></div>
-      <div class="phone"><div class="in">
-        <small style="font-size:10px;color:#5b6478">Today</small>
-        <b style="font-family:'Space Grotesk',sans-serif;font-size:22px">7.5h</b>
-        <div style="background:#fbbf24;border-radius:9px;padding:8px;text-align:center;font-weight:700;font-size:11px">+ Add hours</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:9px"><div class="stat" style="padding:6px">This week<br><b style="font-size:12px">32.5h</b></div><div class="stat" style="padding:6px">This month<br><b style="font-size:12px">118h</b></div></div>
-        <div style="background:#fff6dc;border-radius:7px;padding:6px;font-size:9px;font-weight:600">Timesheet ready to submit</div>
-      </div></div>
+<section id="video"><div class="wrap section split"><div><small>See it work</small><h2>VoltTrack in 60 seconds.</h2><p>AI reads the plans, the crew logs hours from the field, and you see everything in one place.</p><div class="row"><a class="btn access" href="#early-access">Get early access</a><a class="btn ghost" href="https://darionmitoski20-del.github.io/volttrack-demo/app"><i class="play"></i>Try live demo</a></div></div><div class="video-box"><video src="assets/voltTrack-demo.mp4" poster="assets/video-poster.jpg" controls playsinline preload="none" aria-label="VoltTrack 60-second demo video"></video></div></div></section>
+
+<section id="savings"><div class="wrap split section"><div><h2>What does paperwork cost you?</h2><label for="time">Office hours per week <output id="hours" for="time"></output></label><input type="range" min="1" max="60" value="8" id="time"><label for="rate">Hourly cost <output id="dollars" for="rate"></output></label><input type="range" min="10" max="200" step="5" value="55" id="rate"></div><div aria-live="polite"><b id="cost"></b><h3>Estimated monthly cost</h3><br>Based on 4.3 weeks per month. Actual savings depend on how many hours you save.</div></div></section>
+
+<section class="wrap section" id="pricing"><small>Pricing</small><div class="row"><h2>One price per company.</h2><button id="annual" aria-pressed="false">Bill yearly · 2 months free</button></div><div class="cards"></div></section>
+
+<section class="wrap section split" id="early-access">
+  <div><small>Early access</small><h2>Your next takeoff could take <em>minutes.</em></h2><p>Let AI do the office work. Get your weekends back.</p>
+    <ul class="ticks"><li>First month 50% off</li><li>We help you set up your first job site</li><li>No credit card to join</li></ul></div>
+  <form class="form lead-form" data-source="early-access-form" novalidate>
+    <h3>Save my spot</h3>
+    <label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required placeholder="Mike Johnson">
+    <label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" required placeholder="mike@company.com">
+    <div class="two">
+      <div><label for="f-company">Company</label><input id="f-company" name="company" type="text" autocomplete="organization" placeholder="Johnson Electric LLC"></div>
+      <div><label for="f-phone">Phone (optional)</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="(201) 555-0123"></div>
     </div>
-  </div>
+    <label for="f-crew">How many electricians?</label>
+    <select id="f-crew" name="crew"><option value="">Choose</option><option>1–5</option><option>6–20</option><option>21–50</option><option>50+</option></select>
+    <label for="f-plan">Plan</label>
+    <select id="f-plan" name="plan"><option value="">Not sure yet</option><option>Starter</option><option>Pro</option><option>Business</option></select>
+    <input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
+    <button type="submit" class="btn">Get early access</button>
+    <p class="formmsg" role="status" aria-live="polite"></p>
+  </form>
 </section>
 
-<div class="offer">
-  <div class="wrap"><span class="tag">Early access</span><span><b>Join now:</b> first month <b>50% off</b> when we launch.</span><a href="#early-access">Save my spot</a></div>
-</div>
-
-<!-- PROBLEM -->
-<section class="soft">
-  <div class="wrap">
-    <div class="head reveal"><span class="eyebrow">Sound familiar?</span><h2 class="h2">You became an electrician to build, not to do paperwork.</h2></div>
-    <div class="grid-f">
-      <div class="feat reveal"><h3>Weekends lost to takeoffs</h3><p>Highlighters, sheet after sheet, and one missed device still costs you on the bid.</p></div>
-      <div class="feat reveal"><h3>Chasing hours every Friday</h3><p>Texts, calls and paper timesheets just to run payroll.</p></div>
-      <div class="feat reveal"><h3>Receipts that disappear</h3><p>Supply-house slips in the truck. Material you paid for but never billed.</p></div>
-      <div class="feat reveal"><h3>"Where are we on that job?"</h3><p>You drive to the site or call the foreman to find out what's done.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- VIDEO -->
-<section id="video" class="dark">
-  <div class="wrap">
-    <div class="head center reveal"><span class="eyebrow">See it work</span><h2 class="h2">VoltTrack in 60 seconds.</h2><p class="lead">AI reads the plans, the crew logs hours from the field, and you see everything in one place.</p></div>
-    <div class="video-box reveal"><video src="assets/voltTrack-demo.mp4" poster="assets/video-poster.jpg" controls playsinline preload="none" aria-label="VoltTrack 60-second demo video"></video></div>
-    <div class="center-btn"><a href="#early-access" class="btn btn-y">Get early access</a></div>
-  </div>
-</section>
-
-<!-- AI -->
-<section id="ai" class="dark">
-  <div class="wrap">
-    <div class="head reveal"><span class="eyebrow">Powered by AI</span><h2 class="h2">7 AI tools that do your office work for you.</h2><p class="lead">VoltTrack reads your plans, receipts, bid invites and punch lists, so you don't have to type them in.</p></div>
-    <div class="big reveal">
-      <div style="display:flex;flex-direction:column;gap:14px">
-        <span class="tagy">1 · AI Plan Reader</span>
-        <h3>Upload the drawings. Get the full device takeoff.</h3>
-        <p style="color:#c7cfdd;font-size:16px">AI reads every sheet and every floor: power, lighting, low voltage and fire alarm. Receptacles, fixtures, data, speakers, WAPs. Counted by sheet, floor and room.</p>
-      </div>
-      <div class="ba"><div><small>Before</small><p style="margin-top:8px;color:#e2e7f0">A whole weekend with a highlighter.</p></div><div class="after"><small>After</small><strong>857</strong><p style="color:#e2e7f0">devices counted in minutes</p></div></div>
-    </div>
-    <div class="grid3">
-      <div class="aic reveal"><span>2 · Ask AI about the plan</span><h3>Ask the drawings in plain English.</h3><div class="chat"><div class="q">How many GFCIs on Level 2?</div><div class="a">AI answers from your plans, room by room.</div></div></div>
-      <div class="aic reveal"><span>3 · AI Receipt Scanner</span><h3>Snap the receipt. Materials are logged.</h3><p>AI adds every item and price to the job. No more lost slips.</p></div>
-      <div class="aic reveal"><span>4 · AI Bid Invitation reader</span><h3>Paste the GC's email. The bid fills itself.</h3><p>GC, due date and walkthrough go straight to your calendar.</p></div>
-      <div class="aic reveal"><span>5 · AI Punch List reader</span><h3>From PDF to pins on the plan.</h3><p>Your crew sees every punch item where it is.</p></div>
-      <div class="aic reveal"><span>6 · AI Conduit Bender</span><h3>Describe the bend. Get the marks.</h3><p>Type it, say it or send a photo. EMT 1/2" to 1-1/4".</p></div>
-      <div class="aic reveal"><span>7 · Choose your AI model</span><h3>You pick the AI.</h3><p>The owner chooses which AI model the company uses.</p></div>
-    </div>
-    <div class="mid reveal"><div><h3>Want AI to count your next plan set?</h3><p>Join early access. First month 50% off.</p></div><a class="btn btn-dark" href="#early-access">Get early access</a></div>
-  </div>
-</section>
-
-<!-- CALCULATOR -->
-<section id="calculator">
-  <div class="wrap calc">
-    <div class="reveal">
-      <span class="eyebrow">Do the math</span>
-      <h2 class="h2" style="margin-top:12px">What is office work costing you every month?</h2>
-      <p class="lead" style="margin-top:12px">Put in your own numbers.</p>
-      <div class="rows" id="calc-rows"></div>
-    </div>
-    <div class="result reveal" aria-live="polite">
-      <div style="color:#c7cfdd">Office work is costing you about</div>
-      <div class="big-num" id="calc-cost">$0</div>
-      <div style="font-size:17px;color:#e2e7f0">every month. That is <b style="color:#fff" id="calc-hours">0 hours</b> of counting and paperwork.</div>
-      <hr>
-      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><span style="color:#c7cfdd">VoltTrack Pro</span><b style="font-family:'Space Grotesk',sans-serif;font-size:28px">$199/mo</b></div>
-      <a href="#early-access" class="btn btn-y">Get my time back</a>
-      <p style="font-size:13px;color:#9aa6bd">Estimate from the numbers you entered. 4.3 weeks per month.</p>
-    </div>
-  </div>
-</section>
-
-<!-- COMPARE -->
-<section class="soft">
-  <div class="wrap" style="max-width:1000px">
-    <div class="head center reveal"><span class="eyebrow">Why VoltTrack</span><h2 class="h2">Other apps track time. VoltTrack runs your electrical work.</h2></div>
-    <div class="table reveal"><div class="table-in" id="compare"></div></div>
-    <p class="small-note">Typical features of general time-tracking apps and large construction platforms. Check each product for details.</p>
-  </div>
-</section>
-
-<!-- FEATURES -->
-<section id="features">
-  <div class="wrap">
-    <div class="head reveal"><span class="eyebrow">Everything else</span><h2 class="h2">The rest of the office, in the same app.</h2></div>
-    <div class="grid-f">
-      <div class="feat reveal"><h3>Live hours</h3><p>Who is near 40h this week, updated every minute.</p></div>
-      <div class="feat reveal"><h3>Timesheets &amp; payroll</h3><p>Approve weekly hours in one click.</p></div>
-      <div class="feat reveal"><h3>Bids</h3><p>Invited to Won or Lost. Only the owner sees them.</p></div>
-      <div class="feat reveal"><h3>Inspections</h3><p>Rough-in, above ceiling. Passed, failed or partial.</p></div>
-      <div class="feat reveal"><h3>Materials</h3><p>Supplies and cost for each job site.</p></div>
-      <div class="feat reveal"><h3>Panels</h3><p>Tap a breaker, write what it feeds.</p></div>
-      <div class="feat reveal"><h3>Reports</h3><p>Overtime and labor cost. PDF and CSV.</p></div>
-      <div class="feat reveal"><h3>Team chat</h3><p>Talk to your crew inside the app.</p></div>
-      <div class="feat reveal"><h3>Backups</h3><p>Automatic monthly backups to download.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- STEPS -->
-<section class="steps">
-  <div class="wrap">
-    <div class="head center reveal"><h2 class="h2">Up and running in one afternoon.</h2></div>
-    <ol>
-      <li class="reveal"><span class="n">1</span><h3>Add your company and job sites</h3><p>Logo, timezone and addresses.</p></li>
-      <li class="reveal"><span class="n">2</span><h3>Invite your crew</h3><p>They open it on their phone and add hours.</p></li>
-      <li class="reveal"><span class="n">3</span><h3>Upload plans and track</h3><p>AI counts the devices. Your crew marks them done.</p></li>
-    </ol>
-  </div>
-</section>
-
-<!-- PRICING -->
-<section id="pricing">
-  <div class="wrap">
-    <div class="head center reveal">
-      <span class="eyebrow">Pricing</span>
-      <h2 class="h2">Simple pricing. One price per company.</h2>
-      <p class="lead">Not per user. Every plan has AI. Early access members get their first month 50% off.</p>
-      <div class="toggle" role="group" aria-label="Billing period"><button type="button" data-bill="m" aria-pressed="true">Monthly</button><button type="button" data-bill="y" aria-pressed="false">Yearly · 2 months free</button></div>
-    </div>
-    <div class="plans">
-      <div class="plan reveal">
-        <div><h3>Starter</h3><p class="desc">For small shops getting started.</p></div>
-        <div class="price"><b data-price="99">$99</b><span>/ month</span></div>
-        <div class="bill">Billed monthly. Cancel anytime.</div>
-        <div class="launch">Early access: first month $49.50</div>
-        <a href="#early-access" class="btn btn-outline" data-plan="Starter">Get early access</a>
-        <ul>
-          <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Up to <b>10</b> workers</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>6</b> AI plan readings / month</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>30</b> questions about your plans</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Hours, timesheets, panels, punch lists, receipts, bids, inspections &amp; pipe bender</span></li>
-        </ul>
-      </div>
-      <div class="plan pro reveal">
-        <span class="pop">Most popular</span>
-        <div><h3>Pro</h3><p class="desc">For contractors who bid and build every week.</p></div>
-        <div class="price"><b data-price="199">$199</b><span>/ month</span></div>
-        <div class="bill">Billed monthly. Cancel anytime.</div>
-        <div class="launch">Early access: first month $99.50</div>
-        <a href="#early-access" class="btn btn-y" data-plan="Pro">Get early access</a>
-        <ul>
-          <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Up to <b>25</b> workers</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>15</b> AI plan readings / month</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>100</b> questions about your plans</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Hours, timesheets, panels, punch lists, receipts, bids, inspections &amp; pipe bender</span></li>
-        </ul>
-      </div>
-      <div class="plan reveal">
-        <div><h3>Business</h3><p class="desc">For bigger shops with several crews.</p></div>
-        <div class="price"><b data-price="399">$399</b><span>/ month</span></div>
-        <div class="bill">Billed monthly. Cancel anytime.</div>
-        <div class="launch">Early access: first month $199.50</div>
-        <a href="#early-access" class="btn btn-outline" data-plan="Business">Get early access</a>
-        <ul>
-          <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Unlimited</b> workers</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>40</b> AI plan readings / month</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Unlimited</b> questions about your plans</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Hours, timesheets, panels, punch lists, receipts, bids, inspections &amp; pipe bender</span></li>
-        </ul>
-      </div>
-    </div>
-    <div class="trust">
-      <span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>No credit card to join</span>
-      <span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>No long contracts, cancel anytime</span>
-      <span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Your data backed up every month</span>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section id="faq" class="soft">
-  <div class="wrap">
-    <div class="head center reveal"><h2 class="h2">Questions contractors ask</h2></div>
-    <div class="faq">
-      <details open><summary>Does it work on a phone?</summary><p>Yes. VoltTrack runs in the browser on desktop and phone. The crew side is built for the phone, so they log hours and mark devices from the job site.</p></details>
-      <details><summary>What is early access?</summary><p>Leave your email and we contact you when your account is ready. Early access members get their first month 50% off. No credit card to join.</p></details>
-      <details><summary>Is my data safe? Are there backups?</summary><p>VoltTrack makes automatic monthly backups of your company data. You can download them any time from Settings.</p></details>
-      <details><summary>Which AI does it use?</summary><p>You choose. The owner picks which AI model VoltTrack uses for plans, receipts, bids, punch lists and the conduit bender.</p></details>
-      <details><summary>Who can see my bids?</summary><p>Only the owner. Employees never see amounts, GCs or your pipeline.</p></details>
-    </div>
-  </div>
-</section>
-
-<!-- FINAL -->
-<section id="early-access" class="dark final">
-  <div class="wrap">
-    <div class="reveal" style="display:flex;flex-direction:column;gap:18px">
-      <span class="eyebrow">Early access</span>
-      <h2>Your next takeoff could take minutes.</h2>
-      <p class="lead">Let AI do the office work. Get your weekends back.</p>
-      <ul class="ticks">
-        <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>First month 50% off</li>
-        <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>We help you set up your first job site</li>
-        <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>No credit card to join</li>
-      </ul>
-    </div>
-    <form class="form lead-form reveal" data-source="early-access-form" novalidate>
-      <h3>Save my spot</h3>
-      <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required placeholder="Mike Johnson"></div>
-      <div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" required placeholder="mike@company.com"></div>
-      <div class="two">
-        <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" type="text" autocomplete="organization" placeholder="Johnson Electric LLC"></div>
-        <div class="field"><label for="f-phone">Phone (optional)</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="(201) 555-0123"></div>
-      </div>
-      <div class="field"><label for="f-crew">How many electricians?</label>
-        <select id="f-crew" name="crew"><option value="">Choose</option><option>1–5</option><option>6–20</option><option>21–50</option><option>50+</option></select></div>
-      <input type="hidden" name="plan" value="">
-      <input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
-      <button type="submit" class="btn btn-y">Get early access</button>
-      <p class="formmsg" role="status" aria-live="polite"></p>
-    </form>
-  </div>
-</section>
+<section class="wrap section split" id="faq"><h2>Common questions</h2><div>
+<details><summary>Can my crew use a phone?</summary><p>Yes. Open VoltTrack in a mobile browser to log hours and mark installed devices on site.</p></details>
+<details><summary>Who can see bid amounts?</summary><p>Only the owner can access bid amounts, contractor details and the bid pipeline.</p></details>
+<details><summary>How do I join early access?</summary><p>Fill in the early access form on this page. The team will contact you when your account is ready. Your first month is half price.</p><a class="btn access" href="#early-access">Get early access</a></details>
+<details><summary>Can I download a backup?</summary><p>VoltTrack creates a monthly backup. Download it from Settings.</p></details>
+<details><summary>Which AI does it use?</summary><p>You choose. The owner picks which AI model VoltTrack uses for plans, receipts, bids, punch lists and the conduit bender.</p></details>
+</div></section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <a href="#top" class="logo" style="font-size:18px"><i style="width:30px;height:30px;border-radius:8px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="#0d1526"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></i>VoltTrack</a>
-    <nav aria-label="Footer"><a href="#ai">AI tools</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></nav>
-    <p style="font-size:13px;width:100%;margin:0">© 2026 VoltTrack. All rights reserved.</p>
-  </div>
-</footer>
-
+<footer class="wrap"><a class="brand" href="#top"><i class="bolt"></i>VoltTrack</a><div class="foot-links"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></div><span>© 2026 VoltTrack</span></footer>
 <script src="main.js"></script>
 </body>
 </html>
