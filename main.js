@@ -29,6 +29,22 @@ document.querySelectorAll('.lead-form').forEach(form => {
     payload._replyto = payload.email;
     payload._template = 'table';
     payload._captcha = 'false';
+    // Thank-you email that goes to the person who filled in the form.
+    const first = (payload.name || '').split(' ')[0];
+    payload._autoresponse = [
+      `Hi${first ? ' ' + first : ''},`,
+      '',
+      "Thanks for joining VoltTrack early access. You're on the list!",
+      '',
+      "We'll email you as soon as your account is ready. As an early access member, your first month is 50% off, and no credit card is needed to join.",
+      '',
+      'While you wait, try the live demo: https://darionmitoski20-del.github.io/volttrack-demo/',
+      '',
+      'Questions, or want a quick walkthrough for your crew? Just reply to this email.',
+      '',
+      'The VoltTrack team',
+      LEAD_EMAIL,
+    ].join('\n');
     try {
       const res = await fetch(FORM_URL, {
         method: 'POST',
