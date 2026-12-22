@@ -1,8 +1,10 @@
 // ===== SETTINGS =====
-// Paste your Google Apps Script web app URL here (see SETUP.md).
-const SHEET_URL = '';
+// Early access sign-ups are emailed to this address through FormSubmit (formsubmit.co).
+// The first sign-up sends an activation email to this address: click "Activate Form" once.
+const LEAD_EMAIL = 'contact@volttracking.app';
+const FORM_URL = 'https://formsubmit.co/ajax/' + LEAD_EMAIL;
 
-// ===== Lead forms -> Google Sheet =====
+// ===== Lead forms -> email =====
 document.querySelectorAll('.lead-form').forEach(form => {
   form.addEventListener('submit', async e => {
     e.preventDefault();
@@ -19,19 +21,28 @@ document.querySelectorAll('.lead-form').forEach(form => {
     if (nameField && !nameField.value.trim()) { show(msg, 'Please enter your name.', 'err'); nameField.focus(); return; }
     const btn = form.querySelector('button[type=submit]');
     btn.disabled = true; const label = btn.textContent; btn.textContent = 'Sending...';
-    const body = new URLSearchParams();
-    ['name', 'email', 'company', 'phone', 'crew', 'plan'].forEach(k => body.append(k, (data.get(k) || '').toString().trim()));
-    body.append('source', form.dataset.source || '');
-    body.append('page', location.href);
+    const payload = {};
+    ['name', 'email', 'company', 'phone', 'crew', 'plan'].forEach(k => payload[k] = (data.get(k) || '').toString().trim());
+    payload.source = form.dataset.source || '';
+    payload.page = location.href;
+    payload._subject = 'New VoltTrack early access: ' + (payload.name || payload.email);
+    payload._replyto = payload.email;
+    payload._template = 'table';
+    payload._captcha = 'false';
     try {
-      if (!SHEET_URL) throw new Error('Form is not connected yet');
-      await fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', body });
+      const res = await fetch(FORM_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || 'HTTP ' + res.status);
       form.reset();
       show(msg, "You're on the list! We'll email you soon with your early access.", 'ok');
       if (window.gtag) gtag('event', 'generate_lead');
       if (window.fbq) fbq('track', 'Lead');
     } catch (err) {
-      show(msg, 'Something went wrong. Please try again or email us.', 'err');
+      show(msg, 'Something went wrong. Please try again or email us at ' + LEAD_EMAIL + '.', 'err');
       console.error(err);
     } finally {
       btn.disabled = false; btn.textContent = label;
