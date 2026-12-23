@@ -1,71 +1,65 @@
 // ===== SETTINGS =====
 // Early access sign-ups are emailed to this address through FormSubmit (formsubmit.co).
-// The first sign-up sends an activation email to this address: click "Activate Form" once.
+// The form posts normally (not in the background) so FormSubmit can also send the
+// thank-you email to the person who signed up. FormSubmit shows a quick "I'm not a robot"
+// step, then sends the visitor back here with ?joined=1.
 const LEAD_EMAIL = 'contact@volttracking.app';
-const FORM_URL = 'https://formsubmit.co/ajax/' + LEAD_EMAIL;
 
-// ===== Lead forms -> email =====
+const THANK_YOU = first => [
+  `Hi${first ? ' ' + first : ''},`,
+  '',
+  "Thanks for joining VoltTrack early access. You're on the list!",
+  '',
+  "We'll email you as soon as your account is ready. As an early access member, your first month is 50% off, and no credit card is needed to join.",
+  '',
+  'While you wait, try the live demo: https://darionmitoski20-del.github.io/volttrack-demo/',
+  '',
+  'Questions, or want a quick walkthrough for your crew? Just reply to this email.',
+  '',
+  'The VoltTrack team',
+  LEAD_EMAIL,
+].join('\n');
+
 document.querySelectorAll('.lead-form').forEach(form => {
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    const msg = form.parentElement.querySelector('.formmsg') || form.querySelector('.formmsg');
+  form.addEventListener('submit', e => {
+    const msg = form.querySelector('.formmsg');
     const data = new FormData(form);
-    if (data.get('website')) return; // bot trap
+    if (data.get('_honey')) { e.preventDefault(); return; } // bot trap
     const email = (data.get('email') || '').trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      e.preventDefault();
       show(msg, 'Please enter a valid email.', 'err');
       form.querySelector('[name=email]').focus();
       return;
     }
     const nameField = form.querySelector('[name=name]');
-    if (nameField && !nameField.value.trim()) { show(msg, 'Please enter your name.', 'err'); nameField.focus(); return; }
+    if (nameField && !nameField.value.trim()) { e.preventDefault(); show(msg, 'Please enter your name.', 'err'); nameField.focus(); return; }
+    const name = nameField ? nameField.value.trim() : '';
+    form.querySelector('[name=_autoresponse]').value = THANK_YOU(name.split(' ')[0]);
+    form.querySelector('[name=_subject]').value = 'New VoltTrack early access: ' + (name || email);
     const btn = form.querySelector('button[type=submit]');
-    btn.disabled = true; const label = btn.textContent; btn.textContent = 'Sending...';
-    const payload = {};
-    ['name', 'email', 'company', 'phone', 'crew', 'plan'].forEach(k => payload[k] = (data.get(k) || '').toString().trim());
-    payload.source = form.dataset.source || '';
-    payload.page = location.href;
-    payload._subject = 'New VoltTrack early access: ' + (payload.name || payload.email);
-    payload._replyto = payload.email;
-    payload._template = 'table';
-    payload._captcha = 'false';
-    // Thank-you email that goes to the person who filled in the form.
-    const first = (payload.name || '').split(' ')[0];
-    payload._autoresponse = [
-      `Hi${first ? ' ' + first : ''},`,
-      '',
-      "Thanks for joining VoltTrack early access. You're on the list!",
-      '',
-      "We'll email you as soon as your account is ready. As an early access member, your first month is 50% off, and no credit card is needed to join.",
-      '',
-      'While you wait, try the live demo: https://darionmitoski20-del.github.io/volttrack-demo/',
-      '',
-      'Questions, or want a quick walkthrough for your crew? Just reply to this email.',
-      '',
-      'The VoltTrack team',
-      LEAD_EMAIL,
-    ].join('\n');
-    try {
-      const res = await fetch(FORM_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      const out = await res.json().catch(() => ({}));
-      if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || 'HTTP ' + res.status);
-      form.reset();
-      show(msg, "You're on the list! We'll email you soon with your early access.", 'ok');
-      if (window.gtag) gtag('event', 'generate_lead');
-      if (window.fbq) fbq('track', 'Lead');
-    } catch (err) {
-      show(msg, 'Something went wrong. Please try again or email us at ' + LEAD_EMAIL + '.', 'err');
-      console.error(err);
-    } finally {
-      btn.disabled = false; btn.textContent = label;
-    }
+    btn.disabled = true; btn.textContent = 'Sending...';
+    // let the browser send the form to FormSubmit
   });
 });
-function show(el, text, cls) { if (!el) return; el.textContent = text; el.className = 'formmsg ' + cls; }
+
+// Back from FormSubmit: show the thank-you message.
+if (new URLSearchParams(location.search).get('joined') === '1') {
+  const msg = document.querySelector('.lead-form .formmsg');
+  show(msg, "You're on the list! Check your email for a message from us.", 'ok');
+  if (window.gtag) gtag('event', 'generate_lead');
+  if (window.fbq) fbq('track', 'Lead');
+  history.replaceState(null, '', location.pathname + location.hash);
+}
+
+// Back button after sending: turn the button on again.
+window.addEventListener('pageshow', () => document.querySelectorAll('.lead-form button[type=submit]').forEach(b => { b.disabled = false; b.textContent = 'Get early access'; }));
+
+function show(el, text, kind) {
+  if (!el) return;
+  el.textContent = text;
+  el.className = 'formmsg ' + kind;
+}
 
 // Plan buttons fill the Plan field of the early access form
 document.addEventListener('click', e => {
