@@ -49,7 +49,7 @@ document.querySelectorAll('.lead-form').forEach(form => {
     fetch(LEAD_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
       .then(async res => {
         const out = await res.json().catch(() => ({}));
-        if (res.ok || out.saved) {
+        if (res.ok) {
           form.reset();
           show(msg, "You're on the list! Check your email for a message from us.", 'ok');
           if (window.gtag) gtag('event', 'generate_lead');
