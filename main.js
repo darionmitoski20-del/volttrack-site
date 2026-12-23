@@ -4,6 +4,8 @@
 // thank-you email to the person who signed up. FormSubmit shows a quick "I'm not a robot"
 // step, then sends the visitor back here with ?joined=1.
 const LEAD_EMAIL = 'contact@volttracking.app';
+// Our own sign-up endpoint (Supabase function "early-access", sends email through Resend).
+const LEAD_API = 'https://yifstssweklevbuvzdnc.supabase.co/functions/v1/early-access';
 
 const THANK_YOU = first => [
   `Hi${first ? ' ' + first : ''},`,
@@ -39,7 +41,28 @@ document.querySelectorAll('.lead-form').forEach(form => {
     form.querySelector('[name=_subject]').value = 'New VoltTrack early access: ' + (name || email);
     const btn = form.querySelector('button[type=submit]');
     btn.disabled = true; btn.textContent = 'Sending...';
-    // let the browser send the form to FormSubmit
+    // First try our own email service (thank-you email from contact@volttracking.app).
+    // If it is not set up yet, fall back to FormSubmit.
+    e.preventDefault();
+    const payload = {};
+    ['name', 'email', 'company', 'phone', 'crew', 'plan', 'source', '_honey'].forEach(k => payload[k] = (data.get(k) || '').toString().trim());
+    fetch(LEAD_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      .then(async res => {
+        const out = await res.json().catch(() => ({}));
+        if (res.ok || out.saved) {
+          form.reset();
+          show(msg, "You're on the list! Check your email for a message from us.", 'ok');
+          if (window.gtag) gtag('event', 'generate_lead');
+          if (window.fbq) fbq('track', 'Lead');
+          btn.disabled = false; btn.textContent = 'Get early access';
+        } else if (res.status === 400 || res.status === 429) {
+          show(msg, out.error || 'Please check the form.', 'err');
+          btn.disabled = false; btn.textContent = 'Get early access';
+        } else {
+          HTMLFormElement.prototype.submit.call(form); // FormSubmit fallback
+        }
+      })
+      .catch(() => HTMLFormElement.prototype.submit.call(form));
   });
 });
 
@@ -81,7 +104,31 @@ b.onclick=e=>{document.querySelectorAll('.tabs button').forEach(el=>el.setAttrib
 function compute(){let h=+$('#time').value,r=+$('#rate').value;$('#hours').value=h;$('#dollars').value='$'+r;$('#cost').textContent='$'+Math.round(h*r*4.3).toLocaleString('en-US')}
 $('#savings').oninput=compute;compute()
 let yearly=false
-function price(){ $('.cards').innerHTML=[['Starter',99,'Up to 10',6,30],['Pro',199,'Up to 25',15,100],['Business',399,'Unlimited',40,'Unlimited']].map(([n,c,w,a,q])=>'<article><h3>'+n+'</h3><p><b>$'+(yearly?10*c:c)+'</b> / '+(yearly?'year':'month')+'</p>'+w+' workers<p>'+a+' plan readings per month<br>'+q+' questions about plans</p><a class="btn access" href="#early-access" data-plan="'+n+'">Get early access</a></article>').join('')}
-price();$('#annual').onclick=function(){yearly=!yearly;this.setAttribute('aria-pressed',yearly);this.textContent=yearly?'Switch to monthly':'Bill yearly · 2 months free';price()}
+const PLANS = [
+  { n: 'Starter', c: 99, d: 'For small shops getting started.', f: ['Up to 10 workers', '6 AI plan readings a month', '30 questions about plans', 'Clock in and out with location', 'Timesheets and job costs', 'Team chat'] },
+  { n: 'Pro', c: 199, d: 'For contractors who bid and build every week.', pop: true, f: ['Everything in Starter', 'Up to 25 workers', '15 AI plan readings a month', '100 questions about plans', 'Bids, inspections and reports', 'Receipts scanned by AI'] },
+  { n: 'Business', c: 399, d: 'For bigger shops with several crews.', f: ['Everything in Pro', 'Unlimited workers', '40 AI plan readings a month', 'Unlimited questions about plans', 'Setup help with your first job', 'Monthly data backups'] },
+];
+const money = v => '$' + (Number.isInteger(v) ? v.toLocaleString('en-US') : v.toFixed(2));
+function price() {
+  $('.cards').innerHTML = PLANS.map(p => {
+    const per = yearly ? Math.round(p.c * 10 / 12) : p.c;
+    const bill = yearly ? 'Billed ' + money(p.c * 10) + ' a year. 2 months free.' : 'Billed monthly. Cancel anytime.';
+    return '<article class="plan' + (p.pop ? ' pop' : '') + '">'
+      + (p.pop ? '<span class="badge">Most popular</span>' : '')
+      + '<h3>' + p.n + '</h3><p class="desc">' + p.d + '</p>'
+      + '<div class="amount"><b>' + money(per) + '</b><span>/ month</span></div>'
+      + '<p class="bill">' + bill + '</p>'
+      + '<p class="launch">Early access: first month ' + money(p.c / 2) + '</p>'
+      + '<a class="btn ' + (p.pop ? 'access' : 'ghost access') + '" href="#early-access" data-plan="' + p.n + '">Get early access</a>'
+      + '<ul class="feat">' + p.f.map(x => '<li>' + x + '</li>').join('') + '</ul></article>';
+  }).join('');
+}
+price();
+document.querySelectorAll('[data-bill]').forEach(btn => btn.addEventListener('click', () => {
+  yearly = btn.dataset.bill === 'y';
+  document.querySelectorAll('[data-bill]').forEach(x => x.setAttribute('aria-pressed', String(x === btn)));
+  price();
+}));
 $('.menu').onclick=()=>$('.menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'));$('nav').onclick=()=>{$('nav').classList.remove('open');$('.menu').setAttribute('aria-expanded',false)}
 

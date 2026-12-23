@@ -32,3 +32,27 @@
 .doc h2{font-size:26px;letter-spacing:-.03em;margin:38px 0 0}
 .doc p{max-width:none;font-size:17px;margin:12px 0}
 @media(max-width:760px){.doc{padding:40px 0 60px}.doc h2{font-size:22px}}
+/* ---- pricing ---- */
+.price-head{align-items:flex-end;justify-content:space-between;margin-bottom:36px}
+.price-head h2{margin:0 0 10px}.price-head p{margin:0}
+.bill-toggle{display:inline-flex;padding:4px;border-radius:10px;border:1px solid #ffffff2e;background:#17191c;gap:4px}
+.bill-toggle button{border:0;background:none;color:#c3c5c8;font:600 14px Arial,Helvetica,sans-serif;padding:10px 16px;border-radius:7px;cursor:pointer}
+.bill-toggle button em{font-style:normal;color:var(--y);font-size:12px;margin-left:4px}
+.bill-toggle button[aria-pressed=true]{background:var(--y);color:#111}
+.bill-toggle button[aria-pressed=true] em{color:#111}
+.cards .plan{position:relative;display:flex;flex-direction:column}
+.cards .plan h3{margin:0}
+.cards .plan .desc{margin:6px 0 22px;font-size:15px;color:#9fa3a8;min-height:44px}
+.cards .plan .amount{display:flex;align-items:baseline;gap:6px}
+.cards .plan .amount b{font-size:52px;letter-spacing:-.04em;color:#fff;line-height:1}
+.cards .plan .amount span{color:#9fa3a8}
+.cards .plan .bill{margin:10px 0 4px;font-size:14px;color:#9fa3a8}
+.cards .plan .launch{margin:0 0 22px;font-size:14px;font-weight:bold;color:var(--y)}
+.cards .plan .btn{width:100%;margin:0 0 24px}
+.cards .plan.pop{border-color:var(--y);background:linear-gradient(160deg,#2a2716,#1b1e21 55%)}
+.cards .plan .badge{position:absolute;top:-13px;left:34px;background:var(--y);color:#111;font:bold 12px Arial,Helvetica,sans-serif;padding:6px 12px;border-radius:999px;letter-spacing:.02em}
+.feat{list-style:none;margin:0;padding:22px 0 0;border-top:1px solid #ffffff1c;display:grid;gap:12px;font-size:15px;color:#d5d7da}
+.feat li{display:flex;gap:10px}
+.feat li:before{content:'✓';color:var(--y);font-weight:bold}
+.price-note{max-width:none;text-align:center;margin:30px 0 0;font-size:14px;color:#9fa3a8}
+@media(max-width:760px){.price-head{flex-direction:column;align-items:flex-start;gap:18px}.cards .plan .desc{min-height:0}.cards .plan .amount b{font-size:44px}.cards{gap:26px}.price-note{text-align:left;line-height:2}}
