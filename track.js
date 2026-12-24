@@ -3,7 +3,7 @@
 // Nothing loads until the measurement ID (G-...) is filled in.
 // Open the site once with ?notrack=1 to leave your own visits out (?notrack=0 turns it back on).
 (function () {
-  var ID = '';
+  var ID = 'G-1LV3B0E2KH';
   var q = new URLSearchParams(location.search);
   try {
     if (q.get('notrack') === '1') localStorage.setItem('vt-notrack', '1');
