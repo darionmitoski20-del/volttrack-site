@@ -52,6 +52,7 @@ document.querySelectorAll('.lead-form').forEach(form => {
         if (res.ok) {
           form.reset();
           show(msg, "You're on the list! Check your email for a message from us.", 'ok');
+          track('signed_up');
           if (window.gtag) gtag('event', 'generate_lead');
           if (window.fbq) fbq('track', 'Lead');
           btn.disabled = false; btn.textContent = 'Get early access';
@@ -146,6 +147,7 @@ document.querySelectorAll('[data-bill]').forEach(btn => btn.addEventListener('cl
   price();
 }));
 if (testPay) {
+  if (paidPlan) track('test_paid', 'plan', paidPlan);
   const bar = document.createElement('p');
   bar.className = 'testpay';
   bar.setAttribute('role', 'status');
