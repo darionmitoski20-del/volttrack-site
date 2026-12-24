@@ -1,9 +1,9 @@
-// Visit analytics (Microsoft Clarity): recordings, heatmaps and the events below.
-// Same Clarity project as the demo app, so one visit can be followed from the website into the demo.
-// Nothing loads until the project ID is filled in.
+// Visit analytics (Google Analytics 4): page views and the events below.
+// Same measurement ID as the demo app, so one visit can be followed from the website into the demo.
+// Nothing loads until the measurement ID (G-...) is filled in.
 // Open the site once with ?notrack=1 to leave your own visits out (?notrack=0 turns it back on).
 (function () {
-  var ID = 'zxw70aag6e';
+  var ID = '';
   var q = new URLSearchParams(location.search);
   try {
     if (q.get('notrack') === '1') localStorage.setItem('vt-notrack', '1');
@@ -12,16 +12,18 @@
   } catch (e) { /* storage blocked */ }
   window.track = function () {};
   if (!ID) return;
-  window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', ID, { area: 'website' });
   var s = document.createElement('script');
-  s.async = true; s.src = 'https://www.clarity.ms/tag/' + ID;
+  s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
   document.head.appendChild(s);
   window.track = function (event, key, value) {
-    if (key) window.clarity('set', key, String(value));
-    window.clarity('event', event);
+    var p = { area: 'website' };
+    if (key) p[key] = String(value);
+    gtag('event', event, p);
   };
-  window.clarity('set', 'area', 'website');
-  if (q.get('utm_source')) window.clarity('set', 'source', q.get('utm_source'));
 
   document.addEventListener('click', function (e) {
     var el = e.target.closest('a,button'); if (!el) return;
