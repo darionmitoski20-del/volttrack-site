@@ -109,6 +109,19 @@ const PLANS = [
   { n: 'Pro', c: 199, d: 'For contractors who bid and build every week.', pop: true, f: ['Everything in Starter', 'Up to 25 workers', '15 AI plan readings a month', '100 questions about plans', 'Bids, inspections and reports', 'Receipts scanned by AI'] },
   { n: 'Business', c: 399, d: 'For bigger shops with several crews.', f: ['Everything in Pro', 'Unlimited workers', '40 AI plan readings a month', 'Unlimited questions about plans', 'Setup help with your first job', 'Monthly data backups'] },
 ];
+// ===== Stripe TEST payments =====
+// Only shown when the page is opened with ?pay=test. Everybody else sees "Get early access".
+// These are Stripe test-mode links: no real money moves.
+const TEST_PAY = {
+  Starter: { m: 'test_3cI4gt8N9ba32BSfg90Ba00', y: 'test_9B6bIV4wT91VfoEec50Ba01' },
+  Pro: { m: 'test_bJe9AN1kHdibgsIgkd0Ba02', y: 'test_00wdR39Rd0vp0tK6JD0Ba03' },
+  Business: { m: 'test_00w00d6F10vpgsIaZT0Ba04', y: 'test_6oUcMZ9Rd0vp2BS5Fz0Ba05' },
+};
+const query = new URLSearchParams(location.search);
+const paidPlan = Object.keys(TEST_PAY).find(n => n === query.get('paid'));
+const testPay = query.get('pay') === 'test' || !!paidPlan;
+const payLink = n => 'https://buy.stripe.com/' + TEST_PAY[n][yearly ? 'y' : 'm'] + '?prefilled_promo_code=' + (yearly ? 'EARLYYEAR' : 'EARLY50');
+
 const money = v => '$' + (Number.isInteger(v) ? v.toLocaleString('en-US') : v.toFixed(2));
 function price() {
   $('.cards').innerHTML = PLANS.map(p => {
@@ -120,7 +133,9 @@ function price() {
       + '<div class="amount"><b>' + money(per) + '</b><span>/ month</span></div>'
       + '<p class="bill">' + bill + '</p>'
       + '<p class="launch">Early access: first month ' + money(p.c / 2) + '</p>'
-      + '<a class="btn ' + (p.pop ? 'access' : 'ghost access') + '" href="#early-access" data-plan="' + p.n + '">Get early access</a>'
+      + (testPay
+        ? '<a class="btn ' + (p.pop ? 'access' : 'ghost access') + '" href="' + payLink(p.n) + '">Subscribe (test)</a>'
+        : '<a class="btn ' + (p.pop ? 'access' : 'ghost access') + '" href="#early-access" data-plan="' + p.n + '">Get early access</a>')
       + '<ul class="feat">' + p.f.map(x => '<li>' + x + '</li>').join('') + '</ul></article>';
   }).join('');
 }
@@ -130,5 +145,15 @@ document.querySelectorAll('[data-bill]').forEach(btn => btn.addEventListener('cl
   document.querySelectorAll('[data-bill]').forEach(x => x.setAttribute('aria-pressed', String(x === btn)));
   price();
 }));
+if (testPay) {
+  const bar = document.createElement('p');
+  bar.className = 'testpay';
+  bar.setAttribute('role', 'status');
+  bar.textContent = paidPlan
+    ? 'Test payment complete. Plan: ' + paidPlan + '. No real money was charged.'
+    : 'Test mode. Pay with card 4242 4242 4242 4242, any future date and any CVC. No real money is charged.';
+  $('.cards').before(bar);
+  window.addEventListener('load', () => $('#pricing').scrollIntoView());
+}
 $('.menu').onclick=()=>$('.menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'));$('nav').onclick=()=>{$('nav').classList.remove('open');$('.menu').setAttribute('aria-expanded',false)}
 

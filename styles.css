@@ -56,3 +56,5 @@
 .feat li:before{content:'✓';color:var(--y);font-weight:bold}
 .price-note{max-width:none;text-align:center;margin:30px 0 0;font-size:14px;color:#9fa3a8}
 @media(max-width:760px){.price-head{flex-direction:column;align-items:flex-start;gap:18px}.cards .plan .desc{min-height:0}.cards .plan .amount b{font-size:44px}.cards{gap:26px}.price-note{text-align:left;line-height:2}}
+
+.testpay{max-width:none;margin:0 0 26px;padding:14px 18px;border:1px solid var(--y);border-radius:10px;color:#fff;font-size:15px;line-height:1.5}
