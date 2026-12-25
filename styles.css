@@ -58,3 +58,19 @@
 @media(max-width:760px){.price-head{flex-direction:column;align-items:flex-start;gap:18px}.cards .plan .desc{min-height:0}.cards .plan .amount b{font-size:44px}.cards{gap:26px}.price-note{text-align:left;line-height:2}}
 
 .testpay{max-width:none;margin:0 0 26px;padding:14px 18px;border:1px solid var(--y);border-radius:10px;color:#fff;font-size:15px;line-height:1.5}
+
+/* ---- plan quiz ---- */
+#quiz{background:#17191c;border-block:1px solid #ffffff20}
+#quiz h2 em{display:block}
+.quiz-card{min-height:470px}
+.quiz-bar{height:4px;border-radius:4px;background:#ffffff1f}.quiz-bar i{display:block;height:4px;border-radius:4px;background:var(--y);transition:width .25s}
+.quiz-step{margin:20px 0 0;font-size:14px;color:#a9adb2}
+.quiz-card h3{margin:8px 0 20px;line-height:1.2}.quiz-card h3:focus{outline:none}
+.quiz-opt{display:block;width:100%;text-align:left;padding:15px 18px;margin:0 0 10px;border:1px solid #ffffff33;border-radius:8px;background:#101113}
+.quiz-opt:hover{color:#fff}.quiz-opt:focus-visible{border-color:var(--y)}@media(hover:hover){.quiz-opt:hover{border-color:var(--y)}}
+.quiz-link{margin-top:14px;padding:8px 0;font-size:15px;color:#c3c5c8;text-decoration:underline}
+.quiz-price{margin:0;color:#9fa3a8;font-size:16px}.quiz-price b{font-size:46px;letter-spacing:-.04em;color:#fff}
+.quiz-offer{margin:6px 0 20px;font-size:14px;font-weight:bold;color:var(--y)}
+.quiz-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.quiz-card .quiz-actions .btn{flex:1 1 170px;margin:0;justify-content:center;white-space:nowrap}
+@media(max-width:760px){.quiz-card{min-height:430px}}
+@media(prefers-reduced-motion:reduce){.quiz-bar i{transition:none}}

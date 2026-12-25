@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#101113">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="assets/hero.jpg">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 <script src="track.js?v=4"></script></head>
 <body>
 <header class="wrap"><a class="brand" href="#top"><i class="bolt"></i>VoltTrack</a><nav aria-label="Main"><a href="#features">Features</a><a href="#video">Demo video</a><a href="#savings">Savings calculator</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav><a class="btn access" href="#early-access">Get early access</a><button class="menu" aria-label="Menu" aria-expanded="false">☰</button></header>
@@ -27,6 +27,8 @@
 <section id="video"><div class="wrap section split"><div><small>See it work</small><h2>VoltTrack in 60 seconds.</h2><p>AI reads the plans, the crew logs hours from the field, and you see everything in one place.</p><div class="row"><a class="btn access" href="#early-access">Get early access</a><a class="btn ghost" href="https://darionmitoski20-del.github.io/volttrack-demo/app"><i class="play"></i>Try live demo</a></div></div><div class="video-box"><video src="assets/voltTrack-demo.mp4" poster="assets/video-poster.jpg" controls playsinline preload="none" aria-label="VoltTrack 60-second demo video"></video></div></div></section>
 
 <section id="savings"><div class="wrap split section"><div><h2>What does paperwork cost you?</h2><label for="time">Office hours per week <output id="hours" for="time"></output></label><input type="range" min="1" max="60" value="8" id="time"><label for="rate">Hourly cost <output id="dollars" for="rate"></output></label><input type="range" min="10" max="200" step="5" value="55" id="rate"></div><div aria-live="polite"><b id="cost"></b><h3>Estimated monthly cost</h3><br>Based on 4.3 weeks per month. Actual savings depend on how many hours you save.</div></div></section>
+
+<section id="quiz" hidden><div class="wrap section split"><div><small>Find your plan</small><h2>Not sure which plan? <em>Take the 30-second quiz.</em></h2><p>Five short questions. We tell you which plan fits your shop, or if you don't need one yet.</p><ul class="ticks"><li>No email needed</li><li>Honest answer</li></ul></div><div class="form quiz-card"><div class="quiz-bar"><i></i></div><div class="quiz-body"></div></div></div></section>
 
 <section class="wrap section" id="pricing"><small>Pricing</small><div class="row price-head"><div><h2>One price per company.</h2><p>Not per user. Every plan has AI. Early access members get their first month 50% off.</p></div><div class="bill-toggle" role="group" aria-label="Billing period"><button type="button" data-bill="m" aria-pressed="true">Monthly</button><button type="button" data-bill="y" aria-pressed="false">Yearly <em>2 months free</em></button></div></div><div class="cards"></div><p class="price-note">✓ No credit card to join &nbsp; · &nbsp; ✓ No long contracts, cancel anytime &nbsp; · &nbsp; ✓ Your data stays yours</p></section>
 
@@ -67,5 +69,6 @@
 
 <footer class="wrap"><a class="brand" href="#top"><i class="bolt"></i>VoltTrack</a><div class="foot-links"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></div><span>© 2026 VoltTrack</span></footer>
 <script src="main.js?v=11"></script>
+<script src="quiz.js?v=1"></script>
 </body>
 </html>
