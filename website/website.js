@@ -41,7 +41,7 @@ $('#site-form').addEventListener('submit', function (e) {
       } else say(msg, (res.status === 400 || res.status === 429) && out.error ? out.error : FAIL, 'err');
     });
   }).catch(function () { say(msg, FAIL, 'err'); })
-    .then(function () { btn.disabled = false; btn.textContent = 'Get my website'; });
+    .then(function () { btn.disabled = false; btn.textContent = 'Send my request'; });
 });
 
 $('.menu').onclick = function () { $('.menu').setAttribute('aria-expanded', $('nav').classList.toggle('open')); };
