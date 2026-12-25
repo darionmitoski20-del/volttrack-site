@@ -12,7 +12,7 @@
     ['How many sets of plans do you review a month?', [['None', '0 plans'], ['1 to 6', '1-6 plans'], ['7 to 15', '7-15 plans'], ['More than 15', '15+ plans']]],
     ['What do you want to fix first?', [['Crew hours and payroll', 'hours'], ['Counting devices on plans', 'counts'], ['Job costs and receipts', 'costs'], ['Bids and deadlines', 'bids'], ['Nothing, it all works fine', 'nothing']]],
   ];
-  var DEMO = 'https://darionmitoski20-del.github.io/volttrack-demo/app';
+  var DEMO = 'https://app.volttracking.app/app';
   var a = [], out = box.querySelector('.quiz-body'), bar = box.querySelector('.quiz-bar i');
   var ev = function (n, k, v) { if (window.track) window.track(n, k, v); };
 

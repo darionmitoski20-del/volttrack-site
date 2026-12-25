@@ -14,7 +14,7 @@ const THANK_YOU = first => [
   '',
   "We'll email you as soon as your account is ready. As an early access member, your first month is 50% off, and no credit card is needed to join.",
   '',
-  'While you wait, try the live demo: https://darionmitoski20-del.github.io/volttrack-demo/',
+  'While you wait, try the live demo: https://app.volttracking.app/',
   '',
   'Questions, or want a quick walkthrough for your crew? Just reply to this email.',
   '',
