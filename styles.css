@@ -74,3 +74,5 @@
 .quiz-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.quiz-card .quiz-actions .btn{flex:1 1 170px;margin:0;justify-content:center;white-space:nowrap}
 @media(max-width:760px){.quiz-card{min-height:430px}}
 @media(prefers-reduced-motion:reduce){.quiz-bar i{transition:none}}
+.quiz-more{margin:20px 0 0;font-size:15px;line-height:1.5;color:#c3c5c8}.quiz-more a{color:var(--y);text-decoration:underline}
+.quiz-top{display:inline-block;margin-top:14px;padding:8px 0;font-size:15px;color:#d5d7da}.quiz-top b{color:var(--y);text-decoration:underline}

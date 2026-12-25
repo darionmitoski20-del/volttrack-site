@@ -30,6 +30,7 @@
     var href = el.getAttribute('href') || '';
     if (href.indexOf('volttrack-demo') > -1) track('open_demo');
     else if (href.indexOf('buy.stripe.com') > -1) track('test_checkout');
+    else if (href === '#quiz') track('quiz_link');
     else if (el.dataset.plan) track('pick_plan', 'plan', el.dataset.plan);
     else if (el.dataset.bill) track('billing_toggle', 'billing', el.dataset.bill === 'y' ? 'yearly' : 'monthly');
     else if (el.closest('.tabs')) track('feature_tab', 'feature', el.textContent.trim());
