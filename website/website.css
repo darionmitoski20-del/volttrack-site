@@ -1,0 +1,39 @@
+/* Website + app page. Colors and base styles come from ../styles.css */
+.w-hero{background:#17191c;border-block:1px solid #ffffff20;overflow:hidden}
+.w-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:6%;align-items:center;padding:64px 0 76px}
+.w-hero h1{font-size:clamp(40px,4.3vw,66px);line-height:1.05;margin:0}
+.w-hero h1 em{display:block}
+.w-hero p{margin:20px 0 28px}
+.try{background:#101113;border:1px solid #ffffff2b;border-radius:15px;padding:24px;max-width:560px}
+.try h2{font-size:22px;letter-spacing:-.03em;margin:0 0 16px;line-height:1.2}
+.try-row{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+.try label{margin:0;font-size:14px}
+.try input{height:50px;margin:8px 0 0;padding:0 15px;border-radius:8px;border:1px solid #ffffff4d;background:#1b1e21;color:#fff;font:16px Arial,Helvetica,sans-serif}
+.try input::placeholder,.form input::placeholder{color:#8d9196}
+.try input:focus{outline:none;border-color:var(--y)}
+.try .btn{width:100%;margin-top:16px}
+.try .formmsg{margin:12px 0 0;font-size:14px;color:#a9adb2}.try .formmsg.err{color:#ff8a80}
+.devices{display:block;position:relative;padding:0 0 34px 40px}
+.devices span{display:block}.devices img{display:block;width:100%;height:auto}
+.screen{border-radius:12px;overflow:hidden;border:8px solid #2b2f34;box-shadow:0 25px 55px #0006}
+.handset{position:absolute;left:0;bottom:56px;width:25%;border-radius:20px;overflow:hidden;border:6px solid #2b2f34;box-shadow:0 18px 40px #0009}
+.devices .cap{margin-top:16px;text-align:right;font-size:14px;color:#a9adb2}
+#included h2,.w-price h2{margin:0;max-width:18ch}
+.pair{display:grid;grid-template-columns:1fr 1fr;margin-top:44px}
+.pair>div+div{border-left:1px solid #ffffff2b;padding-left:9%}.pair>div:first-child{padding-right:9%}
+.pair h3{font-size:30px}.pair p{margin:12px 0 24px;font-size:17px}
+.more{display:inline-block;margin-top:18px;padding:8px 0;color:var(--y);font-weight:bold;text-decoration:underline;text-underline-offset:4px}
+.w-price{background:var(--y);color:#101113}
+.sum{display:flex;align-items:center;gap:6%;margin:40px 0 30px}
+.sum b{display:block;font-size:clamp(56px,7vw,100px);letter-spacing:-.06em;line-height:1}
+.sum b small{display:inline;font:bold 18px Arial,Helvetica,sans-serif;letter-spacing:0;text-transform:none;color:inherit;margin-left:8px}.sum b small:before{display:none}
+.sum strong{display:block;font-size:20px;margin-top:12px}.sum span{display:block;margin-top:4px}
+.sum i{font:bold 54px Arial,Helvetica,sans-serif}
+.w-price p{color:#101113;margin:0;max-width:62ch}.w-price a,#questions p a{text-decoration:underline}.w-price a:hover{color:#101113;text-decoration-thickness:2px}
+.w-price :focus-visible{outline-color:#101113}
+#questions{border-top:1px solid #ffffff26;align-items:start}#questions h2{margin:0}#start h2{margin:0}
+@media(max-width:950px){.w-hero-grid{grid-template-columns:minmax(0,1fr);gap:44px}.try{max-width:none}}
+@media(max-width:760px){.w-hero-grid{padding:36px 0 44px}.w-hero h1{font-size:clamp(33px,10vw,44px)}.try{padding:20px}.try-row{grid-template-columns:minmax(0,1fr)}.devices{padding-left:20px}.screen,.handset{border-width:5px}.handset{border-radius:14px;bottom:62px}.devices .cap{text-align:left;margin-left:-20px;margin-top:22px}
+.pair{grid-template-columns:1fr;gap:40px;margin-top:30px}.pair>div+div{border-left:0;border-top:1px solid #ffffff2b;padding:40px 0 0}.pair>div:first-child{padding:0}
+.sum{flex-direction:column;align-items:flex-start;gap:14px}.sum i{line-height:1}}
+.pair .ticks li,#start .ticks li{padding-left:27px;text-indent:-27px}

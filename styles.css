@@ -76,3 +76,8 @@
 @media(prefers-reduced-motion:reduce){.quiz-bar i{transition:none}}
 .quiz-more{margin:20px 0 0;font-size:15px;line-height:1.5;color:#c3c5c8}.quiz-more a{color:var(--y);text-decoration:underline}
 .quiz-top{display:inline-block;margin-top:14px;padding:8px 0;font-size:15px;color:#d5d7da}.quiz-top b{color:var(--y);text-decoration:underline}
+
+/* ---- link to the website page ---- */
+#need-site{background:#17191c;border-top:1px solid #ffffff20}
+.site-strip{display:flex;align-items:center;justify-content:space-between;gap:40px;padding:48px 0}.site-strip h2{font-size:clamp(28px,3vw,42px);margin:0}.site-strip p{margin:12px 0 0;max-width:600px}.site-strip .btn{flex:none}
+@media(max-width:760px){.site-strip{flex-direction:column;align-items:flex-start;gap:22px;padding:40px 0}}
