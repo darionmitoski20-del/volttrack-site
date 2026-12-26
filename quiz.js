@@ -47,10 +47,10 @@
       if (fix === 3) why.push('Bid dates and deadlines in one place.');
       if (fix !== 0 && !more) why.push('Your crew logs hours by phone.');
       if (jobs === 2) why.push('All your job sites on one screen.');
-      out.innerHTML = '<p class="quiz-step">Best fit for you</p><h3 tabindex="-1">VoltTrack ' + p.n + '</h3><p class="quiz-price"><b>' + money(p.c) + '</b> / month</p><p class="quiz-offer">Early access: first month ' + money(p.c / 2) + '</p><ul class="feat">'
+      out.innerHTML = '<p class="quiz-step">Best fit for you</p><h3 tabindex="-1">VoltTrack ' + p.n + '</h3><p class="quiz-price"><b>' + money(p.c) + '</b> / month</p><p class="quiz-offer">14 days free, then first month ' + money(p.c / 2) + '</p><ul class="feat">'
         + why.slice(0, 4).map(function (t) { return '<li>' + t + '</li>'; }).join('')
         + '</ul>' + (more ? '<p class="quiz-more">Want AI on more than 15 sets a month? <a href="#early-access" data-plan="Business">Business</a> includes 40 for ' + money(PLANS[2].c) + ' a month.</p>' : '')
-        + '<div class="quiz-actions"><a class="btn access" href="#early-access" data-plan="' + p.n + '">Get early access</a><a class="btn ghost" href="' + DEMO + '">Try live demo</a></div>' + again;
+        + '<div class="quiz-actions"><a class="btn access" href="#early-access" data-plan="' + p.n + '">Start free trial</a><a class="btn ghost" href="' + DEMO + '">Try live demo</a></div>' + again;
       ev('quiz_done', 'result', p.n);
       fillForm();
     }

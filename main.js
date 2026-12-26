@@ -10,9 +10,9 @@ const LEAD_API = 'https://yifstssweklevbuvzdnc.supabase.co/functions/v1/early-ac
 const THANK_YOU = first => [
   `Hi${first ? ' ' + first : ''},`,
   '',
-  "Thanks for joining VoltTrack early access. You're on the list!",
+  "Thanks for asking for a VoltTrack free trial. We got your request!",
   '',
-  "We'll email you as soon as your account is ready. As an early access member, your first month is 50% off, and no credit card is needed to join.",
+  "We'll email you as soon as your account is ready. Your 14 free days start then. After that, your first month is 50% off. There is no setup fee, and no credit card is needed to start.",
   '',
   'While you wait, try the live demo: https://app.volttracking.app/',
   '',
@@ -38,7 +38,7 @@ document.querySelectorAll('.lead-form').forEach(form => {
     if (nameField && !nameField.value.trim()) { e.preventDefault(); show(msg, 'Please enter your name.', 'err'); nameField.focus(); return; }
     const name = nameField ? nameField.value.trim() : '';
     form.querySelector('[name=_autoresponse]').value = THANK_YOU(name.split(' ')[0]);
-    form.querySelector('[name=_subject]').value = 'New VoltTrack early access: ' + (name || email);
+    form.querySelector('[name=_subject]').value = 'New VoltTrack free trial: ' + (name || email);
     const btn = form.querySelector('button[type=submit]');
     btn.disabled = true; btn.textContent = 'Sending...';
     // First try our own email service (thank-you email from contact@volttracking.app).
@@ -51,13 +51,13 @@ document.querySelectorAll('.lead-form').forEach(form => {
         const out = await res.json().catch(() => ({}));
         if (res.ok) {
           form.reset();
-          show(msg, "You're on the list! Check your email for a message from us.", 'ok');
+          show(msg, "Got it! We'll set up your account. Check your email for a message from us.", 'ok');
           if (window.gtag) gtag('event', 'generate_lead');
           if (window.fbq) fbq('track', 'Lead');
-          btn.disabled = false; btn.textContent = 'Get early access';
+          btn.disabled = false; btn.textContent = 'Start free trial';
         } else if (res.status === 400 || res.status === 429) {
           show(msg, out.error || 'Please check the form.', 'err');
-          btn.disabled = false; btn.textContent = 'Get early access';
+          btn.disabled = false; btn.textContent = 'Start free trial';
         } else {
           HTMLFormElement.prototype.submit.call(form); // FormSubmit fallback
         }
@@ -69,14 +69,14 @@ document.querySelectorAll('.lead-form').forEach(form => {
 // Back from FormSubmit: show the thank-you message.
 if (new URLSearchParams(location.search).get('joined') === '1') {
   const msg = document.querySelector('.lead-form .formmsg');
-  show(msg, "You're on the list! Check your email for a message from us.", 'ok');
+  show(msg, "Got it! We'll set up your account. Check your email for a message from us.", 'ok');
   if (window.gtag) gtag('event', 'generate_lead');
   if (window.fbq) fbq('track', 'Lead');
   history.replaceState(null, '', location.pathname + location.hash);
 }
 
 // Back button after sending: turn the button on again.
-window.addEventListener('pageshow', () => document.querySelectorAll('.lead-form button[type=submit]').forEach(b => { b.disabled = false; b.textContent = 'Get early access'; }));
+window.addEventListener('pageshow', () => document.querySelectorAll('.lead-form button[type=submit]').forEach(b => { b.disabled = false; b.textContent = 'Start free trial'; }));
 
 function show(el, text, kind) {
   if (!el) return;
@@ -110,7 +110,7 @@ const PLANS = [
   { n: 'Business', c: 399, d: 'For bigger shops with several crews.', f: ['Everything in Pro', 'Unlimited workers', '40 AI plan readings a month', 'Unlimited questions about plans', 'Setup help with your first job', 'Monthly data backups'] },
 ];
 // ===== Stripe TEST payments =====
-// Only shown when the page is opened with ?pay=test. Everybody else sees "Get early access".
+// Only shown when the page is opened with ?pay=test. Everybody else sees "Start free trial".
 // These are Stripe test-mode links: no real money moves.
 const TEST_PAY = {
   Starter: { m: 'test_3cI4gt8N9ba32BSfg90Ba00', y: 'test_9B6bIV4wT91VfoEec50Ba01' },
@@ -132,10 +132,10 @@ function price() {
       + '<h3>' + p.n + '</h3><p class="desc">' + p.d + '</p>'
       + '<div class="amount"><b>' + money(per) + '</b><span>/ month</span></div>'
       + '<p class="bill">' + bill + '</p>'
-      + '<p class="launch">Early access: first month ' + money(p.c / 2) + '</p>'
+      + '<p class="launch">14 days free, then ' + money(p.c / 2) + (yearly ? ' off your first year' : ' for your first month') + '</p>'
       + (testPay
         ? '<a class="btn ' + (p.pop ? 'access' : 'ghost access') + '" href="' + payLink(p.n) + '">Subscribe (test)</a>'
-        : '<a class="btn ' + (p.pop ? 'access' : 'ghost access') + '" href="#early-access" data-plan="' + p.n + '">Get early access</a>')
+        : '<a class="btn ' + (p.pop ? 'access' : 'ghost access') + '" href="#early-access" data-plan="' + p.n + '">Start free trial</a>')
       + '<ul class="feat">' + p.f.map(x => '<li>' + x + '</li>').join('') + '</ul></article>';
   }).join('');
 }

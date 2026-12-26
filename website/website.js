@@ -29,7 +29,7 @@ $('#site-form').addEventListener('submit', function (e) {
   fetch(API, {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      name: v('name'), email: v('email'), phone: v('phone'), crew: '', plan: '',
+      name: v('name'), email: v('email'), phone: v('phone'), crew: '', plan: v('want'),
       company: v('company') + (v('town') ? ', ' + v('town') : ''), source: 'website-package', _honey: v('_honey')
     })
   }).then(function (res) {
@@ -42,6 +42,10 @@ $('#site-form').addEventListener('submit', function (e) {
     });
   }).catch(function () { say(msg, FAIL, 'err'); })
     .then(function () { btn.disabled = false; btn.textContent = 'Send my request'; });
+});
+
+document.querySelectorAll('[data-want]').forEach(function (a) {
+  a.addEventListener('click', function () { $('#s-want').value = a.dataset.want; });
 });
 
 $('.menu').onclick = function () { $('.menu').setAttribute('aria-expanded', $('nav').classList.toggle('open')); };
