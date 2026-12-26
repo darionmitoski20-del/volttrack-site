@@ -10,7 +10,7 @@
     ['How many people work in the field?', [['1 to 3', '1-3 people'], ['4 to 10', '4-10 people'], ['11 to 25', '11-25 people'], ['More than 25', '25+ people']]],
     ['How many jobs do you run at the same time?', [['1 or 2', '1-2 jobs'], ['3 to 5', '3-5 jobs'], ['6 or more', '6+ jobs']]],
     ['How many sets of plans do you review a month?', [['None', '0 plans'], ['1 to 6', '1-6 plans'], ['7 to 15', '7-15 plans'], ['More than 15', '15+ plans']]],
-    ['What do you want to fix first?', [['Crew hours and payroll', 'hours'], ['Counting devices on plans', 'counts'], ['Job costs and receipts', 'costs'], ['Bids and deadlines', 'bids'], ['Nothing, it all works fine', 'nothing']]],
+    ['What do you want to fix first?', [['Crew hours and payroll', 'hours'], ['Counting devices on plans', 'counts'], ['Job costs and receipts', 'costs'], ['Nothing, it all works fine', 'nothing']]],
   ];
   var DEMO = 'https://app.volttracking.app/app';
   var a = [], out = box.querySelector('.quiz-body'), bar = box.querySelector('.quiz-bar i');
@@ -30,21 +30,20 @@
     bar.style.width = '100%';
     var people = a[0], jobs = a[1], plans = a[2], fix = a[3];
     var again = '<button type="button" class="quiz-link" data-again>Start again</button>';
-    if (fix === 4 || (people === 0 && jobs === 0 && plans === 0)) {
+    if (fix === 3 || (people === 0 && jobs === 0 && plans === 0)) {
       out.innerHTML = '<p class="quiz-step">Our honest answer</p><h3 tabindex="-1">You may not need VoltTrack yet.</h3><ul class="feat"><li>'
-        + (fix === 4 ? 'If your current way works, keep it.' : 'With a small crew and one or two jobs, paper can still do the job.')
+        + (fix === 3 ? 'If your current way works, keep it.' : 'With a small crew and one or two jobs, paper can still do the job.')
         + '</li><li>Try the free demo, and come back when you add people or jobs.</li></ul><div class="quiz-actions"><a class="btn access" href="' + DEMO + '">Try the free demo</a></div>' + again;
       ev('quiz_done', 'result', 'not yet');
     } else {
-      // Workers decide first. More than 6 sets of plans, or bids and receipts, need Pro.
+      // Workers decide first. More than 6 sets of plans, or receipts, need Pro.
       // Only a crew over 25 is sent straight to Business; many plans alone get Pro with Business as the option.
-      var n = Math.max(people < 2 ? 0 : people - 1, plans > 1 ? 1 : 0, fix === 2 || fix === 3 ? 1 : 0), more = n === 1 && plans === 3, p = PLANS[n], why = [];
+      var n = Math.max(people < 2 ? 0 : people - 1, plans > 1 ? 1 : 0, fix === 2 ? 1 : 0), more = n === 1 && plans === 3, p = PLANS[n], why = [];
       why.push(['Room for up to ' + (n ? 25 : 10) + ' workers.', '', 'You need room for up to 25 workers.', 'You have more than 25 workers, so you need unlimited.'][people < 2 ? 0 : people]);
       if (plans) why.push(['', 'Up to 6 sets of plans a month is covered by the AI plan readings.', 'You review 7 to 15 sets of plans a month. This plan includes ' + (n === 2 ? 40 : 15) + ' AI readings.', n === 2 ? 'You review a lot of plans. This plan includes 40 AI readings a month.' : 'Includes 15 AI plan readings a month.'][plans]);
       if (fix === 0) why.push('Clock in and out by phone, with weekly totals ready for payroll.');
       if (fix === 1) why.push('AI counts devices by floor, sheet or room.');
       if (fix === 2) why.push('AI reads your receipts, so you see material costs by job.');
-      if (fix === 3) why.push('Bid dates and deadlines in one place.');
       if (fix !== 0 && !more) why.push('Your crew logs hours by phone.');
       if (jobs === 2) why.push('All your job sites on one screen.');
       out.innerHTML = '<p class="quiz-step">Best fit for you</p><h3 tabindex="-1">VoltTrack ' + p.n + '</h3><p class="quiz-price"><b>' + money(p.c) + '</b> / month</p><p class="quiz-offer">14 days free, then first month ' + money(p.c / 2) + '</p><ul class="feat">'

@@ -97,7 +97,7 @@ const $=s=>document.querySelector(s),features=[
 ['Time Tracking','M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M12 6V12L16 14','See hours before payroll.','Crews log time from their phones. Review weekly totals and spot who is approaching overtime.','Weekly hours',['Mike J.|38 h','Sam R.|32 h','Alex T.|36 h'],'106 crew hours'],
 ['Job Sites','M2 21H22M5 21V3H15V21M15 9H20V21M8 7H11M8 11H11M8 15H11','Check progress from the office.','See completed installs, open punch items and upcoming inspections for each job site.','Riverside High School',['Installed devices|548 / 857','Open items|12','Rough-in inspection|Thu'],'64% installed'],
 ['Materials','M12 2L22 7V17L12 22L2 17V7ZM2 7L12 12L22 7M12 12V22M7 4.5L17 9.5','Turn receipts into job costs.','Take a photo of a supply receipt. AI reads the line items and prices so you can track material costs by site.','Supply receipt',['EMT conduit|$124','Couplings|$36','Junction boxes|$48'],'Total $208'],
-['Bids & Reports','M5 2H15L20 7V22H5ZM14 2V8H20M9 13H16M9 17H14','Keep bid dates in sight.','Paste a bid invitation to capture the walkthrough and deadline. Owners can review the pipeline and export labor reports.','Bid calendar',['Oak Street Medical|Mon','Main Street Retail|Wed','Riverside High|Fri'],'3 bids due this week']]
+['Inspections & Reports','M5 2H15L20 7V22H5ZM14 2V8H20M9 13H16M9 17H14','Be ready for every inspection.','You and your crew get a reminder 3 days and 1 day before, by email and on the phone. Export hours and labor reports when you need them.','Upcoming inspections',['Rough-in, Riverside High|Tomorrow','Above ceiling, Westfield|In 3 days','Final, Oak Street Medical|In 9 days'],'2 reminders sent']]
 features.forEach(([name,path,h,p,title,rows,total],i)=>{
 let b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>'+name;$('.tabs').append(b)
 b.onclick=e=>{document.querySelectorAll('.tabs button').forEach(el=>el.setAttribute('aria-pressed',el===b));$('#category').textContent=name;$('#headline').textContent=h;$('#description').textContent=p;$('.sheet').innerHTML='<h3>'+title+'</h3>Demo project'+rows.map(r=>'<div>'+r.split('|')[0]+'<b>'+r.split('|')[1]+'</b></div>').join('')+'<strong>'+total+'</strong>';if(e)$('#features').scrollIntoView()};if(!i)b.onclick()})
@@ -106,8 +106,8 @@ $('#savings').oninput=compute;compute()
 let yearly=false
 const PLANS = [
   { n: 'Starter', c: 99, d: 'For small shops getting started.', f: ['Up to 10 workers', '6 AI plan readings a month', '30 questions about plans', 'Clock in and out with location', 'Timesheets and job costs', 'Team chat'] },
-  { n: 'Pro', c: 199, d: 'For contractors who bid and build every week.', pop: true, f: ['Everything in Starter', 'Up to 25 workers', '15 AI plan readings a month', '100 questions about plans', 'Bids, inspections and reports', 'Receipts scanned by AI'] },
-  { n: 'Business', c: 399, d: 'For bigger shops with several crews.', f: ['Everything in Pro', 'Unlimited workers', '40 AI plan readings a month', 'Unlimited questions about plans', 'Setup help with your first job', 'Monthly data backups'] },
+  { n: 'Pro', c: 199, d: 'For contractors with several jobs at once.', pop: true, f: ['Everything in Starter', 'Up to 25 workers', '15 AI plan readings a month', '100 questions about plans', 'Inspections and reports', 'Receipts scanned by AI'] },
+  { n: 'Business', c: 399, d: 'For bigger shops with several crews.', f: ['Everything in Pro', 'Bids: due dates, walkthroughs and amounts', 'Unlimited workers', '40 AI plan readings a month', 'Unlimited questions about plans', 'Setup help with your first job', 'Monthly data backups'] },
 ];
 // ===== Stripe TEST payments =====
 // Only shown when the page is opened with ?pay=test. Everybody else sees "Start free trial".
