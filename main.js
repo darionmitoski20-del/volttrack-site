@@ -8,57 +8,43 @@ const usd = v => '$' + Math.round(v).toLocaleString('en-US');
 $('.menu').onclick = () => $('.menu').setAttribute('aria-expanded', String($('#nav').classList.toggle('open')));
 $('#nav').onclick = () => { $('#nav').classList.remove('open'); $('.menu').setAttribute('aria-expanded', 'false'); };
 
-// ---------- plan reader: the sheets and device positions come from plan/ ----------
+// ---------- plan reader: the drawing stands still, only the devices can be tapped ----------
 const view = $('.view'), sheet = $('.sheet'), marks = $('#p-marks'), NS = 'http://www.w3.org/2000/svg';
-const WHO = ['Mike Torres, Dec 21, 2:14 PM', 'Jake Sullivan, Dec 22, 10:35 AM', 'Mike Torres, Dec 23, 1:50 PM'];
-const roomOf = Object.fromEntries(PLAN.rooms.map(r => [r[0], r])), title = r => r[0] + ' ' + r[1];
-PLAN.sheets.forEach((s, n) => { s.dev = s.dev.map(([type, room, x, y], i) => ({ type, room, x, y, by: (n < 2 && room === '101') || (n === 0 && (room === '102' || (room === '103' && i % 2))) ? WHO[i % 3] : '' })); });
-let tried = false, cur, scale = 1, only = null, picked = null;
+const DONE = { 'E1.01': [1, 2, 3, 4], 'E1.02': [0, 1, 2] };       // done when the page opens (positions in the room)
+let tried = false, cur, shown = [];
+PLAN.sheets.forEach(s => { let k = 0; s.dev = s.dev.map(([type, room, x, y]) => ({ type, room, x, y, done: room === '101' && DONE[s.no].includes(k++) })); });
 marks.setAttribute('viewBox', '0 0 ' + PLAN.w + ' ' + PLAN.h);
-const box = (x, y, w, h, max = 1.7) => { scale = Math.min(view.clientWidth / w, view.clientHeight / h, max); size(); view.scrollLeft = (x + w / 2) * scale - view.clientWidth / 2; view.scrollTop = (y + h / 2) * scale - view.clientHeight / 2; };
-const size = () => { sheet.style.width = PLAN.w * scale + 'px'; sheet.style.height = PLAN.h * scale + 'px'; $$('#p-marks .hit').forEach(h => h.setAttribute('r', Math.min(30, Math.max(16, 15 / scale)))); };
-const fit = () => box(0, 0, PLAN.w, PLAN.h);
-const start = () => view.clientWidth > 600 ? box(150, 180, 1010, 800) : box(150, 215, 520, 560);
-const zoomBy = f => { const cx = (view.scrollLeft + view.clientWidth / 2) / scale, cy = (view.scrollTop + view.clientHeight / 2) / scale; scale = Math.min(2.4, Math.max(view.clientWidth / PLAN.w, scale * f)); size(); view.scrollLeft = cx * scale - view.clientWidth / 2; view.scrollTop = cy * scale - view.clientHeight / 2; };
-$$('.zoom button').forEach(b => b.onclick = () => +b.dataset.z ? zoomBy(+b.dataset.z > 0 ? 1.35 : 1 / 1.35) : fit());
-const say = t => { $('#p-tip').textContent = t; };
 
-function openSheet(i) {
-  cur = PLAN.sheets[i]; only = null; picked = null; $('#p-img').src = 'plan/' + cur.no + '.svg?v=1'; $('#p-img').alt = 'Sample drawing ' + cur.no + ', first floor ' + cur.name.toLowerCase() + ' plan';
+// A phone shows one classroom, a computer shows two. Nothing scrolls or zooms.
+function layout() {
+  const wide = view.clientWidth > 600, x = 160, y = 226, w = wide ? 972 : 491, h = 461, k = view.clientWidth / w;
+  view.style.height = h * k + 'px';
+  sheet.style.cssText = 'width:' + PLAN.w * k + 'px;height:' + PLAN.h * k + 'px;transform:translate(' + -x * k + 'px,' + -y * k + 'px)';
+  shown = cur.dev.filter(d => d.room === '101' || (wide && d.room === '102'));
   marks.innerHTML = '';
-  cur.dev.forEach(d => {
-    d.g = document.createElementNS(NS, 'g'); d.g.setAttribute('transform', 'translate(' + d.x + ' ' + d.y + ')'); d.g.innerHTML = '<circle class="hit" r="16"/><circle class="m" r="' + (d.type === 'light' || d.type === 'em' ? 19 : 14.5) + '"/>';
-    d.g.onclick = () => { if (moved) return; d.by = d.by ? '' : 'you, just now'; picked = d; if (window.track && !tried) { tried = true; track('used_plan_reader'); } say(PLAN.kinds[d.type] + ', ' + title(roomOf[d.room]) + (d.by ? '. Done by ' + d.by + '.' : '. Not done.')); draw(); };
+  shown.forEach(d => {
+    const near = Math.min(...shown.filter(o => o !== d).map(o => Math.hypot(o.x - d.x, o.y - d.y)));
+    d.g = document.createElementNS(NS, 'g'); d.g.setAttribute('transform', 'translate(' + d.x + ' ' + d.y + ')');
+    d.g.innerHTML = '<circle class="hit" r="' + Math.min(Math.max(22 / k, 18), near / 2) + '"/><circle class="m" r="' + (d.type === 'light' || d.type === 'em' ? 19 : 14.5) + '"/>';
+    d.g.onclick = () => { d.done = !d.done; if (window.track && !tried) { tried = true; track('used_plan_reader'); } draw(); };
     marks.append(d.g);
   });
-  $('.types').innerHTML = ''; $('.rooms').innerHTML = '';
-  [...new Set(cur.dev.map(d => d.type))].forEach(t => { const b = el('button', '', '<span>' + PLAN.kinds[t] + '</span><b></b>'); b.type = 'button'; b.dataset.t = t; b.onclick = () => { only = only === t ? null : t; if (only) { box(110, 190, 1780, 1110); say('Only this type: ' + PLAN.kinds[t].toLowerCase() + '.'); } else say('All devices.'); draw(); }; $('.types').append(b); });
-  PLAN.rooms.filter(r => cur.dev.some(d => d.room === r[0])).forEach(r => {
-    const li = el('li', '', '<button type="button" class="go"></button><em></em><button type="button"></button>'), all = cur.dev.filter(d => d.room === r[0]); li.all = all; li.name = title(r);
-    li.firstChild.textContent = li.name; li.firstChild.onclick = () => { box(r[2] - 30, r[3] - 30, r[4] + 60, r[5] + 60); say(li.name + '. ' + all.filter(d => d.by).length + ' of ' + all.length + ' done.'); };
-    li.lastChild.onclick = () => { const v = all.every(d => d.by) ? '' : 'you, just now'; all.forEach(d => { if (!v || !d.by) d.by = v; }); box(r[2] - 30, r[3] - 30, r[4] + 60, r[5] + 60); say(li.name + (v ? ' is done.' : ' is open again.')); draw(); };
-    $('.rooms').append(li);
-  });
-  $$('.sheets button').forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
-  say('Tap a device to mark it done. Drag to move the sheet.'); start(); draw();
+  draw();
 }
 function draw() {
-  const hide = $('#p-open').checked, done = cur.dev.filter(d => d.by).length;
-  cur.dev.forEach(d => d.g.setAttribute('class', (d.by ? 'done' : '') + ((only && d.type !== only) || (hide && d.by) ? ' off' : '') + (d === picked ? ' sel' : '')));
-  $('#p-done').textContent = done; $('#p-all').textContent = 'of ' + cur.dev.length + ' done on ' + cur.no; $('#p-bar').style.width = done / cur.dev.length * 100 + '%';
-  $$('.types button').forEach(b => { const all = cur.dev.filter(d => d.type === b.dataset.t); b.lastChild.textContent = all.filter(d => d.by).length + ' of ' + all.length; b.setAttribute('aria-pressed', String(only === b.dataset.t)); });
-  $$('.rooms li').forEach(li => { const n = li.all.filter(d => d.by).length, ok = n === li.all.length; li.className = ok ? 'ok' : ''; li.children[1].textContent = n + ' of ' + li.all.length; li.lastChild.textContent = ok ? 'Done' : 'Mark done'; li.lastChild.setAttribute('aria-label', li.name + (ok ? ': done, tap to undo' : ': mark done')); });
+  const n = shown.filter(d => d.done).length;
+  shown.forEach(d => d.g.setAttribute('class', d.done ? 'done' : ''));
+  $('#p-done').textContent = n; $('#p-all').textContent = 'of ' + shown.length + ' done'; $('#p-bar').style.width = n / shown.length * 100 + '%';
+  $('#p-allbtn').textContent = n === shown.length ? 'Start again' : 'Mark all done';
+}
+function openSheet(i) {
+  cur = PLAN.sheets[i]; $('#p-img').src = 'plan/' + cur.no + '.svg?v=2'; $('#p-img').alt = 'Sample ' + cur.name.toLowerCase() + ' plan of a classroom';
+  $$('.sheets button').forEach((b, k) => b.setAttribute('aria-pressed', String(k === i))); layout();
 }
 PLAN.sheets.forEach((s, i) => { const b = el('button', '', s.name); b.type = 'button'; b.onclick = () => openSheet(i); $('.sheets').append(b); });
-$('#p-open').onchange = draw;
-// Mouse: drag moves the sheet. Fingers scroll it, the browser does that by itself.
-let drag = null, moved = false;
-view.addEventListener('pointerdown', e => { moved = false; if (e.pointerType === 'mouse' && !e.button) drag = { x: e.clientX, y: e.clientY, l: view.scrollLeft, t: view.scrollTop }; });
-addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (!moved && Math.hypot(dx, dy) < 5) return; moved = true; view.classList.add('drag'); view.scrollLeft = drag.l - dx; view.scrollTop = drag.t - dy; });
-addEventListener('pointerup', () => { drag = null; view.classList.remove('drag'); });
-view.addEventListener('keydown', e => { const k = { ArrowLeft: [-60, 0], ArrowRight: [60, 0], ArrowUp: [0, -60], ArrowDown: [0, 60] }[e.key]; if (k) { e.preventDefault(); view.scrollBy(...k); } });
+$('#p-allbtn').onclick = () => { const v = !shown.every(d => d.done); shown.forEach(d => d.done = v); draw(); };
 openSheet(0);
-let vw = view.clientWidth; addEventListener('resize', () => { if (view.clientWidth !== vw) { vw = view.clientWidth; start(); } });
+let vw = view.clientWidth; addEventListener('resize', () => { if (view.clientWidth !== vw) { vw = view.clientWidth; layout(); } });
 
 // ---------- notifications, worded like the real ones ----------
 const bolt = '<span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4.5 13.6h6L9.6 22l9.9-12.6h-6.4z"/></svg></span>';

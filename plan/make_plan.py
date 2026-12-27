@@ -4,13 +4,15 @@ Draws the sample electrical sheets for the website, the way a CAD set looks:
 grey architectural background, black electrical work, single-line lettering.
 The school, the rooms and the devices are made up.
 
-Writes E1.01.svg (power), E1.02.svg (lighting), E1.03.svg (fire alarm) and plan.js (device positions).
+Writes E1.01.svg (power), E1.02.svg (lighting) and plan.js (device positions).
+The page shows only the top left rooms, so notes, title block and small numbers stay off (PAGE = False draws the full sheets, fire alarm too).
 Run:  python3 make_plan.py      (needs: pip install Hershey-Fonts)
 """
 import json, math, os
 from HersheyFonts import HersheyFonts
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+PAGE = True
 W, H, FT = 2400, 1600, 16
 BX, BY = 170, 236                      # top left corner of the building on the sheet
 X = lambda ft: round(BX + ft * FT, 1)
@@ -219,8 +221,9 @@ def power(s):
     I = .72                                                                                   # distance from the wall face
     def r_(kind, room, x, y, side, ckt, note=''):
         px, py = X(x), Y(y); rec(s, px, py, side, kind == 'quad'); put(s, kind, room, px, py)
-        off = {'N': (11, 13), 'S': (11, -13), 'W': (13, -12), 'E': (-13, -12)}[side]; s.text(px + off[0], py + off[1], ckt, 7, 'r' if side == 'E' else 'l')
-        if note: s.text(px + (-11 if side in 'NS' else off[0]), py + (off[1] if side in 'NS' else 13), note, 6.5, 'r' if side in 'NSE' else 'l')
+        off = {'N': (11, 13), 'S': (11, -13), 'W': (13, -12), 'E': (-13, -12)}[side]; 
+        if not PAGE: s.text(px + off[0], py + off[1], ckt, 7, 'r' if side == 'E' else 'l')
+        if note and not PAGE: s.text(px + (-11 if side in 'NS' else off[0]), py + (off[1] if side in 'NS' else 13), note, 6.5, 'r' if side in 'NSE' else 'l')
         return px, py
     def classroom(n, c, flip):
         _, _, x1, y1, x2, y2 = R[n]; t = 'S' if flip else 'N'; yw = y2 - I if flip else y1 + I; yd = y1 + I if flip else y2 - I; d = 'N' if flip else 'S'
@@ -229,7 +232,7 @@ def power(s):
              r_('dup', n, x2 - I, ya, 'E', str(c + 2)), r_('dup', n, x2 - I, yb, 'E', str(c + 2))]
         wire(s, a, .13 if not flip else -.13); b = r_('dup', n, x1 + 6, yd, d, str(c)); wire(s, [a[0], b], -.16 if not flip else .16)
         home(s, *b, 66, -54 if d == 'S' else 54, f'LP1-{c},{c + 2}')
-        jx, jy = X((x1 + x2) / 2), Y(y1 + (18.6 if flip else 7)); box(s, jx, jy, 'J'); put(s, 'jbox', n, jx, jy); keynote(s, jx - 26, jy, 1); home(s, jx, jy, 86, 0, f'LP1-{c + 4}', 2)
+        jx, jy = X((x1 + x2) / 2), Y(y1 + (18.6 if flip else 7)); box(s, jx, jy, 'J'); put(s, 'jbox', n, jx, jy); None if PAGE else keynote(s, jx - 26, jy, 1); home(s, jx, jy, 86, 0, f'LP1-{c + 4}', 2)
     classroom('101', 1, False); classroom('102', 7, False); classroom('105', 13, True)
     # art room
     n = '103'; a = [r_('gfi', n, 60.25 + I, 19.5, 'W', '19', 'GFI'), r_('dup', n, 60.25 + I, 11, 'W', '19'), r_('dup', n, 67, 1 + I, 'N', '19'), r_('quad', n, 73, 1 + I, 'N', '21'), r_('dup', n, 79, 1 + I, 'N', '21'), r_('dup', n, 85.75 - I, 7, 'E', '21'), r_('dup', n, 85.75 - I, 17, 'E', '21')]
@@ -336,11 +339,12 @@ KINDS = {'dup': 'Duplex receptacle', 'quad': 'Quad receptacle', 'gfi': 'GFCI rec
 DEFS = ('<defs><pattern id="brick" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#9a9a9a" stroke-width="1.6"/></pattern>'
         '<pattern id="key" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V6" stroke="#555" stroke-width="1.4"/></pattern></defs>')
 out = []
-for no, short, title, draw, notes, legend, keyed in SHEETS:
+for no, short, title, draw, notes, legend, keyed in SHEETS[:2] if PAGE else SHEETS:
     s = Sheet(); s.add(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">{DEFS}<path fill="#fff" d="M0 0H{W}V{H}H0z"/>')
     background(s)
     if no != 'E1.02': furniture(s)
-    frame(s, no, title, notes, legend, keyed); draw(s); s.add('</svg>')
+    None if PAGE else frame(s, no, title, notes, legend, keyed)
+    draw(s); s.add('</svg>')
     open(os.path.join(HERE, no + '.svg'), 'w').write('\n'.join(s.o)); out.append({'no': no, 'name': short, 'dev': s.dev}); print(no, len(s.dev), 'devices', os.path.getsize(os.path.join(HERE, no + '.svg')) // 1024, 'KB')
 rooms = [[n, nm.title(), round(X(a)), round(Y(b)), round((c - a) * FT), round((d - b) * FT)] for n, nm, a, b, c, d in ROOMS]
 open(os.path.join(HERE, 'plan.js'), 'w').write('// Written by make_plan.py: rooms and device positions on the sample sheets.\nconst PLAN = ' + json.dumps({'w': W, 'h': H, 'kinds': KINDS, 'rooms': rooms, 'sheets': out}, separators=(',', ':')) + ';\n')

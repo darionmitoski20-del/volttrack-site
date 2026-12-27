@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#0d1526">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="home.css?v=1">
+<link rel="stylesheet" href="home.css?v=2">
 <script src="track.js?v=7"></script>
 </head>
 <body>
@@ -56,24 +56,15 @@
 
 <section id="plans" class="paper">
   <div class="wrap">
-    <div class="intro"><h2>Count the plan in minutes. Then tap what is installed.</h2>
-    <p>Upload the electrical PDF. AI finds the devices and puts each one in a room. On site, your crew marks them done and you see the progress. Try it on this sample set: tap a device on the drawing.</p></div>
+    <div class="intro"><h2>AI counts the plan. Your crew taps what is done.</h2>
+    <p>Try it on this sample drawing: tap a device.</p></div>
     <div class="reader">
-      <div class="rtop"><div><p class="rname">Westfield Elementary</p><p class="rfile">Electrical plans, sample set.pdf</p></div>
-        <div class="sheets" role="group" aria-label="Sheet"></div></div>
-      <div class="rmain">
-        <div class="viewbox">
-          <div class="view" tabindex="0" aria-label="Electrical drawing. Drag to move, use the buttons to zoom."><div class="sheet"><img id="p-img" alt="" draggable="false"><svg id="p-marks" aria-hidden="true"></svg></div></div>
-          <div class="zoom"><button type="button" data-z="1" aria-label="Zoom in">+</button><button type="button" data-z="-1" aria-label="Zoom out">&minus;</button><button type="button" data-z="0">Fit</button></div>
-          <p class="tip" id="p-tip" role="status"></p>
-        </div>
-        <div class="counts">
-          <p class="prog"><b id="p-done"></b> <span id="p-all"></span></p>
-          <div class="bar" aria-hidden="true"><i id="p-bar"></i></div>
-          <label class="open"><input type="checkbox" id="p-open"> Show only what is not done</label>
-          <h3>Devices on this sheet</h3><div class="types" role="group" aria-label="Show one device type"></div>
-          <h3>Rooms</h3><ul class="rooms"></ul>
-        </div>
+      <div class="view"><div class="sheet"><img id="p-img" alt="" draggable="false"><svg id="p-marks" aria-hidden="true"></svg></div></div>
+      <div class="counts">
+        <div class="sheets" role="group" aria-label="Sheet"></div>
+        <p class="prog" role="status"><b id="p-done"></b> <span id="p-all"></span></p>
+        <div class="bar" aria-hidden="true"><i id="p-bar"></i></div>
+        <button type="button" class="btn ghost" id="p-allbtn"></button>
       </div>
     </div>
   </div>
@@ -157,8 +148,8 @@
 </main>
 
 <footer class="wrap foot"><span>© 2026 VoltTracking</span><a href="mailto:contact@volttracking.app">contact@volttracking.app</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></footer>
-<script src="plan/plan.js?v=1"></script>
-<script src="main.js?v=20"></script>
+<script src="plan/plan.js?v=2"></script>
+<script src="main.js?v=21"></script>
 <script src="quiz.js?v=6"></script>
 <script src="faq.js?v=3"></script>
 </body>
