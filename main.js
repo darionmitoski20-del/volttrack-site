@@ -10,7 +10,7 @@ const LEAD_API = 'https://yifstssweklevbuvzdnc.supabase.co/functions/v1/early-ac
 const THANK_YOU = first => [
   `Hi${first ? ' ' + first : ''},`,
   '',
-  "Thanks for asking for a VoltTrack free trial. We got your request!",
+  "Thanks for asking for a VoltTracking free trial. We got your request!",
   '',
   "We'll email you as soon as your account is ready. Your 14 free days start then. After that, your first month is 50% off. There is no setup fee, and no credit card is needed to start.",
   '',
@@ -18,7 +18,7 @@ const THANK_YOU = first => [
   '',
   'Questions, or want a quick walkthrough for your crew? Just reply to this email.',
   '',
-  'The VoltTrack team',
+  'The VoltTracking team',
   LEAD_EMAIL,
 ].join('\n');
 
@@ -38,7 +38,7 @@ document.querySelectorAll('.lead-form').forEach(form => {
     if (nameField && !nameField.value.trim()) { e.preventDefault(); show(msg, 'Please enter your name.', 'err'); nameField.focus(); return; }
     const name = nameField ? nameField.value.trim() : '';
     form.querySelector('[name=_autoresponse]').value = THANK_YOU(name.split(' ')[0]);
-    form.querySelector('[name=_subject]').value = 'New VoltTrack free trial: ' + (name || email);
+    form.querySelector('[name=_subject]').value = 'New VoltTracking free trial: ' + (name || email);
     const btn = form.querySelector('button[type=submit]');
     btn.disabled = true; btn.textContent = 'Sending...';
     // First try our own email service (thank-you email from contact@volttracking.app).

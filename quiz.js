@@ -31,7 +31,7 @@
     var people = a[0], jobs = a[1], plans = a[2], fix = a[3];
     var again = '<button type="button" class="quiz-link" data-again>Start again</button>';
     if (fix === 3 || (people === 0 && jobs === 0 && plans === 0)) {
-      out.innerHTML = '<p class="quiz-step">Our honest answer</p><h3 tabindex="-1">You may not need VoltTrack yet.</h3><ul class="feat"><li>'
+      out.innerHTML = '<p class="quiz-step">Our honest answer</p><h3 tabindex="-1">You may not need VoltTracking yet.</h3><ul class="feat"><li>'
         + (fix === 3 ? 'If your current way works, keep it.' : 'With a small crew and one or two jobs, paper can still do the job.')
         + '</li><li>Try the free demo, and come back when you add people or jobs.</li></ul><div class="quiz-actions"><a class="btn access" href="' + DEMO + '">Try the free demo</a></div>' + again;
       ev('quiz_done', 'result', 'not yet');
@@ -46,7 +46,7 @@
       if (fix === 2) why.push('AI reads your receipts, so you see material costs by job.');
       if (fix !== 0 && !more) why.push('Your crew logs hours by phone.');
       if (jobs === 2) why.push('All your job sites on one screen.');
-      out.innerHTML = '<p class="quiz-step">Best fit for you</p><h3 tabindex="-1">VoltTrack ' + p.n + '</h3><p class="quiz-price"><b>' + money(p.c) + '</b> / month</p><p class="quiz-offer">14 days free, then first month ' + money(p.c / 2) + '</p><ul class="feat">'
+      out.innerHTML = '<p class="quiz-step">Best fit for you</p><h3 tabindex="-1">VoltTracking ' + p.n + '</h3><p class="quiz-price"><b>' + money(p.c) + '</b> / month</p><p class="quiz-offer">14 days free, then first month ' + money(p.c / 2) + '</p><ul class="feat">'
         + why.slice(0, 4).map(function (t) { return '<li>' + t + '</li>'; }).join('')
         + '</ul>' + (more ? '<p class="quiz-more">Want AI on more than 15 sets a month? <a href="#early-access" data-plan="Business">Business</a> includes 40 for ' + money(PLANS[2].c) + ' a month.</p>' : '')
         + '<div class="quiz-actions"><a class="btn access" href="#early-access" data-plan="' + p.n + '">Start free trial</a><a class="btn ghost" href="' + DEMO + '">Try live demo</a></div>' + again;
