@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>VoltTracking | Preview of the new website</title>
+<meta name="description" content="Preview. Software for electrical contractors.">
+<meta name="theme-color" content="#0d1526">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="new.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="top">
+<header class="wrap head">
+  <a class="brand" href="#main" aria-label="VoltTracking"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4.5 13.6h6L9.6 22l9.9-12.6h-6.4z"/></svg></span>VoltTracking</a>
+  <nav id="nav" aria-label="Main"><a href="#plans">Plan reader</a><a href="#crew">Crew hours</a><a href="#job">On the job</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a></nav>
+  <a class="btn small" href="https://volttracking.app/#early-access">Start free trial</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</header>
+
+<main id="main">
+<section class="wrap hero">
+  <h1>See who is on site, and what the day costs.</h1>
+  <div class="lead">
+    <p>VoltTracking counts the devices on your plans, tracks crew hours from the phone and keeps every job site in one place.</p>
+    <div class="acts"><a class="btn" href="https://volttracking.app/#early-access">Start free trial</a><a class="btn line" href="https://app.volttracking.app/app">Open the live demo</a></div>
+    <p class="fine">14 days free, then 50% off your first month. No credit card.</p>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="board-h">
+  <h2 id="board-h" class="sr">A sample work day</h2>
+  <div class="board">
+    <div class="kpis">
+      <div class="clock"><span id="b-time">10:20 AM</span><button type="button" id="b-play">Play the day</button></div>
+      <dl>
+        <div><dt>On the clock</dt><dd><b id="k-on">4</b> of 4</dd></div>
+        <div><dt>Hours today</dt><dd><b id="k-hours"></b></dd></div>
+        <div><dt>Labor today</dt><dd><b id="k-cost"></b></dd></div>
+      </dl>
+    </div>
+    <div class="body">
+      <div class="lanes">
+        <div class="ruler"><span class="hint">Drag the time</span><div class="ticks" aria-hidden="true"></div>
+          <div class="slide"><input id="b-range" type="range" min="375" max="1005" step="5" value="620" aria-label="Time of day"></div></div>
+        <div class="rows"></div>
+      </div>
+      <aside>
+        <h3>Job sites now</h3><ul class="sites"></ul>
+        <h3>Latest</h3><ol class="feed"></ol>
+      </aside>
+    </div>
+  </div>
+  <p class="cap">A sample day with a made-up crew. Location is saved when a worker clocks in and out.</p>
+</section>
+</div>
+
+<section id="plans" class="paper">
+  <div class="wrap">
+    <div class="intro"><h2>Count the plan in minutes. Then tap what is installed.</h2>
+    <p>Upload the electrical PDF. AI finds the devices and puts each one in a room. On site, your crew marks them done and you see the progress. Try it: tap a device or a whole room.</p></div>
+    <div class="reader">
+      <figure>
+        <div class="sheetbox"><svg id="plan" viewBox="0 0 720 560" role="img" aria-label="Sample first floor power and lighting plan with seven rooms"></svg></div>
+        <figcaption><span><i class="ring"></i>Not done</span><span><i class="dot"></i>Done</span><span class="sheetno">E1.01 First floor, sample plan</span></figcaption>
+      </figure>
+      <div class="counts">
+        <p class="prog"><b id="p-done"></b> <span id="p-all"></span></p>
+        <div class="bar" aria-hidden="true"><i id="p-bar"></i></div>
+        <h3>Devices</h3><div class="types" role="group" aria-label="Show one device type"></div>
+        <h3>Rooms</h3><ul class="rooms"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="crew" class="wrap crew">
+  <div class="intro"><h2>Your crew taps once. You know right away.</h2>
+  <p>No calls at 7 AM and no paper on Friday. Tap Clock in on the phone and watch the office screen.</p></div>
+  <div class="pair">
+    <div class="phonewrap"><p class="who">Mike's phone</p>
+      <div class="phone"><div class="pbar"><span id="ph-now"></span><span>VoltTracking</span></div>
+        <div class="pbody">
+          <p class="hello">Hello, Mike</p>
+          <div class="pcard"><p class="site">Riverside High School</p><p class="addr">Your job site today</p>
+            <p class="timer" id="ph-timer">0:00:00</p><p class="state" id="ph-state" role="status">Not clocked in</p>
+            <button type="button" class="btn big" id="ph-in">Clock in</button>
+            <div class="two" id="ph-on" hidden><button type="button" class="btn line dark" id="ph-break">Start break</button><button type="button" class="btn stop" id="ph-out">Clock out</button></div>
+          </div>
+          <div class="pcard slim"><span>This week</span><b id="ph-week">31h 30m</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="office"><p class="who">Your office screen</p>
+      <div class="screen">
+        <div class="sline"><h3>Crew activity</h3><p><b id="of-on">3</b> of 6 on the clock</p></div>
+        <table><thead><tr><th>Employee</th><th class="hide">Job site</th><th>Clock in</th><th>Status</th></tr></thead><tbody id="of-rows"></tbody></table>
+        <div class="note" id="of-note" aria-live="polite">Waiting for Mike to clock in.</div>
+      </div>
+      <p class="after">Workers can also send you a correction if they forget to clock in. You approve it or not.</p>
+    </div>
+  </div>
+</section>
+
+<section id="job" class="job">
+  <div class="wrap">
+    <div class="intro"><h2>The office work, in the order it happens.</h2></div>
+    <div class="wire" role="tablist" aria-label="Steps of a job"></div>
+    <div class="step" id="step" role="tabpanel" tabindex="0"></div>
+  </div>
+</section>
+
+<section id="savings" class="yellow">
+  <div class="wrap sum">
+    <div><h2>What does paperwork cost you?</h2>
+      <label for="s-h">Office hours per week <output id="o-h"></output></label><input id="s-h" type="range" min="1" max="60" value="8">
+      <label for="s-r">Hourly cost <output id="o-r"></output></label><input id="s-r" type="range" min="10" max="200" step="5" value="55"></div>
+    <p class="total" aria-live="polite"><b id="o-c"></b>a month. Based on 4.3 weeks. What you save depends on how many hours the app takes off your desk.</p>
+  </div>
+</section>
+
+<section id="pricing" class="wrap price">
+  <div class="intro"><h2>One price for the whole company.</h2>
+  <p>You do not pay per worker. Every plan starts with 14 free days, then 50% off the first month.</p>
+  <div class="bill" role="group" aria-label="Billing"><button type="button" data-bill="m" aria-pressed="true">Monthly</button><button type="button" data-bill="y" aria-pressed="false">Yearly, 2 months free</button></div></div>
+  <div class="plans"></div>
+</section>
+
+<section id="faq" class="wrap faq"><h2>Questions</h2><div class="faq-list"></div></section>
+
+<section class="end"><div class="wrap"><h2>Try it on your next job.</h2><div class="acts"><a class="btn" href="https://volttracking.app/#early-access">Start free trial</a><a class="btn line" href="https://app.volttracking.app/app">Open the live demo</a></div></div></section>
+</main>
+
+<footer class="wrap foot"><span>© 2026 VoltTracking</span><a href="mailto:contact@volttracking.app">contact@volttracking.app</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></footer>
+<script src="new.js?v=1"></script>
+<script src="../faq.js?v=2"></script>
+</body>
+</html>
