@@ -64,41 +64,15 @@ nav{display:flex;gap:26px;margin-left:auto;font-size:16px}nav a{text-decoration:
 .rooms .go{flex:1;width:auto;text-align:left;font-weight:400;font-size:16px;color:var(--ink)}.rooms em{font-style:normal;color:var(--soft);font-size:15px;font-variant-numeric:tabular-nums}
 .rooms button{min-height:44px;width:92px;text-align:right;font-size:15px;font-weight:620;color:var(--blue)}.rooms button:hover{text-decoration:underline}.rooms .ok button:last-child{color:var(--green)}
 
-/* crew */
-.crew{padding:112px 0}
-.pair{display:grid;grid-template-columns:330px 1fr;gap:72px;margin-top:48px;align-items:start}
-.who{font-weight:650;margin-bottom:14px}
-.phone{border-radius:38px;background:var(--navy);padding:11px}
-.pbar{display:flex;justify-content:space-between;color:#fff;font-size:14px;padding:7px 22px 11px;font-variant-numeric:tabular-nums}
-.pbody{background:#f1f4fa;border-radius:28px;padding:24px 16px 20px;min-height:470px}
-.hello{font-size:22px;font-weight:700;padding:0 6px 16px}
-.pcard{background:#fff;border-radius:16px;padding:20px}.pcard .site{font-weight:650}.pcard .addr{font-size:15px;color:var(--soft)}
-.timer{font-size:46px;font-weight:720;font-stretch:104%;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:18px;line-height:1.1}
-.state{font-size:15px;color:var(--soft);margin-bottom:20px;min-height:47px}.state.on{color:var(--green)}
-.btn.big{width:100%;min-height:62px;font-size:19px;border-radius:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two .btn{padding:0;min-height:62px;font-size:16px}.btn.stop{background:var(--navy);color:#fff}.btn.stop:hover{background:#263555}
-.pcard.slim{display:flex;justify-content:space-between;margin-top:12px;padding:16px 20px}
-.screen{border-radius:12px;box-shadow:0 0 0 1px var(--line);overflow:hidden}
-.sline{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:20px 24px}.sline h3{font-size:19px}.sline b{font-size:24px}
-table{width:100%;border-collapse:collapse;font-size:16px}th{text-align:left;font-weight:500;font-size:14px;color:var(--soft);background:#f5f7fb}th,td{padding:13px 12px;border-top:1px solid #e2e8f3}th:first-child,td:first-child{padding-left:24px}
-td{font-variant-numeric:tabular-nums}td:first-child{font-weight:620}td .w{color:var(--green);font-weight:620}td .b{color:#8a5a00;font-weight:620}td .o{color:var(--soft)}
-tr.new td{background:#fff6cf}
-.note{padding:16px 24px;border-top:1px solid var(--line);background:#f8fafd;font-size:16px;color:var(--soft)}.note.hit{background:var(--navy);color:#fff}
-.after{margin-top:20px;font-size:16px;color:var(--soft);max-width:60ch}
-
-/* job steps on one wire */
-.job{background:var(--navy);color:#fff;padding:104px 0}.job :focus-visible{outline-color:var(--volt)}
-.wire{display:grid;grid-template-columns:repeat(5,1fr);margin-top:56px}
-.wire button{position:relative;text-align:left;padding:32px 12px 16px 0;font-size:18px;font-weight:620;color:#aebad2;min-height:44px}
-.wire button:before{content:'';position:absolute;top:8px;left:0;right:0;height:4px;background:#33425f}
-.wire button:last-child:before{right:auto;width:20px}.wire button:after{content:'';position:absolute;top:0;left:0;width:20px;height:20px;border-radius:50%;background:var(--navy);box-shadow:inset 0 0 0 4px #33425f}
-.wire .past:before{background:var(--volt)}.wire .past:after,.wire [aria-selected=true]:after{box-shadow:inset 0 0 0 4px var(--volt)}
-.wire [aria-selected=true]{color:#fff}.wire [aria-selected=true]:after{background:var(--volt)}.wire button:hover{color:#fff}
-.step{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;margin-top:36px;align-items:center;min-height:442px}
-.step .say h3{font-size:clamp(24px,2.4vw,32px);line-height:1.15;font-weight:700;font-stretch:108%;letter-spacing:-.015em}.step .say p{margin-top:16px;font-size:18px;color:#c6d0e4;max-width:46ch}
-.slip{background:#fff;color:var(--ink);border-radius:12px;padding:24px 28px}
-.slip h4{margin:0 0 4px;font-size:19px;font-weight:680}.slip>p{color:var(--soft);font-size:15px;margin-bottom:12px}
-.slip li{display:flex;justify-content:space-between;gap:18px;padding:12px 0;border-top:1px solid #e2e8f3;font-variant-numeric:tabular-nums}.slip li b{font-weight:650;text-align:right}
-.slip li.sum{border-top:2px solid var(--ink);font-weight:700}.slip .btn{width:100%;margin-top:14px}.slip .btn[disabled]{background:#dff3ea;color:var(--green);cursor:default}
+/* your texts against your notifications */
+.msgs{background:var(--navy);color:#fff;padding:104px 0}
+.msgs .two2{display:grid;grid-template-columns:1fr 1fr;gap:88px;margin-top:48px;align-items:start}
+.msgs h3{font-size:21px;font-weight:680;margin-bottom:22px}.msgs .l h3{color:#aebad2}.msgs .r h3{color:var(--volt)}
+.chat{display:flex;flex-direction:column;gap:8px}.chat li{max-width:78%;padding:11px 16px;border-radius:20px;font-size:17px;line-height:1.35;background:#26334f;align-self:flex-start}
+.chat .me{align-self:flex-end;background:#2f62d8}.chat .t{align-self:center;background:none;color:#8f9dbb;font-size:14px;padding:10px 0 2px;max-width:none}.chat .none{align-self:flex-end;background:none;color:#8f9dbb;font-size:14px;padding:0 4px}
+.push{display:grid;gap:12px}.push li{display:grid;grid-template-columns:44px 1fr auto;gap:2px 14px;background:#fff;color:var(--ink);border-radius:18px;padding:16px 18px}
+.push .mark{grid-row:1/3;width:44px;height:44px;border-radius:11px}.push .mark svg{width:26px}.push b{font-weight:680;font-size:17px;line-height:1.3}.push time{font-size:14px;color:var(--soft)}.push p{grid-column:2/4;font-size:16px;line-height:1.4;color:var(--soft)}
+.msgs .foot2{margin-top:44px;font-size:19px;color:#c6d0e4;max-width:60ch}
 
 /* savings */
 .yellow{background:var(--volt);padding:88px 0}.yellow :focus-visible{outline-color:var(--navy)}
@@ -127,8 +101,7 @@ tr.new td{background:#fff6cf}
 
 @media(max-width:1020px){
   .hero{grid-template-columns:1fr;gap:28px;padding-top:44px}.lead{max-width:600px}
-  .rmain,.step{grid-template-columns:1fr}.viewbox{border-right:0;border-bottom:1px solid var(--line)}.view{height:560px}.counts{height:auto}
-  .pair{gap:40px}.step{gap:28px}
+  .rmain{grid-template-columns:1fr}.viewbox{border-right:0;border-bottom:1px solid var(--line)}.view{height:560px}.counts{height:auto}
   .btn.small{margin-left:auto}.menu{display:block;min-height:44px;padding:0 4px;font-weight:600}
   nav{display:none}nav.open{display:flex;flex-direction:column;gap:0;position:absolute;z-index:8;top:80px;left:0;right:0;background:var(--navy);padding:8px 24px 24px;border-top:1px solid #33425f}nav.open a{padding:13px 0;font-size:18px}
 }
@@ -137,10 +110,8 @@ tr.new td{background:#fff6cf}
   .head{height:68px;gap:14px}nav.open{top:68px}.brand{font-size:18px;gap:8px}.mark{width:32px;height:32px}.btn.small{padding:0 13px;font-size:14px}
   .hero{padding:32px 0 34px}.acts .btn{flex:1 1 auto}
   .shot img{border-radius:22px;max-width:400px;margin-inline:auto}.says{grid-template-columns:1fr;gap:22px}.says h2{font-size:21px}.says p{max-width:none}
-  .paper,.job{padding:68px 0}.paper{margin-top:60px}.crew,.price{padding:72px 0}.reader{margin:32px -18px 0;border-radius:0}.rtop{flex-direction:column;align-items:stretch;padding:14px 18px;gap:12px}.sheets button{flex:1;padding:0 6px}.view{height:440px;overflow:auto}.counts{padding:20px 18px}.intro p{font-size:17px}
-  .pair{grid-template-columns:1fr;margin-top:32px}.phone{max-width:340px;margin-inline:auto}.phonewrap .who{text-align:center}.hide,td:nth-child(2){display:none}th,td{padding:12px 8px}th:first-child,td:first-child{padding-left:18px}.sline,.note{padding-inline:18px}
-  .wire{grid-template-columns:1fr;margin-top:30px}.wire button{padding:9px 0 9px 36px;min-height:48px;font-size:17px}.wire button:before{top:0;bottom:0;left:8px;right:auto;width:4px;height:auto}.wire button:last-child:before{bottom:50%;width:4px}.wire button:first-child:before{top:50%}.wire button:after{top:14px}
-  .step{margin-top:24px;min-height:0}.slip{padding:20px}
+  .paper,.msgs{padding:68px 0}.paper{margin-top:60px}.price{padding:72px 0}.reader{margin:32px -18px 0;border-radius:0}.rtop{flex-direction:column;align-items:stretch;padding:14px 18px;gap:12px}.sheets button{flex:1;padding:0 6px}.view{height:440px;overflow:auto}.counts{padding:20px 18px}.intro p{font-size:17px}
+  .msgs .two2{grid-template-columns:1fr;gap:44px;margin-top:32px}
   .yellow{padding:60px 0}.sum{grid-template-columns:1fr;gap:36px}
   .plans{grid-template-columns:1fr}.plan,.plan:first-child,.plan:last-child{padding:28px 0}.plan+.plan{border-left:0;border-top:4px solid var(--ink)}.plan .d,.plan .f{min-height:0}
   .bill{display:flex}.bill button{flex:1;padding:0 8px;font-size:15px}

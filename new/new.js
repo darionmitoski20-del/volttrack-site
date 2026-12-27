@@ -59,57 +59,14 @@ view.addEventListener('keydown', e => { const k = { ArrowLeft: [-60, 0], ArrowRi
 open(0);
 let vw = view.clientWidth; addEventListener('resize', () => { if (view.clientWidth !== vw) { vw = view.clientWidth; start(); } });
 
-// ---------- phone and office ----------
-const now = () => new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
-const OFF = [['Carlos Rivera', 'Lincoln Elementary Gym', '6:28 AM', 'w', 'Working'], ['Jake Sullivan', 'Oak Street Medical', '7:27 AM', 'w', 'Working'], ['Danny Kowalski', 'Main Street Retail', '8:01 AM', 'w', 'Working'], ['Luis Ortega', '', '', 'o', 'Off shift'], ['Ryan Mitchell', '', '', 'o', 'Off shift']];
-const mike = { start: 0, sec: 0, state: 'off', inAt: '' };
-let tick = 0;
-function office() {
-  const m = mike.state === 'off' ? ['Mike Torres', '', '', 'o', 'Off shift'] : ['Mike Torres', 'Riverside High School', mike.inAt, mike.state === 'break' ? 'b' : 'w', mike.state === 'break' ? 'On break' : 'Working'];
-  $('#of-rows').innerHTML = [m, ...OFF].map((r, i) => '<tr' + (!i && mike.state !== 'off' ? ' class="new"' : '') + '><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td><span class="' + r[3] + '">' + r[4] + '</span></td></tr>').join('');
-  $('#of-on').textContent = mike.state === 'off' ? 3 : 4;
-}
-function phone(state, text, note) {
-  mike.state = state; clearInterval(tick);
-  if (state === 'work') { const base = Date.now() - mike.sec * 1000; tick = setInterval(() => { mike.sec = Math.floor((Date.now() - base) / 1000); time(); }, 250); }
-  $('#ph-in').hidden = state !== 'off'; $('#ph-on').hidden = state === 'off'; $('#ph-break').textContent = state === 'break' ? 'End break' : 'Start break';
-  $('#ph-state').textContent = text; $('#ph-state').className = 'state' + (state === 'work' ? ' on' : '');
-  $('#of-note').textContent = note; $('#of-note').className = 'note hit'; time(); office();
-}
-const time = () => { const s = mike.sec; $('#ph-timer').textContent = Math.floor(s / 3600) + ':' + String(Math.floor(s / 60) % 60).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); $('#ph-now').textContent = now(); };
-$('#ph-in').onclick = () => { mike.sec = 0; mike.inAt = now(); phone('work', 'Clocked in at ' + mike.inAt + '. Location saved.', 'Mike Torres clocked in at Riverside High School, ' + mike.inAt + '.'); $('#ph-break').focus({ preventScroll: true }); };
-$('#ph-break').onclick = () => mike.state === 'work' ? phone('break', 'On break since ' + now() + '. The timer is paused.', 'Mike Torres started a break, ' + now() + '.') : phone('work', 'Back to work. Clocked in at ' + mike.inAt + '.', 'Mike Torres is back from break, ' + now() + '.');
-$('#ph-out').onclick = () => { phone('off', 'Clocked out at ' + now() + '. Location saved.', 'Mike Torres clocked out, ' + now() + '.'); $('#ph-in').focus({ preventScroll: true }); };
-time(); office();
-
-// ---------- steps ----------
-const rows = list => '<ul>' + list.map(([a, b, c]) => '<li' + (c ? ' class="' + c + '"' : '') + '><span>' + a + '</span><b>' + b + '</b></li>').join('') + '</ul>';
-const STEPS = [
-  ['Schedule', 'Everyone knows where to go', 'Pick the job site and the people for each day. One tap sends the plan to the crew, and they see it on their phones.',
-    '<h4>Monday, December 28</h4><p>Schedule</p>' + rows([['Riverside High School', 'Mike, Luis'], ['Oak Street Medical', 'Jake'], ['Lincoln Elementary Gym', 'Carlos, Ryan'], ['Main Street Retail', 'Danny']]) + '<button type="button" class="btn" data-done="Sent to 6 people">Send to crew</button>'],
-  ['Timesheets', 'Hours come in without chasing anyone', 'Workers get a reminder by email and on the phone to send their hours. You check the week and approve it.',
-    '<h4>Mike Torres, this week</h4><p>Riverside High School</p>' + rows([['Monday', '8h 05m'], ['Tuesday', '8h 00m'], ['Wednesday', '7h 25m'], ['Thursday', '8h 00m'], ['Total', '31h 30m', 'sum']]) + '<button type="button" class="btn" data-done="Approved">Approve</button>'],
-  ['Receipts', 'Take a photo, not a shoebox', 'Photograph the supply house receipt. AI reads the items and prices and puts them on the right job site.',
-    '<h4>Supply receipt</h4><p>Added to Oak Street Medical</p>' + rows([['3/4 in. EMT, 10 ft', '$124'], ['Couplings and connectors', '$36'], ['4 in. square boxes', '$48'], ['Total', '$208', 'sum']])],
-  ['Inspections', 'Nobody forgets the inspector', 'You and your crew are reminded 3 days before and 1 day before, by email and on the phone.',
-    '<h4>Rough-in inspection</h4><p>Riverside High School, Thursday at 9:00 AM</p>' + rows([['Monday, 3 days before', 'You and 3 workers told'], ['Wednesday, 1 day before', 'You and 3 workers told'], ['Thursday', 'Inspection day']])],
-  ['Reports', 'Hours and labor, ready to export', 'Choose the dates, the job site or the worker. Export the report for payroll or for your own records.',
-    '<h4>Labor report, December</h4><p>By job site</p>' + rows([['Riverside High School', '118h, $5,428'], ['Lincoln Elementary Gym', '96h, $4,224'], ['Oak Street Medical', '71h, $2,982'], ['Total', '285h, $12,634', 'sum']])],
-];
-STEPS.forEach(([n], i) => {
-  const b = el('button', '', n); b.type = 'button'; b.setAttribute('role', 'tab'); b.id = 'tab' + i; b.setAttribute('aria-controls', 'step');
-  b.onclick = () => step(i);
-  b.onkeydown = e => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); const j = (i + d + STEPS.length) % STEPS.length; step(j); $('#tab' + j).focus(); } };
-  $('.wire').append(b);
-});
-function step(i) {
-  $$('.wire button').forEach((b, j) => { b.setAttribute('aria-selected', String(i === j)); b.tabIndex = i === j ? 0 : -1; b.className = j < i ? 'past' : ''; });
-  const [, h, p, slip] = STEPS[i];
-  $('#step').setAttribute('aria-labelledby', 'tab' + i);
-  $('#step').innerHTML = '<div class="say"><h3>' + h + '</h3><p>' + p + '</p></div><div class="slip">' + slip + '</div>';
-}
-$('#step').addEventListener('click', e => { const b = e.target.closest('[data-done]'); if (b) { b.textContent = b.dataset.done; b.disabled = true; } });
-step(0);
+// ---------- notifications, worded like the real ones ----------
+const bolt = '<span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4.5 13.6h6L9.6 22l9.9-12.6h-6.4z"/></svg></span>';
+$('#push').innerHTML = [
+  ['Inspection in 3 days: Rough-in', 'Mon 8:00 AM', 'Riverside High School, Thu at 9:00 AM.'],
+  ['Reminder sent', 'Fri 2:00 PM', '2 crew members were asked to submit hours for this week.'],
+  ['Mike Torres submitted hours', 'Fri 3:12 PM', 'Mike Torres submitted 41h 30m for this week.'],
+  ['All hours are in', 'Fri 3:40 PM', 'Everybody with hours that week has submitted. You can approve them now.'],
+].map(([t, w, p]) => '<li>' + bolt + '<b>' + t + '</b><time>' + w + '</time><p>' + p + '</p></li>').join('');
 
 // ---------- savings ----------
 const save = () => { const h = +$('#s-h').value, r = +$('#s-r').value; $('#o-h').value = h; $('#o-r').value = '$' + r; $('#o-c').textContent = usd(h * r * 4.3); };

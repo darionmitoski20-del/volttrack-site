@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0d1526">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="new.css?v=4">
+<link rel="stylesheet" href="new.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -18,7 +18,7 @@
 <div class="top">
 <header class="wrap head">
   <a class="brand" href="#main" aria-label="VoltTracking"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4.5 13.6h6L9.6 22l9.9-12.6h-6.4z"/></svg></span>VoltTracking</a>
-  <nav id="nav" aria-label="Main"><a href="#plans">Plan reader</a><a href="#crew">Crew hours</a><a href="#job">On the job</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a></nav>
+  <nav id="nav" aria-label="Main"><a href="#plans">Plan reader</a><a href="#week">Reminders</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a></nav>
   <a class="btn small" href="https://volttracking.app/#early-access">Start free trial</a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
 </header>
@@ -71,41 +71,27 @@
   </div>
 </section>
 
-<section id="crew" class="wrap crew">
-  <div class="intro"><h2>Your crew taps once. You know right away.</h2>
-  <p>No calls at 7 AM and no paper on Friday. Tap Clock in on the phone and watch the office screen.</p></div>
-  <div class="pair">
-    <div class="phonewrap"><p class="who">Mike's phone</p>
-      <div class="phone"><div class="pbar"><span id="ph-now"></span><span>VoltTracking</span></div>
-        <div class="pbody">
-          <p class="hello">Hello, Mike</p>
-          <div class="pcard"><p class="site">Riverside High School</p><p class="addr">Your job site today</p>
-            <p class="timer" id="ph-timer">0:00:00</p><p class="state" id="ph-state" role="status">Not clocked in</p>
-            <button type="button" class="btn big" id="ph-in">Clock in</button>
-            <div class="two" id="ph-on" hidden><button type="button" class="btn line dark" id="ph-break">Start break</button><button type="button" class="btn stop" id="ph-out">Clock out</button></div>
-          </div>
-          <div class="pcard slim"><span>This week</span><b id="ph-week">31h 30m</b></div>
-        </div>
-      </div>
-    </div>
-    <div class="office"><p class="who">Your office screen</p>
-      <div class="screen">
-        <div class="sline"><h3>Crew activity</h3><p><b id="of-on">3</b> of 6 on the clock</p></div>
-        <table><thead><tr><th>Employee</th><th class="hide">Job site</th><th>Clock in</th><th>Status</th></tr></thead><tbody id="of-rows"></tbody></table>
-        <div class="note" id="of-note" aria-live="polite">Waiting for Mike to clock in.</div>
-      </div>
-      <p class="after">Workers can also send you a correction if they forget to clock in. You approve it or not.</p>
-    </div>
+<section id="week" class="msgs"><div class="wrap">
+  <h2>Fewer texts to send. The app tells you.</h2>
+  <div class="two2">
+    <div class="l"><h3>Your phone now</h3>
+      <ul class="chat">
+        <li class="t">Monday 6:52 AM</li>
+        <li class="me">Mike are you at the school?</li>
+        <li>Which one</li>
+        <li class="me">Riverside. I sent you the address last night</li>
+        <li class="t">Friday 4:40 PM</li>
+        <li class="me">I still need your hours for this week</li>
+        <li class="me">Hello?</li>
+        <li class="none">Delivered</li>
+        <li class="t">Friday 7:15 PM</li>
+        <li>40 I think. Maybe 42</li>
+      </ul></div>
+    <div class="r"><h3>Your phone with VoltTracking</h3>
+      <ul class="push" id="push"></ul></div>
   </div>
-</section>
-
-<section id="job" class="job">
-  <div class="wrap">
-    <div class="intro"><h2>The office work, in the order it happens.</h2></div>
-    <div class="wire" role="tablist" aria-label="Steps of a job"></div>
-    <div class="step" id="step" role="tabpanel" tabindex="0"></div>
-  </div>
-</section>
+  <p class="foot2">Your crew gets the schedule and the reminders the same way, on the phone. They can also get the reminders for hours by email.</p>
+</div></section>
 
 <section id="savings" class="yellow">
   <div class="wrap sum">
@@ -130,7 +116,7 @@
 
 <footer class="wrap foot"><span>© 2026 VoltTracking</span><a href="mailto:contact@volttracking.app">contact@volttracking.app</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></footer>
 <script src="plan/plan.js?v=1"></script>
-<script src="new.js?v=2"></script>
+<script src="new.js?v=4"></script>
 <script src="../faq.js?v=2"></script>
 </body>
 </html>
