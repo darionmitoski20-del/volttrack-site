@@ -2,126 +2,62 @@
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
 const usd = v => '$' + Math.round(v).toLocaleString('en-US');
-const hm = m => Math.floor(m / 60) + 'h ' + String(Math.floor(m % 60)).padStart(2, '0') + 'm';
-const clock = m => { const h = Math.floor(m / 60) % 24; return (h % 12 || 12) + ':' + String(Math.floor(m % 60)).padStart(2, '0') + (h < 12 ? ' AM' : ' PM'); };
-const at = (h, m = 0) => h * 60 + m;
 
 // ---------- menu ----------
 $('.menu').onclick = () => $('.menu').setAttribute('aria-expanded', String($('#nav').classList.toggle('open')));
 $('#nav').onclick = () => { $('#nav').classList.remove('open'); $('.menu').setAttribute('aria-expanded', 'false'); };
 
-// ---------- the work day ----------
-const FROM = at(6, 15), TO = at(16, 45);
-const CREW = [
-  { n: 'Carlos Rivera', rate: 44, s: [['Lincoln Elementary Gym', at(6, 28), at(11)], ['Lincoln Elementary Gym', at(11, 30), at(14, 33)]] },
-  { n: 'Mike Torres', rate: 48, s: [['Riverside High School', at(6, 56), at(12)], ['Riverside High School', at(12, 30), at(15, 31)]] },
-  { n: 'Jake Sullivan', rate: 42, s: [['Oak Street Medical', at(7, 27), at(11, 35)], ['Main Street Retail', at(12, 10), at(16, 2)]] },
-  { n: 'Danny Kowalski', rate: 38, s: [['Main Street Retail', at(8, 1), at(12)], ['Main Street Retail', at(12, 30), at(16, 28)]] },
-];
-const SITES = [...new Set(CREW.flatMap(c => c.s.map(x => x[0])))];
-const EVENTS = CREW.flatMap(c => {
-  const f = c.n.split(' ')[0], [a, b] = c.s;
-  return [[a[1], f + ' clocked in at ' + a[0]], [a[2], f + ' started a break'], [b[1], f + ' is back, at ' + b[0]], [b[2], f + ' clocked out']];
-}).concat([[at(8), 'Reminder sent: rough-in inspection at Riverside is in 3 days'], [at(14, 41), 'Carlos sent his hours for the week']]).sort((x, y) => x[0] - y[0]);
-const pos = m => (m - FROM) / (TO - FROM) * 100;
+// ---------- plan reader: the sheets and device positions come from plan/ ----------
+const view = $('.view'), sheet = $('.sheet'), marks = $('#p-marks'), NS = 'http://www.w3.org/2000/svg';
+const WHO = ['Mike Torres, Dec 21, 2:14 PM', 'Jake Sullivan, Dec 22, 10:35 AM', 'Mike Torres, Dec 23, 1:50 PM'];
+const roomOf = Object.fromEntries(PLAN.rooms.map(r => [r[0], r])), title = r => r[0] + ' ' + r[1];
+PLAN.sheets.forEach((s, n) => { s.dev = s.dev.map(([type, room, x, y], i) => ({ type, room, x, y, by: (n < 2 && room === '101') || (n === 0 && (room === '102' || (room === '103' && i % 2))) ? WHO[i % 3] : '' })); });
+let cur, scale = 1, only = null, picked = null;
+marks.setAttribute('viewBox', '0 0 ' + PLAN.w + ' ' + PLAN.h);
+const box = (x, y, w, h, max = 1.7) => { scale = Math.min(view.clientWidth / w, view.clientHeight / h, max); size(); view.scrollLeft = (x + w / 2) * scale - view.clientWidth / 2; view.scrollTop = (y + h / 2) * scale - view.clientHeight / 2; };
+const size = () => { sheet.style.width = PLAN.w * scale + 'px'; sheet.style.height = PLAN.h * scale + 'px'; $$('#p-marks .hit').forEach(h => h.setAttribute('r', Math.min(30, Math.max(16, 15 / scale)))); };
+const fit = () => box(0, 0, PLAN.w, PLAN.h);
+const start = () => view.clientWidth > 600 ? box(150, 180, 1010, 800) : box(150, 215, 520, 560);
+const zoomBy = f => { const cx = (view.scrollLeft + view.clientWidth / 2) / scale, cy = (view.scrollTop + view.clientHeight / 2) / scale; scale = Math.min(2.4, Math.max(view.clientWidth / PLAN.w, scale * f)); size(); view.scrollLeft = cx * scale - view.clientWidth / 2; view.scrollTop = cy * scale - view.clientHeight / 2; };
+$$('.zoom button').forEach(b => b.onclick = () => +b.dataset.z ? zoomBy(+b.dataset.z > 0 ? 1.35 : 1 / 1.35) : fit());
+const say = t => { $('#p-tip').textContent = t; };
 
-for (let h = 7; h <= 16; h++) { const t = el('span', '', h === 7 ? '7 AM' : h === 12 ? '12 PM' : String(h > 12 ? h - 12 : h)); t.style.left = pos(h * 60) + '%'; $('.ticks').append(t); }
-CREW.forEach(c => {
-  const lane = el('div', 'lane', '<div class="p"><b>' + c.n + '</b><span></span></div><div class="track"></div>'), tr = lane.lastChild;
-  c.state = lane.querySelector('span');
-  c.fill = c.s.map(([job, a, b]) => {
-    const seg = el('div', 'seg', '<i></i><em>' + job + '</em>'); seg.style.left = pos(a) + '%'; seg.style.width = pos(b) - pos(a) + '%'; tr.append(seg); return seg.firstChild;
+function open(i) {
+  cur = PLAN.sheets[i]; only = null; picked = null; $('#p-img').src = 'plan/' + cur.no + '.svg'; $('#p-img').alt = 'Sample drawing ' + cur.no + ', first floor ' + cur.name.toLowerCase() + ' plan';
+  marks.innerHTML = '';
+  cur.dev.forEach(d => {
+    d.g = document.createElementNS(NS, 'g'); d.g.setAttribute('transform', 'translate(' + d.x + ' ' + d.y + ')'); d.g.innerHTML = '<circle class="hit" r="16"/><circle class="m" r="' + (d.type === 'light' || d.type === 'em' ? 19 : 14.5) + '"/>';
+    d.g.onclick = () => { if (moved) return; d.by = d.by ? '' : 'you, just now'; picked = d; say(PLAN.kinds[d.type] + ', ' + title(roomOf[d.room]) + (d.by ? '. Done by ' + d.by + '.' : '. Not done.')); draw(); };
+    marks.append(d.g);
   });
-  $('.rows').append(lane);
-});
-SITES.forEach(s => $('.sites').append(el('li', '', '<span>' + s + '</span><b></b>')));
-
-function day(t) {
-  let on = 0, mins = 0, cost = 0; const here = {};
-  CREW.forEach(c => {
-    let label = 'Starts at ' + clock(c.s[0][1]), cls = '';
-    c.s.forEach(([job, a, b], i) => {
-      const w = Math.min(Math.max(t - a, 0), b - a); mins += w; cost += w / 60 * c.rate;
-      c.fill[i].style.width = w / (b - a) * 100 + '%';
-      if (t >= a && t < b) { on++; here[job] = (here[job] || 0) + 1; label = 'On site since ' + clock(a); cls = 'on'; }
-      else if (t >= b) { label = i ? 'Done for today' : 'On break'; cls = i ? '' : 'brk'; }
-    });
-    c.state.textContent = label; c.state.className = cls;
+  $('.types').innerHTML = ''; $('.rooms').innerHTML = '';
+  [...new Set(cur.dev.map(d => d.type))].forEach(t => { const b = el('button', '', '<span>' + PLAN.kinds[t] + '</span><b></b>'); b.type = 'button'; b.dataset.t = t; b.onclick = () => { only = only === t ? null : t; if (only) { box(110, 190, 1780, 1110); say('Only this type: ' + PLAN.kinds[t].toLowerCase() + '.'); } else say('All devices.'); draw(); }; $('.types').append(b); });
+  PLAN.rooms.filter(r => cur.dev.some(d => d.room === r[0])).forEach(r => {
+    const li = el('li', '', '<button type="button" class="go"></button><em></em><button type="button"></button>'), all = cur.dev.filter(d => d.room === r[0]); li.all = all; li.name = title(r);
+    li.firstChild.textContent = li.name; li.firstChild.onclick = () => { box(r[2] - 30, r[3] - 30, r[4] + 60, r[5] + 60); say(li.name + '. ' + all.filter(d => d.by).length + ' of ' + all.length + ' done.'); };
+    li.lastChild.onclick = () => { const v = all.every(d => d.by) ? '' : 'you, just now'; all.forEach(d => { if (!v || !d.by) d.by = v; }); box(r[2] - 30, r[3] - 30, r[4] + 60, r[5] + 60); say(li.name + (v ? ' is done.' : ' is open again.')); draw(); };
+    $('.rooms').append(li);
   });
-  $('#b-time').textContent = clock(t); $('#k-on').textContent = on; $('#k-hours').textContent = hm(mins); $('#k-cost').textContent = usd(cost);
-  $('.rows').style.setProperty('--at', pos(t) / 100);
-  $$('.sites li').forEach((li, i) => { const n = here[SITES[i]] || 0; li.className = n ? 'on' : ''; li.lastChild.textContent = n ? n + ' on site' : 'Nobody'; });
-  $('.feed').innerHTML = EVENTS.filter(e => e[0] <= t).slice(-2).reverse().map(e => '<li><time>' + clock(e[0]) + '</time>' + e[1] + '</li>').join('') || '<li>Nobody has clocked in yet.</li>';
-  const r = $('#b-range'); r.value = t; r.setAttribute('aria-valuetext', clock(t) + ', ' + on + ' on the clock, ' + usd(cost) + ' labor');
+  $$('.sheets button').forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+  say('Tap a device to mark it done. Drag to move the sheet.'); start(); draw();
 }
-let raf = 0;
-const stop = () => { cancelAnimationFrame(raf); raf = 0; $('#b-play').textContent = 'Play the day'; };
-$('#b-range').oninput = e => { stop(); day(+e.target.value); };
-$('#b-play').onclick = () => {
-  if (raf) return stop();
-  let t = +$('#b-range').value >= TO - 10 ? FROM : +$('#b-range').value, last = performance.now();
-  $('#b-play').textContent = 'Pause';
-  const go = now => { t = Math.min(TO, t + (now - last) * .055); last = now; day(t); if (t >= TO) return stop(); raf = requestAnimationFrame(go); };
-  raf = requestAnimationFrame(go);
-};
-// Dragging anywhere on the rows moves the time too. A vertical swipe on a phone still scrolls the page.
-const pick = e => { const b = $('.track').getBoundingClientRect(); stop(); day(Math.round((FROM + Math.min(1, Math.max(0, (e.clientX - b.left) / b.width)) * (TO - FROM)) / 5) * 5); };
-$('.rows').style.touchAction = 'pan-y';
-$('.rows').addEventListener('pointerdown', e => { if (e.button) return; $('.rows').setPointerCapture(e.pointerId); pick(e); });
-$('.rows').addEventListener('pointermove', e => { if ($('.rows').hasPointerCapture(e.pointerId)) pick(e); });
-day(at(10, 20));
-
-// ---------- plan reader ----------
-const TYPES = { rec: 'Receptacles', light: 'Lights', sw: 'Switches', data: 'Data outlets', fire: 'Fire alarm' };
-// name, x, y, w, h, door [x, y, along], devices as "type x y"
-const ROOMS = [
-  ['Classroom 101', 10, 10, 270, 230, [214, 240], 'rec 30 70,rec 30 170,rec 96 30,rec 196 30,rec 260 90,rec 110 220,light 92 88,light 196 88,light 92 176,light 196 176,data 146 30,data 260 140,sw 194 220,fire 260 40'],
-  ['Classroom 102', 280, 10, 270, 230, [484, 240], 'rec 300 70,rec 300 170,rec 366 30,rec 466 30,rec 530 90,rec 380 220,light 362 88,light 466 88,light 362 176,light 466 176,data 416 30,data 530 140,sw 464 220,fire 530 40'],
-  ['Office', 550, 10, 160, 230, [654, 240], 'rec 570 90,rec 690 60,rec 690 170,light 630 78,light 630 172,data 630 30,sw 634 220'],
-  ['Corridor', 10, 240, 700, 80, null, 'light 110 280,light 280 280,light 450 280,light 620 280,rec 195 300,rec 535 300,fire 30 280,fire 365 260'],
-  ['Classroom 103', 10, 320, 270, 230, [214, 320], 'rec 30 380,rec 30 480,rec 96 530,rec 196 530,rec 260 470,light 92 392,light 196 392,light 92 480,light 196 480,data 146 530,sw 194 340,fire 260 340'],
-  ['Media room', 280, 320, 270, 230, [484, 320], 'rec 300 380,rec 300 480,rec 366 530,rec 466 530,rec 530 430,light 362 392,light 466 392,light 362 480,light 466 480,data 334 530,data 416 530,data 498 530,data 530 480,sw 464 340,fire 530 340'],
-  ['Electrical room', 550, 320, 160, 230, [654, 320], 'rec 570 490,light 630 410,sw 634 340'],
-];
-const SHAPE = {
-  rec: '<circle class="s" r="11"/><path d="M-4-10V10M4-10V10"/>', light: '<rect class="s" x="-24" y="-11" width="48" height="22" rx="2"/>',
-  sw: '<circle class="s" r="11"/><text y="4.6">S</text>', data: '<path class="s" d="M0-11 12 10H-12Z"/>', fire: '<rect class="s" x="-11" y="-11" width="22" height="22"/><text y="4.6">F</text>',
-};
-const plan = $('#plan'), DEV = []; let show = null;
-plan.innerHTML = ROOMS.map(([n, x, y, w, h], i) => '<rect class="rm" data-r="' + i + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '"/>').join('')
-  + ROOMS.map(([n, x, y, w, h, d]) => (d ? '<path class="door" d="M' + d[0] + ' ' + d[1] + 'h34"/><path class="swing" d="M' + d[0] + ' ' + d[1] + 'v' + (y < 200 ? -34 : 34) + 'a34 34 0 0 ' + (y < 200 ? 1 : 0) + ' 34 ' + (y < 200 ? 34 : -34) + '"/>' : '')
-    + '<text class="nm" x="' + (x + (n === 'Corridor' ? 365 - 10 : w / 2)) + '" y="' + (n === 'Corridor' ? 300 : y + h / 2 + (h > 100 ? (y < 200 ? 12 : 1) : 0)) + '">' + n + '</text>').join('')
-  + '<rect x="690" y="470" width="14" height="52" fill="#0d1526"/><text class="nm" x="664" y="501">LP-1</text>';
-ROOMS.forEach((r, i) => r[6].split(',').forEach(d => {
-  const [type, x, y] = d.split(' '), g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-  g.setAttribute('class', 'd'); g.setAttribute('transform', 'translate(' + x + ' ' + y + ')');
-  g.innerHTML = '<circle class="hit" r="19"/>' + SHAPE[type]; plan.append(g);
-  const dev = { type, room: i, done: i === 0 || (i === 3 && type === 'light'), g }; DEV.push(dev);
-  g.addEventListener('click', () => { dev.done = !dev.done; draw(); });
-}));
-[['', 'All'], ...Object.entries(TYPES)].forEach(([k, n]) => {
-  const b = el('button', '', n + '<b>' + DEV.filter(d => !k || d.type === k).length + '</b>'); b.type = 'button'; b.dataset.k = k;
-  b.onclick = () => { show = k || null; draw(); }; $('.types').append(b);
-});
-ROOMS.forEach((r, i) => {
-  const li = el('li', '', '<span>' + r[0] + '</span><em></em><button type="button"></button>'), all = DEV.filter(d => d.room === i);
-  li.lastChild.onclick = () => { const v = !all.every(d => d.done); all.forEach(d => d.done = v); draw(); };
-  li.onmouseenter = () => plan.querySelector('[data-r="' + i + '"]').classList.add('hot'); li.onmouseleave = () => plan.querySelector('[data-r="' + i + '"]').classList.remove('hot');
-  $('.rooms').append(li);
-});
 function draw() {
-  const set = DEV.filter(d => !show || d.type === show), done = set.filter(d => d.done).length;
-  DEV.forEach(d => d.g.setAttribute('class', 'd' + (d.done ? ' done' : '') + (show && d.type !== show ? ' off' : '')));
-  $('#p-done').textContent = done; $('#p-all').textContent = 'of ' + set.length + ' ' + (show ? TYPES[show].toLowerCase() : 'devices') + ' installed';
-  $('#p-bar').style.width = done / set.length * 100 + '%';
-  $$('.types button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === (show || ''))));
-  $$('.rooms li').forEach((li, i) => {
-    const all = DEV.filter(d => d.room === i), n = all.filter(d => d.done).length, ok = n === all.length;
-    li.className = ok ? 'ok' : ''; li.children[1].textContent = n + ' of ' + all.length;
-    li.lastChild.textContent = ok ? 'Done' : 'Mark done'; li.lastChild.setAttribute('aria-label', ROOMS[i][0] + ': ' + (ok ? 'done, tap to undo' : 'mark done'));
-  });
+  const hide = $('#p-open').checked, done = cur.dev.filter(d => d.by).length;
+  cur.dev.forEach(d => d.g.setAttribute('class', (d.by ? 'done' : '') + ((only && d.type !== only) || (hide && d.by) ? ' off' : '') + (d === picked ? ' sel' : '')));
+  $('#p-done').textContent = done; $('#p-all').textContent = 'of ' + cur.dev.length + ' done on ' + cur.no; $('#p-bar').style.width = done / cur.dev.length * 100 + '%';
+  $$('.types button').forEach(b => { const all = cur.dev.filter(d => d.type === b.dataset.t); b.lastChild.textContent = all.filter(d => d.by).length + ' of ' + all.length; b.setAttribute('aria-pressed', String(only === b.dataset.t)); });
+  $$('.rooms li').forEach(li => { const n = li.all.filter(d => d.by).length, ok = n === li.all.length; li.className = ok ? 'ok' : ''; li.children[1].textContent = n + ' of ' + li.all.length; li.lastChild.textContent = ok ? 'Done' : 'Mark done'; li.lastChild.setAttribute('aria-label', li.name + (ok ? ': done, tap to undo' : ': mark done')); });
 }
-draw();
+PLAN.sheets.forEach((s, i) => { const b = el('button', '', s.name); b.type = 'button'; b.onclick = () => open(i); $('.sheets').append(b); });
+$('#p-open').onchange = draw;
+// Mouse: drag moves the sheet. Fingers scroll it, the browser does that by itself.
+let drag = null, moved = false;
+view.addEventListener('pointerdown', e => { moved = false; if (e.pointerType === 'mouse' && !e.button) drag = { x: e.clientX, y: e.clientY, l: view.scrollLeft, t: view.scrollTop }; });
+addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (!moved && Math.hypot(dx, dy) < 5) return; moved = true; view.classList.add('drag'); view.scrollLeft = drag.l - dx; view.scrollTop = drag.t - dy; });
+addEventListener('pointerup', () => { drag = null; view.classList.remove('drag'); });
+view.addEventListener('keydown', e => { const k = { ArrowLeft: [-60, 0], ArrowRight: [60, 0], ArrowUp: [0, -60], ArrowDown: [0, 60] }[e.key]; if (k) { e.preventDefault(); view.scrollBy(...k); } });
+open(0);
+let vw = view.clientWidth; addEventListener('resize', () => { if (view.clientWidth !== vw) { vw = view.clientWidth; start(); } });
 
 // ---------- phone and office ----------
 const now = () => new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });

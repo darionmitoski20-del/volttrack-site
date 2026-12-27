@@ -9,11 +9,12 @@
 <meta name="theme-color" content="#0d1526">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="new.css?v=2">
+<link rel="stylesheet" href="new.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
+<main id="main">
 <div class="top">
 <header class="wrap head">
   <a class="brand" href="#main" aria-label="VoltTracking"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4.5 13.6h6L9.6 22l9.9-12.6h-6.4z"/></svg></span>VoltTracking</a>
@@ -22,7 +23,6 @@
   <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
 </header>
 
-<main id="main">
 <section class="wrap hero">
   <h1>See who is on site, and what the day costs.</h1>
   <div class="lead">
@@ -32,47 +32,40 @@
   </div>
 </section>
 
-<section class="wrap" aria-labelledby="board-h">
-  <h2 id="board-h" class="sr">A sample work day</h2>
-  <div class="board">
-    <div class="kpis">
-      <div class="clock"><span id="b-time">10:20 AM</span><button type="button" id="b-play">Play the day</button></div>
-      <dl>
-        <div><dt>On the clock</dt><dd><b id="k-on">4</b> of 4</dd></div>
-        <div><dt>Hours today</dt><dd><b id="k-hours"></b></dd></div>
-        <div><dt>Labor today</dt><dd><b id="k-cost"></b></dd></div>
-      </dl>
-    </div>
-    <div class="body">
-      <div class="lanes">
-        <div class="ruler"><span class="hint">Drag the time</span><div class="ticks" aria-hidden="true"></div>
-          <div class="slide"><input id="b-range" type="range" min="375" max="1005" step="5" value="620" aria-label="Time of day"></div></div>
-        <div class="rows"></div>
-      </div>
-      <aside>
-        <h3>Job sites now</h3><ul class="sites"></ul>
-        <h3>Latest</h3><ol class="feed"></ol>
-      </aside>
-    </div>
-  </div>
-  <p class="cap">A sample day with a made-up crew. Location is saved when a worker clocks in and out.</p>
+<section class="wrap shot" aria-label="The dashboard in the app">
+  <a href="https://app.volttracking.app/app"><picture><source media="(max-width:760px)" srcset="dashboard-phone.webp" width="970" height="1960"><img src="dashboard.webp" width="2740" height="1738" alt="The VoltTracking dashboard: 4 of 6 workers on the clock, hours and labor cost this week, a map of the job sites, what needs attention and who is working now"></picture></a>
 </section>
 </div>
+
+<section class="wrap under" aria-label="What you see">
+  <ul class="says">
+    <li><h2>Who is working</h2><p>Every worker, the job site they are on and the time they clocked in.</p></li>
+    <li><h2>What it costs</h2><p>Crew hours and labor cost for the week, counted for you.</p></li>
+    <li><h2>What needs you</h2><p>Timesheets to approve, overtime and the next inspection.</p></li>
+  </ul>
+  <p class="cap">This is the real app with sample data. <a href="https://app.volttracking.app/app">Open it and click around</a>, no sign-up needed.</p>
+</section>
 
 <section id="plans" class="paper">
   <div class="wrap">
     <div class="intro"><h2>Count the plan in minutes. Then tap what is installed.</h2>
-    <p>Upload the electrical PDF. AI finds the devices and puts each one in a room. On site, your crew marks them done and you see the progress. Try it: tap a device or a whole room.</p></div>
+    <p>Upload the electrical PDF. AI finds the devices and puts each one in a room. On site, your crew marks them done and you see the progress. Try it on this sample set: tap a device on the drawing.</p></div>
     <div class="reader">
-      <figure>
-        <div class="sheetbox"><svg id="plan" viewBox="0 0 720 560" role="img" aria-label="Sample first floor power and lighting plan with seven rooms"></svg></div>
-        <figcaption><span><i class="ring"></i>Not done</span><span><i class="dot"></i>Done</span><span class="sheetno">E1.01 First floor, sample plan</span></figcaption>
-      </figure>
-      <div class="counts">
-        <p class="prog"><b id="p-done"></b> <span id="p-all"></span></p>
-        <div class="bar" aria-hidden="true"><i id="p-bar"></i></div>
-        <h3>Devices</h3><div class="types" role="group" aria-label="Show one device type"></div>
-        <h3>Rooms</h3><ul class="rooms"></ul>
+      <div class="rtop"><div><p class="rname">Westfield Elementary</p><p class="rfile">Electrical plans, sample set.pdf</p></div>
+        <div class="sheets" role="group" aria-label="Sheet"></div></div>
+      <div class="rmain">
+        <div class="viewbox">
+          <div class="view" tabindex="0" aria-label="Electrical drawing. Drag to move, use the buttons to zoom."><div class="sheet"><img id="p-img" alt="" draggable="false"><svg id="p-marks" aria-hidden="true"></svg></div></div>
+          <div class="zoom"><button type="button" data-z="1" aria-label="Zoom in">+</button><button type="button" data-z="-1" aria-label="Zoom out">&minus;</button><button type="button" data-z="0">Fit</button></div>
+          <p class="tip" id="p-tip" role="status"></p>
+        </div>
+        <div class="counts">
+          <p class="prog"><b id="p-done"></b> <span id="p-all"></span></p>
+          <div class="bar" aria-hidden="true"><i id="p-bar"></i></div>
+          <label class="open"><input type="checkbox" id="p-open"> Show only what is not done</label>
+          <h3>Devices on this sheet</h3><div class="types" role="group" aria-label="Show one device type"></div>
+          <h3>Rooms</h3><ul class="rooms"></ul>
+        </div>
       </div>
     </div>
   </div>
@@ -136,7 +129,8 @@
 </main>
 
 <footer class="wrap foot"><span>© 2026 VoltTracking</span><a href="mailto:contact@volttracking.app">contact@volttracking.app</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></footer>
-<script src="new.js?v=1"></script>
+<script src="plan/plan.js?v=1"></script>
+<script src="new.js?v=2"></script>
 <script src="../faq.js?v=2"></script>
 </body>
 </html>
