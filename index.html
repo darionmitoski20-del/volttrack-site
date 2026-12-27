@@ -4,68 +4,162 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VoltTracking | Software for electrical contractors</title>
-<meta name="description" content="AI counts every device on your electrical plans. Crew hours from the phone, receipts scanned by AI, inspections and team chat in one app. Built for electrical contractors.">
-<meta property="og:title" content="VoltTracking: The AI app for electrical contractors">
-<meta property="og:description" content="Stop counting plans by hand. AI does the takeoff, your crew logs hours from their phones. Try it free for 14 days, then get 50% off your first month.">
-<meta property="og:image" content="https://volttracking.app/assets/og-image.jpg?v=3">
+<meta name="description" content="See who is on site and what labor costs this week. AI counts the devices on your electrical plans, and your crew sends hours from the phone. 14 days free.">
+<link rel="canonical" href="https://volttracking.app/">
+<meta property="og:title" content="VoltTracking: software for electrical contractors">
+<meta property="og:description" content="See who is on site and what labor costs this week. AI counts the devices on your electrical plans, and your crew sends hours from the phone. 14 days free.">
+<meta property="og:image" content="https://volttracking.app/assets/og-image.jpg?v=4">
+<meta property="og:url" content="https://volttracking.app/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#101113">
+<meta name="theme-color" content="#0d1526">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="assets/hero.jpg">
-<link rel="stylesheet" href="styles.css?v=10">
-<script src="track.js?v=6"></script></head>
+<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="home.css?v=1">
+<script src="track.js?v=7"></script>
+</head>
 <body>
-<header class="wrap"><a class="brand" href="#top"><i class="bolt"></i>VoltTracking</a><nav aria-label="Main"><a href="#features">Features</a><a href="#savings">Savings calculator</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav><a class="btn access" href="#early-access">Start free trial</a><button class="menu" aria-label="Menu" aria-expanded="false">☰</button></header>
+<a class="skip" href="#main">Skip to content</a>
 
-<main id="top">
-<div class="hero"><div class="wrap copy"><small>Built for electrical contractors</small><h1>Every job.<br><em>Under control.</em></h1><p>Count devices on your plans with AI, track crew hours, and see what each job costs in one place.</p><div class="row"><a class="btn access" href="#early-access">Start free trial</a><a class="btn ghost" href="https://app.volttracking.app/app"><i class="play"></i>Try live demo</a></div><div class="note"><b>✓</b>Free for 14 days, then 50% off your first month &nbsp; · &nbsp; No credit card required</div><a class="quiz-top" href="#quiz">Not sure which plan? <b>Take the 30-second quiz</b></a></div></div>
+<main id="main">
+<div class="top">
+<header class="wrap head">
+  <a class="brand" href="#main" aria-label="VoltTracking"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4.5 13.6h6L9.6 22l9.9-12.6h-6.4z"/></svg></span>VoltTracking</a>
+  <nav id="nav" aria-label="Main"><a href="#plans">Plan reader</a><a href="#week">Reminders</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a></nav>
+  <a class="btn small" href="#early-access">Start free trial</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</header>
 
-<div id="features"><div class="wrap tabs" role="group" aria-label="Features"></div></div>
-<section class="wrap section split" id="example"><div><small id="category"></small><h2 id="headline"></h2><p id="description"></p><a href="https://app.volttracking.app/app"><em>Explore the demo</em></a></div><div class="sheet" aria-live="polite"></div></section>
+<section class="wrap hero">
+  <h1>See who is on site, and what the day costs.</h1>
+  <div class="lead">
+    <p>VoltTracking counts the devices on your plans, tracks crew hours from the phone and keeps every job site in one place.</p>
+    <div class="acts"><a class="btn" href="#early-access">Start free trial</a><a class="btn line" href="https://app.volttracking.app/app">Open the live demo</a></div>
+    <p class="fine">14 days free, then 50% off your first month. No credit card.</p>
+    <p class="fine">Not sure which plan? <a href="#quiz">Take the 30-second quiz</a></p>
+  </div>
+</section>
 
-<!-- Video hidden Dec 26, 2026: it still says the old name (VoltTrack) and shows Bids. Put a new one here. File: assets/voltTrack-demo.mp4 -->
+<section class="wrap shot" aria-label="The dashboard in the app">
+  <a href="https://app.volttracking.app/app"><picture><source media="(max-width:760px)" srcset="assets/dashboard-phone.webp" width="970" height="1960"><img src="assets/dashboard.webp" fetchpriority="high" width="2740" height="1738" alt="The VoltTracking dashboard: 4 of 6 workers on the clock, hours and labor cost this week, a map of the job sites, what needs attention and who is working now"></picture></a>
+</section>
+</div>
 
-<section id="savings"><div class="wrap split section"><div><h2>What does paperwork cost you?</h2><label for="time">Office hours per week <output id="hours" for="time"></output></label><input type="range" min="1" max="60" value="8" id="time"><label for="rate">Hourly cost <output id="dollars" for="rate"></output></label><input type="range" min="10" max="200" step="5" value="55" id="rate"></div><div aria-live="polite"><b id="cost"></b><h3>Estimated monthly cost</h3><br>Based on 4.3 weeks per month. Actual savings depend on how many hours you save.</div></div></section>
+<section class="wrap under" aria-label="What you see">
+  <ul class="says">
+    <li><h2>Who is working</h2><p>Every worker, the job site they are on and the time they clocked in.</p></li>
+    <li><h2>What it costs</h2><p>Crew hours and labor cost for the week, counted for you.</p></li>
+    <li><h2>What needs you</h2><p>Timesheets to approve, overtime and the next inspection.</p></li>
+  </ul>
+  <p class="cap">This is the real app with sample data. <a href="https://app.volttracking.app/app">Open it and click around</a>, no sign-up needed.</p>
+</section>
 
-<section id="quiz"><div class="wrap section split"><div><small>Find your plan</small><h2>Not sure which plan? <em>Take the 30-second quiz.</em></h2><p>Four short questions. We tell you which plan fits your shop, or if you don't need one yet.</p><ul class="ticks"><li>No email needed</li><li>Honest answer</li></ul></div><div class="form quiz-card"><div class="quiz-bar"><i></i></div><div class="quiz-body"></div></div></div></section>
+<section id="plans" class="paper">
+  <div class="wrap">
+    <div class="intro"><h2>Count the plan in minutes. Then tap what is installed.</h2>
+    <p>Upload the electrical PDF. AI finds the devices and puts each one in a room. On site, your crew marks them done and you see the progress. Try it on this sample set: tap a device on the drawing.</p></div>
+    <div class="reader">
+      <div class="rtop"><div><p class="rname">Westfield Elementary</p><p class="rfile">Electrical plans, sample set.pdf</p></div>
+        <div class="sheets" role="group" aria-label="Sheet"></div></div>
+      <div class="rmain">
+        <div class="viewbox">
+          <div class="view" tabindex="0" aria-label="Electrical drawing. Drag to move, use the buttons to zoom."><div class="sheet"><img id="p-img" alt="" draggable="false"><svg id="p-marks" aria-hidden="true"></svg></div></div>
+          <div class="zoom"><button type="button" data-z="1" aria-label="Zoom in">+</button><button type="button" data-z="-1" aria-label="Zoom out">&minus;</button><button type="button" data-z="0">Fit</button></div>
+          <p class="tip" id="p-tip" role="status"></p>
+        </div>
+        <div class="counts">
+          <p class="prog"><b id="p-done"></b> <span id="p-all"></span></p>
+          <div class="bar" aria-hidden="true"><i id="p-bar"></i></div>
+          <label class="open"><input type="checkbox" id="p-open"> Show only what is not done</label>
+          <h3>Devices on this sheet</h3><div class="types" role="group" aria-label="Show one device type"></div>
+          <h3>Rooms</h3><ul class="rooms"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-<section class="wrap section" id="pricing"><small>Pricing</small><div class="row price-head"><div><h2>One price per company.</h2><p>Not per user. Every plan has AI. Try it free for 14 days, then get 50% off your first month.</p></div><div class="bill-toggle" role="group" aria-label="Billing period"><button type="button" data-bill="m" aria-pressed="true">Monthly</button><button type="button" data-bill="y" aria-pressed="false">Yearly <em>2 months free</em></button></div></div><div class="cards"></div><p class="price-note">✓ No setup fee &nbsp; · &nbsp; ✓ No credit card to start &nbsp; · &nbsp; ✓ No long contracts, cancel anytime &nbsp; · &nbsp; ✓ Your data stays yours</p></section>
+<section id="week" class="msgs"><div class="wrap">
+  <h2>Fewer texts to send. The app tells you.</h2>
+  <div class="two2">
+    <div class="l"><h3>Your phone now</h3>
+      <ul class="chat">
+        <li class="t">Monday 6:52 AM</li>
+        <li class="me">Mike are you at the school?</li>
+        <li>Which one</li>
+        <li class="me">Riverside. I sent you the address last night</li>
+        <li class="t">Friday 4:40 PM</li>
+        <li class="me">I still need your hours for this week</li>
+        <li class="me">Hello?</li>
+        <li class="none">Delivered</li>
+        <li class="t">Friday 7:15 PM</li>
+        <li>40 I think. Maybe 42</li>
+      </ul></div>
+    <div class="r"><h3>Your phone with VoltTracking</h3>
+      <ul class="push" id="push"></ul></div>
+  </div>
+  <p class="foot2">Your crew gets the schedule and the reminders the same way, on the phone. They can also get the reminders for hours by email.</p>
+</div></section>
 
-<section id="need-site"><div class="wrap site-strip"><div><h2>Need a website too?</h2><p>We build it for your company, and every job request goes to your email. $1,500 once, or $2,000 with VoltTracking and crew setup.</p></div><a class="btn" href="website/">See your website</a></div></section>
+<section id="savings" class="yellow">
+  <div class="wrap sum">
+    <div><h2>What does paperwork cost you?</h2>
+      <label for="s-h">Office hours per week <output id="o-h"></output></label><input id="s-h" type="range" min="1" max="60" value="8">
+      <label for="s-r">Hourly cost <output id="o-r"></output></label><input id="s-r" type="range" min="10" max="200" step="5" value="55"></div>
+    <p class="total" aria-live="polite"><b id="o-c"></b>a month. Based on 4.3 weeks. What you save depends on how many hours the app takes off your desk.</p>
+  </div>
+</section>
 
-<section class="wrap section split" id="early-access">
-  <div><small>14-day free trial</small><h2>Your next takeoff could take <em>minutes.</em></h2><p>Let AI do the office work. Get your weekends back.</p>
-    <ul class="ticks"><li>14 days free, then 50% off your first month</li><li>No setup fee, no credit card to start</li><li>We email you when your account is ready. Your 14 days start then.</li></ul></div>
-  <form class="form lead-form" data-source="early-access-form" action="https://formsubmit.co/contact@volttracking.app" method="POST" novalidate>
+<section id="quiz" class="paper quiz"><div class="wrap">
+  <div><h2>Which plan fits your shop?</h2><p>Four short questions, no email needed. If you do not need VoltTracking yet, we will tell you that too.</p></div>
+  <div class="card quiz-card"><div class="quiz-bar"><i></i></div><div class="quiz-body"></div></div>
+</div></section>
+
+<section id="pricing" class="wrap price">
+  <div class="intro"><h2>One price for the whole company.</h2>
+  <p>You do not pay per worker. Every plan starts with 14 free days, then 50% off the first month.</p>
+  <div class="bill" role="group" aria-label="Billing"><button type="button" data-bill="m" aria-pressed="true">Monthly</button><button type="button" data-bill="y" aria-pressed="false">Yearly, 2 months free</button></div></div>
+  <div class="plans"></div>
+  <p class="price-note">No setup fee. No credit card to start. No long contracts, cancel anytime.</p>
+</section>
+
+<section id="early-access" class="trial"><div class="wrap">
+  <div><h2>Try it on your next job.</h2><p>Tell us about your company. We set up the account and email you when it is ready.</p>
+    <ul><li>Your 14 days start when the account is ready, not today.</li><li>After that, 50% off your first month.</li><li>No setup fee and no credit card to start.</li></ul>
+    <a class="btn line" href="https://app.volttracking.app/app">Open the live demo</a></div>
+  <form class="card lead-form" data-source="early-access-form" action="https://formsubmit.co/contact@volttracking.app" method="POST" novalidate>
     <input type="hidden" name="_subject" value="New VoltTracking free trial request">
     <input type="hidden" name="_template" value="table">
     <input type="hidden" name="_next" value="https://volttracking.app/?joined=1#early-access">
     <input type="hidden" name="_autoresponse" value="">
     <input type="hidden" name="source" value="early-access-form">
     <h3>Start my free trial</h3>
-    <label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required placeholder="Mike Johnson">
-    <label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" required placeholder="mike@company.com">
+    <div class="two"><div><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required placeholder="Mike Johnson"></div>
+    <div><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" required placeholder="mike@company.com"></div></div>
     <div class="two">
       <div><label for="f-company">Company</label><input id="f-company" name="company" type="text" autocomplete="organization" placeholder="Johnson Electric LLC"></div>
       <div><label for="f-phone">Phone (optional)</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="(201) 555-0123"></div>
     </div>
-    <label for="f-crew">How many electricians?</label>
-    <select id="f-crew" name="crew"><option value="">Choose</option><option>1–5</option><option>6–20</option><option>21–50</option><option>50+</option></select>
-    <label for="f-plan">Plan</label>
-    <select id="f-plan" name="plan"><option value="">Not sure yet</option><option>Starter</option><option>Pro</option><option>Business</option></select>
+    <div class="two"><div><label for="f-crew">How many electricians?</label>
+    <select id="f-crew" name="crew"><option value="">Choose</option><option>1–5</option><option>6–20</option><option>21–50</option><option>50+</option></select></div>
+    <div><label for="f-plan">Plan</label>
+    <select id="f-plan" name="plan"><option value="">Not sure yet</option><option>Starter</option><option>Pro</option><option>Business</option></select></div></div>
     <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
-    <button type="submit" class="btn">Start free trial</button>
+    <button type="submit" class="btn wide">Start free trial</button>
     <p class="formmsg" role="status" aria-live="polite"></p>
   </form>
-</section>
+</div></section>
 
-<section class="wrap section split" id="faq"><div><h2>Still have questions?</h2><p>Everything you need to know before getting your crew started.</p><a class="btn" href="https://app.volttracking.app/app">Try the live demo →</a></div><div class="faq-list"></div></section>
+<section id="need-site" class="paper site"><div class="wrap"><div><h2>Need a website too?</h2><p>We build it for your company, and every job request goes to your email. $1,500 once, or $2,000 with VoltTracking and crew setup.</p></div><a class="btn" href="website/">See your website</a></div></section>
+
+<section id="faq" class="wrap faq"><h2>Questions</h2><div class="faq-list"></div></section>
+
 </main>
 
-<footer class="wrap"><a class="brand" href="#top"><i class="bolt"></i>VoltTracking</a><div class="foot-links"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></div><span>© 2026 VoltTracking</span></footer>
-<script src="main.js?v=14"></script>
-<script src="quiz.js?v=5"></script>
-<script src="faq.js?v=2"></script>
+<footer class="wrap foot"><span>© 2026 VoltTracking</span><a href="mailto:contact@volttracking.app">contact@volttracking.app</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></footer>
+<script src="plan/plan.js?v=1"></script>
+<script src="main.js?v=20"></script>
+<script src="quiz.js?v=6"></script>
+<script src="faq.js?v=3"></script>
 </body>
 </html>

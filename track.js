@@ -35,12 +35,11 @@
     else if (href === '#quiz') track('quiz_link');
     else if (el.dataset.plan) track('pick_plan', 'plan', el.dataset.plan);
     else if (el.dataset.bill) track('billing_toggle', 'billing', el.dataset.bill === 'y' ? 'yearly' : 'monthly');
-    else if (el.closest('.tabs')) track('feature_tab', 'feature', el.textContent.trim());
+    else if (el.closest('.sheets')) track('plan_sheet', 'sheet', el.textContent.trim());
   });
   document.addEventListener('DOMContentLoaded', function () {
-    var form = document.querySelector('.lead-form'), calc = document.getElementById('savings'), video = document.querySelector('video');
+    var form = document.querySelector('.lead-form'), calc = document.getElementById('savings');
     if (form) form.addEventListener('focusin', function () { track('form_started'); }, { once: true });
     if (calc) calc.addEventListener('input', function () { track('used_calculator'); }, { once: true });
-    if (video) video.addEventListener('play', function () { track('played_video'); }, { once: true });
   });
 })();
