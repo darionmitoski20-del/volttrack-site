@@ -15,10 +15,10 @@
 /* 1: table */
 .week{background:var(--navy);color:#fff;padding:104px 0}
 .week table{width:100%;border-collapse:collapse;margin-top:44px;table-layout:fixed}
-.week th,.week td{text-align:left;vertical-align:baseline;padding:22px 40px 22px 0;border-top:1px solid #2c3a58;font-size:19px;line-height:1.4;font-weight:400}
+.week th,.week td{background:none;text-align:left;vertical-align:baseline;padding:22px 40px 22px 0;border-top:1px solid #2c3a58;font-size:19px;line-height:1.4;font-weight:400}
 .week thead th,.week thead td{border:0;padding-block:0 16px;font-size:16px;color:#aebad2}.week thead th:last-child{color:var(--volt);font-weight:650}
 .week tr>:first-child{width:22%}.week tr>:nth-child(2){width:33%;color:#aebad2}
-.week tbody th{font-weight:680}.week tbody td:last-child{font-weight:620;padding-right:0}
+.week tbody th{font-weight:680;color:#fff}.week tbody td:last-child{font-weight:620;padding-right:0}
 
 /* 2: the week, day by day, split down the middle */
 .days{background:linear-gradient(90deg,var(--paper) 50%,var(--navy) 50%)}
@@ -45,7 +45,7 @@
   .week tbody td:before{content:attr(data-l);display:block;font-size:14px;font-weight:500;color:#aebad2}.week tbody td:last-child{margin-top:12px}.week tbody td:last-child:before{color:var(--volt)}
   .days{background:var(--paper)}.days .wrap{width:100%;padding:0}.days .heads{display:block;padding:56px 18px 8px}.days .heads h2:last-child{display:none}
   .days ol{margin-top:20px}.days li{display:block;padding:0}.days time{display:flex;justify-content:flex-start;align-self:stretch;justify-self:stretch;gap:8px;align-items:baseline;width:auto;background:none;box-shadow:none;padding:0 18px;font-size:21px;margin-bottom:6px}.days time small{font-size:15px}
-  .days li{display:flex;flex-direction:column}.days time{order:-1;padding-top:22px}.days li p{font-size:17px;padding:0 18px 18px;max-width:none}.days li p:last-child{background:var(--navy);padding:16px 18px}
+  .days li{display:flex;flex-direction:column;align-items:stretch}.days time{order:-1;padding-top:22px}.days li p{font-size:17px;padding:0 18px 18px;max-width:none}.days li p:last-child{background:var(--navy);padding:16px 18px}
   .days li p:last-child:before{content:'With VoltTracking';display:block;color:var(--volt);font-size:14px;font-weight:500}
   .msgs{padding:68px 0}.msgs .two2{grid-template-columns:1fr;gap:44px;margin-top:32px}.gapx{height:64px}
 }
