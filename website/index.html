@@ -3,104 +3,609 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VoltTracking + your own website | For electrical contractors</title>
-<meta name="description" content="Run your jobs with VoltTracking and add a website that brings in new ones. Built for electrical contractors. Website $1,500 once, or $2,000 with VoltTracking, crew setup and your first month free.">
-<meta property="og:title" content="Run your jobs with VoltTracking. Add a website that brings in more.">
-<meta property="og:description" content="Type your company name and see your website in seconds. Built for electrical contractors.">
-<meta property="og:image" content="https://volttracking.app/assets/site-desktop.jpg">
+<title>VoltTracking Business Kit | Website + app for electrical contractors</title>
+<meta name="description" content="A custom website and the VoltTracking app, set up for electrical contractors with 2–10 people. $2,000 total setup, reserve with $500, first app month free.">
+<link rel="canonical" href="https://volttracking.app/website/">
+<meta property="og:title" content="Get more jobs. Run them better.">
+<meta property="og:description" content="Website + app for electrical contractors. See a sample site with your company name before you reserve.">
+<meta property="og:image" content="https://volttracking.app/website/assets/og-kit.jpg">
+<meta property="og:url" content="https://volttracking.app/website/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0d1526">
+<meta name="theme-color" content="#0b0b0b">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../styles.css?v=11">
-<link rel="stylesheet" href="website.css?v=4">
-<link rel="stylesheet" href="../products.css?v=1">
+<link rel="preload" href="assets/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/hero.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="kit.css?v=2">
 <script src="../track.js?v=8"></script>
 </head>
 <body>
-<header class="wrap"><a class="brand" href="../"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4.5 13.6h6L9.6 22l9.9-12.6h-6.4z"/></svg></span>VoltTracking</a><nav class="products" aria-label="What we offer">
-    <a href="../#pricing" data-product="app"><b><span class="lg">VoltTracking </span>App</b><i>from $99/month</i></a>
-    <a href="./" data-product="website" aria-current="page"><b><span class="lg">Business </span>Website</b><i>$1,500 once</i></a>
-    <a href="#price" data-product="website_app"><b>Website + App<span class="lg"> Setup</span></b><i>$2,000 + plan<span class="lg"> from month 2</span></i></a>
-  </nav><nav id="nav" aria-label="Main"><a href="#included">What you get</a><a class="m" href="#price">Price</a><a href="#questions">Questions</a><a class="m" href="../">The app</a></nav><a class="btn access" href="#start">Get started</a><button class="menu" aria-label="Menu" aria-expanded="false">☰</button></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4 20 12 6 20Z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="i-time" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></symbol>
+<symbol id="i-web" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM2 9h20M6 6.5h.1m3 0h.1"/></symbol>
+<symbol id="i-mobile" viewBox="0 0 24 24"><path d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2M11 18h2"/></symbol>
+<symbol id="i-cross" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20"/></symbol>
+<symbol id="i-desktop" viewBox="0 0 24 24"><path d="M2 3h20v14H2zM12 17v4m-5 0h10"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3M6 9l6-6 6 6M3 15v6h18v-6"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2q0-5 8-5t8 5v2"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M14 1 3 14h8l-1 9 11-14h-8z"/></symbol>
+<symbol id="i-tool" viewBox="0 0 24 24"><path d="M15 4a6 6 0 0 0-6 8L2 19l3 3 7-7a6 6 0 0 0 8-7l-4 4-4-4 4-4z"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M4 2h11l5 5v15H4zM15 2v6h5M8 12h8M8 16h5"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM2 5l10 8L22 5"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M2 6h12v12H8M3 18H2V6M14 10h4l4 4v4h-2M8 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0M19 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></symbol>
+<symbol id="i-logo" viewBox="0 0 36 36"><rect width="36" height="36" rx="9" fill="#ffcc00" stroke="none"/><path fill="#0d0d0d" stroke="none" transform="translate(7 7) scale(.9167)" d="M13.5 2 4.5 13.6h6L9.6 22l9.9-12.6h-6.4z"/></symbol>
+</defs></svg>
 
-<main>
-<section class="w-hero"><div class="wrap w-hero-grid">
-  <div>
-    <h1>VoltTracking runs your jobs. <em>Your website brings in more.</em></h1>
-    <p>Track crew, plans and job costs in one app. Add a website for your company, built by us, with a form that emails you every job request.</p>
-    <form class="try" id="try" novalidate>
-      <h2>See the website with your company name</h2>
-      <div class="try-row">
-        <div><label for="t-name">Company name</label><input id="t-name" type="text" maxlength="60" autocomplete="organization" placeholder="Johnson Electric" aria-describedby="t-msg"></div>
-        <div><label for="t-town">Town in NJ</label><input id="t-town" type="text" maxlength="40" autocomplete="address-level2" placeholder="Lodi"></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav bt" id="top">
+  <a class="logo" href="../" aria-label="VoltTracking home"><svg width="38" height="40"><use href="#i-logo"/></svg><span>Volt<i>Tracking</i></span></a>
+  <nav id="menu" class="links" aria-label="Main">
+    <a href="#business-kit" aria-current="true">Business Kit</a>
+    <a href="#website-preview">Website preview</a>
+    <a href="#app-features">App features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn only-menu" href="#reserve">Reserve now <svg width="20" height="20"><use href="#i-up"/></svg></a>
+  </nav>
+  <a class="btn nav-cta" href="#reserve">Reserve now <svg width="20" height="20"><use href="#i-up"/></svg></a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg width="24" height="24"><use href="#i-menu"/></svg></button>
+</header>
+
+<main id="main">
+
+<!-- 01 Hero -->
+<section>
+  <div class="hero">
+    <div class="hero-in">
+      <p class="tag"><span class="d">Website + app for electrical contractors</span><span class="m">Website + app for electricians</span></p>
+      <h1>Get more jobs.<br><em>Run them better.</em></h1>
+      <p class="d">Get estimate requests through your website. Manage leads, crew hours and job costs in VoltTracking.</p>
+      <p class="m">Get estimate requests through your site. Track leads, hours and job costs in VoltTracking.</p>
+      <div class="act">
+        <a class="btn" href="#website-preview" data-start>Preview my website <svg width="20" height="20"><use href="#i-arrow"/></svg></a>
+        <a class="btn outline" href="#demo"><svg width="16" height="16"><use href="#i-play"/></svg> Watch demo</a>
       </div>
-      <button class="btn" type="submit">Show my website</button>
-      <p class="formmsg" id="t-msg" role="status" aria-live="polite">Opens a sample in a new tab. Nothing is saved.</p>
-    </form>
+      <p class="small price-line"><span class="d">Business Kit &nbsp; <b>$2,000</b> &nbsp; / &nbsp; Reserve with $500 &nbsp; / &nbsp; First app month free</span><span class="m">$2,000 total setup &nbsp; / &nbsp; $500 deposit</span></p>
+    </div>
   </div>
-  <a class="devices" href="https://darionmitoski20-del.github.io/websitedmowolttrack/" target="_blank" rel="noopener" aria-label="Open the sample website, Jersey Spark Electric">
-    <span class="screen"><img src="../assets/site-desktop.jpg" width="1920" height="1200" alt="Sample electrician website on a computer"></span>
-    <span class="handset"><img src="../assets/site-phone.jpg" width="780" height="1688" alt="The same website on a phone"></span>
-    <span class="cap">Sample site: Jersey Spark Electric, not a real company</span>
-  </a>
-</div></section>
+  <ul class="belt bt yellow">
+    <li><svg width="25" height="25"><use href="#i-web"/></svg>Custom business website</li>
+    <li class="sep" aria-hidden="true"></li>
+    <li><svg width="25" height="25"><use href="#i-mobile"/></svg>Personalized app setup</li>
+    <li class="sep" aria-hidden="true"></li>
+    <li><svg width="25" height="25"><use href="#i-time"/></svg>3–5 business days*</li>
+    <li class="sep" aria-hidden="true"></li>
+    <li><svg width="25" height="25"><use href="#i-globe"/></svg>First year of hosting &amp; domain</li>
+  </ul>
+</section>
 
-<section class="wrap section" id="included">
-  <h2>What you get</h2>
-  <div class="pair">
-    <div><h3>VoltTracking</h3><p>You see the hours, the plans and the cost of every job.</p>
-      <ul class="ticks"><li>Crew clocks in and out from their phones</li><li>AI counts devices on your plans</li><li>Receipts turn into job costs</li><li>Timesheets ready before payroll</li><li>Inspections, reports and team chat</li></ul>
-      <a class="more" href="https://app.volttracking.app/app">Try the app demo</a></div>
-    <div><h3>Your website</h3><p>Customers find out what you do and ask you to call.</p>
-      <ul class="ticks"><li>Your name, logo, phone and towns</li><li>Your services and photos of your own jobs</li><li>A callback form that emails you every request</li><li>A call button on every screen size</li><li>Works on phones and computers</li></ul>
-      <a class="more" href="https://darionmitoski20-del.github.io/websitedmowolttrack/" target="_blank" rel="noopener">Open the sample website</a></div>
+<!-- 02 Business Kit -->
+<section id="business-kit" class="kit pad">
+  <div class="photo">
+    <img src="assets/crew.webp" width="1672" height="941" loading="lazy" alt="Three electricians in hard hats read a plan together on a job site">
+    <p class="cap"><svg class="y" width="19" height="19"><use href="#i-pin"/></svg> <span data-area>Now serving New Jersey, New York &amp; Pennsylvania</span></p>
+  </div>
+  <div>
+    <p class="tag">The VoltTracking Business Kit</p>
+    <h2>One kit for your<br><em>whole crew.</em></h2>
+    <p>Built for electrical contractors with 2–10 people. We build your website and set up the app for the way your team works.</p>
+    <ul class="lines">
+      <li class="bt line"><span class="flex gap"><svg class="y" width="25" height="25"><use href="#i-web"/></svg><b>Your business website</b></span><b>$1,500</b></li>
+      <li class="bt line"><span class="flex gap"><svg class="y" width="25" height="25"><use href="#i-mobile"/></svg><b>Personalized app setup</b></span><b>$500</b></li>
+    </ul>
+    <p class="small dim line note">* Your site is ready for review in 3–5 business days after we receive your materials.</p>
   </div>
 </section>
 
-<section class="w-price" id="price"><div class="wrap section">
-  <h2>Get both, and your first month is free.</h2>
-  <div class="offers">
-    <div class="offer main"><h3>Website + app</h3><b>$2,000</b><span>One payment upfront</span>
-      <ul><li>Your website, <strong>$1,500</strong></li><li>Account and crew setup, <strong>$500</strong></li><li>First month of VoltTracking <strong>free</strong></li><li>Your monthly plan starts in month two. Pro is <strong>$199/month</strong> for up to 25 workers.</li></ul>
-      <a class="btn" href="#start" data-want="Website + app">Get website + app</a></div>
-    <div class="offer"><h3>Website only</h3><b>$1,500</b><span>One payment</span>
-      <ul><li>The same website, without the app</li><li>You can add VoltTracking later</li></ul>
-      <a class="btn line" href="#start" data-want="Website only">Get only the website</a></div>
-  </div>
-  <p>Different crew size? <a href="../#pricing">Compare all app plans</a>.</p>
-</div></section>
+<!-- 03 Website preview (and the steps from view 12) -->
+<section id="website-preview" class="pad grid line">
+  <div class="preview">
+    <div class="pv-side">
+      <p class="tag">Website preview</p>
+      <h2>Put your name<br><em>on it.</em></h2>
+      <p><span class="d">See a sample site with your company details before you reserve.</span><span class="m">See a sample site with your details before you reserve.</span></p>
 
-<section class="wrap section split" id="start">
-  <div><h2>Tell us about your company.</h2><p>We'll contact you, agree on the details, and build a first version for you to look at.</p>
-    <ul class="ticks"><li>No credit card to ask</li><li>You approve the website before it goes live</li><li>You can send photos later</li></ul></div>
-  <form class="form" id="site-form" novalidate>
-    <h3>Send us your details</h3>
-    <label for="s-want">What do you need?</label><select id="s-want" name="want"><option>Website + app</option><option>Website only</option></select>
-    <label for="s-name">Your name</label><input id="s-name" name="name" type="text" autocomplete="name" maxlength="120" placeholder="Mike Johnson">
-    <div class="two">
-      <div><label for="s-company">Company</label><input id="s-company" name="company" type="text" autocomplete="organization" maxlength="100" placeholder="Johnson Electric LLC"></div>
-      <div><label for="s-town">Town</label><input id="s-town" name="town" type="text" autocomplete="address-level2" maxlength="40" placeholder="Lodi"></div>
+      <div class="box wiz" id="wizard">
+        <div class="bt wiz-top"><span class="mono gold" id="wiz-no">STEP 04 / 04</span><button type="button" class="link small dim" id="wiz-side">Edit details</button></div>
+        <div class="step" id="wiz-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+
+        <div data-step="done">
+          <h3 class="h4" tabindex="-1" id="pv-ready">Your preview is ready.</h3>
+          <p class="small dim pv-facts"><span data-f="company">Hudson Electric</span> &nbsp; / &nbsp; <span data-f="short">Hoboken, NJ</span><br><span data-f="phone">(201) 555-0148</span></p>
+          <a class="btn full" href="#reserve">Reserve my kit — $500 <svg width="20" height="20"><use href="#i-arrow"/></svg></a>
+          <button type="button" class="link small dim center" id="wiz-reset">Start a new preview</button>
+        </div>
+
+        <form data-step="1" hidden novalidate>
+          <h3 tabindex="-1">Your business</h3>
+          <label for="w-company">Company name</label>
+          <input id="w-company" name="company" type="text" maxlength="60" autocomplete="organization" placeholder="Hudson Electric" aria-describedby="w-company-e">
+          <p class="err" id="w-company-e" role="alert"></p>
+          <p class="tip">Use the name you want customers to see on your website.</p>
+          <div class="next"><button class="btn full" type="submit">Add contact details <svg width="20" height="20"><use href="#i-arrow"/></svg></button></div>
+        </form>
+
+        <form data-step="2" hidden novalidate>
+          <h3 tabindex="-1">Your location</h3>
+          <label for="w-city">City</label>
+          <input id="w-city" name="city" type="text" maxlength="40" autocomplete="address-level2" placeholder="Hoboken" aria-describedby="w-city-e">
+          <p class="err" id="w-city-e" role="alert"></p>
+          <label for="w-state">State</label>
+          <span class="sel"><select id="w-state" name="state" autocomplete="address-level1"></select></span>
+          <label for="w-phone">Phone</label>
+          <input id="w-phone" name="phone" type="tel" maxlength="24" autocomplete="tel-national" placeholder="(201) 555-0148" aria-describedby="w-phone-e">
+          <p class="err" id="w-phone-e" role="alert"></p>
+          <div class="next"><button class="btn full" type="submit">Add my logo <svg width="20" height="20"><use href="#i-arrow"/></svg></button></div>
+        </form>
+
+        <form data-step="3" hidden novalidate>
+          <h3 tabindex="-1">Your brand</h3>
+          <label class="drop" id="drop" for="w-logo">
+            <svg class="y" width="30" height="30"><use href="#i-upload"/></svg>
+            <b>Drop your logo here</b>
+            <span class="small dim">or choose a PNG or JPG</span>
+            <input id="w-logo" type="file" accept="image/png,image/jpeg" aria-describedby="w-logo-e">
+          </label>
+          <div class="bt logo-file" id="logo-file" hidden><span class="flex"><img alt="" id="logo-thumb"><span class="small" id="logo-name"></span></span><span class="flex"><button type="button" class="link small dim" id="logo-remove">Remove</button><svg class="y" width="20" height="20"><use href="#i-check"/></svg></span></div>
+          <p class="small dim tip" id="logo-tip">No logo file yet? We’ll show your company name.</p>
+          <p class="err" id="w-logo-e" role="alert"></p>
+          <div class="next"><button class="btn full" type="submit">Build my preview <svg width="20" height="20"><use href="#i-arrow"/></svg></button></div>
+        </form>
+
+        <div data-step="4" hidden>
+          <h3 class="h4" tabindex="-1">Building your preview</h3>
+          <ul class="build" role="status">
+            <li><i></i><span id="b-logo">Applying your logo</span></li>
+            <li><i></i>Adding your contact info</li>
+            <li><i></i>Building your website preview…</li>
+          </ul>
+        </div>
+      </div>
     </div>
-    <div class="two">
-      <div><label for="s-email">Email</label><input id="s-email" name="email" type="email" autocomplete="email" maxlength="200" placeholder="mike@company.com"></div>
-      <div><label for="s-phone">Phone</label><input id="s-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="(201) 555-0123"></div>
+
+    <div class="pv-main">
+      <div class="bt pv-bar">
+        <div class="flex gap" role="group" aria-label="Preview size">
+          <button type="button" class="tab" data-device="desktop" aria-pressed="true"><svg width="18" height="18"><use href="#i-desktop"/></svg> Desktop</button>
+          <button type="button" class="tab" data-device="mobile" aria-pressed="false"><svg width="17" height="17"><use href="#i-mobile"/></svg> Mobile</button>
+        </div>
+        <a class="small full-link" href="#full">Full screen &nbsp;<svg width="16" height="16"><use href="#i-up"/></svg></a>
+      </div>
+      <div class="stage" id="stage">
+        <div class="browser" data-site>
+          <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><div><span data-f="company">Hudson Electric</span> &nbsp; / &nbsp; Website preview</div></div>
+          <div class="site">
+            <div class="bt webhead">
+              <div class="flex webname" data-brand><svg width="22" height="22"><use href="#i-bolt"/></svg><img alt="" hidden><span data-f="company">Hudson Electric</span></div>
+              <span class="webnav">Services &nbsp; &nbsp; Our work &nbsp; &nbsp; Reviews</span>
+              <span class="webphone" data-f="phone">(201) 555-0148</span>
+            </div>
+            <div class="webhero">
+              <img src="assets/van.webp" width="1672" height="941" loading="lazy" alt="">
+              <div class="webcopy">
+                <div class="mono" data-f="long">Hoboken, New Jersey</div>
+                <div class="webh">Local electricians<br>for your home.</div>
+                <span class="btn webbtn">Request an estimate <svg width="15" height="15"><use href="#i-arrow"/></svg></span>
+              </div>
+            </div>
+            <div class="bt webbot">
+              <span><svg width="20" height="20"><use href="#i-bolt"/></svg>Panel upgrades</span>
+              <span><svg width="20" height="20"><use href="#i-car"/></svg>EV chargers</span>
+              <span><svg width="20" height="20"><use href="#i-tool"/></svg>Electrical repairs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="small dim mid stage-note"><span id="stage-kind">Sample business</span> &nbsp; / &nbsp; Your final site uses your services and project photos.</p>
     </div>
-    <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
-    <button type="submit" class="btn">Send my request</button>
-    <p class="formmsg" role="status" aria-live="polite"></p>
-  </form>
+  </div>
 </section>
 
-<section class="wrap section split" id="questions"><h2>Questions</h2><div>
-<details><summary>What do you need from me?</summary><p>Your company name, phone, towns, services and license number. Photos of your real jobs help a lot, but you can send them later.</p></details>
-<details><summary>I already have a website. Can I get only the app?</summary><p>Yes. VoltTracking works on its own. Try it free for 14 days, then get 50% off your first month. See the <a href="../#pricing">plans and prices</a>.</p></details>
-<details><summary>Where do customer requests go?</summary><p>To your email. A customer fills in the form with their name, phone and what they need done, and you call them back.</p></details>
-<details><summary>What about the domain name?</summary><p>If you have one, we can use it. If not, we help you pick one. We agree on the cost with you before any work starts.</p></details>
-</div></section>
+<!-- 04 Website to app -->
+<section id="website-to-app" class="pad glow line">
+  <div class="bt flow">
+    <div class="flow-text">
+      <p class="tag">Website + app integration</p>
+      <h2>From a request<br>to a <em>new lead.</em></h2>
+      <p>A homeowner asks for an estimate. Their contact details and project request appear in VoltTracking, ready for your follow-up.</p>
+      <ol class="lines">
+        <li class="line flex gap"><span class="mono gold">01</span><b>Customer submits the website form</b></li>
+        <li class="line flex gap"><span class="mono gold">02</span><b>VoltTracking creates a lead</b></li>
+        <li class="line flex gap"><span class="mono gold">03</span><b>You call back and plan the job</b></li>
+      </ol>
+    </div>
+    <div class="flow-pic" id="flow" role="img" aria-label="Example with sample data: Jamie Rivera asks for an EV charger estimate on the Hudson Electric website, and the same request shows up as a new lead in the VoltTracking app.">
+      <div class="reqform" aria-hidden="true">
+        <div class="flex webname"><svg width="22" height="22"><use href="#i-bolt"/></svg>Hudson Electric</div>
+        <div class="h4">Request an estimate</div>
+        <div class="rq">Jamie Rivera</div>
+        <div class="rq">(201) 555-0126</div>
+        <div class="rq">EV charger installation</div>
+        <div class="btn full">Request sent <svg width="21" height="21"><use href="#i-check"/></svg></div>
+      </div>
+      <div class="flow-arrow yellow" aria-hidden="true"><svg width="30" height="30"><use href="#i-arrow"/></svg></div>
+      <div class="phone" id="lead-phone" aria-hidden="true"><div class="screen">
+        <div class="bt status"><span>9:41</span><div class="pill"></div><span>5G <i class="bat"></i></span></div>
+        <div class="bt apphead"><div class="logo"><svg width="38" height="40"><use href="#i-logo"/></svg><span>Volt<i>Tracking</i></span></div><svg width="18" height="18"><use href="#i-menu"/></svg></div>
+        <div class="lead-in">
+          <div class="mono gold" style="margin-top:22px">New lead &nbsp; / &nbsp; Just now</div>
+          <div class="h4" style="margin:9px 0 19px">EV charger install</div>
+          <div class="panel">
+            <div class="flex" style="gap:10px"><div class="who jr">JR</div><div><b>Jamie Rivera</b><div class="small dim">Hoboken, NJ</div></div></div>
+            <div class="notice small" style="padding:18px 0">“Can I get an estimate for a Level 2 charger in my garage?”</div>
+            <div class="row"><svg class="y" width="20" height="20"><use href="#i-user"/></svg>(201) 555-0126</div>
+            <div class="row"><svg class="y" width="20" height="20"><use href="#i-globe"/></svg>Website request</div>
+          </div>
+          <div class="mono dim" style="margin:22px 0 10px">Next steps</div>
+          <div class="btn full">Call Jamie <svg width="20" height="20"><use href="#i-arrow"/></svg></div><div style="height:9px"></div>
+          <div class="btn outline full">Create job <svg width="20" height="20"><use href="#i-cross"/></svg></div><div style="height:11px"></div>
+        </div>
+        <div class="lower"></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 App features -->
+<section id="app-features" class="feat pad line">
+  <div>
+    <p class="tag">Inside VoltTracking</p>
+    <h2>Know where<br><em>every hour goes.</em></h2>
+    <div id="features">
+      <div class="featline on"><h3><button type="button" aria-expanded="true" aria-controls="ft-1"><span class="mono">01</span>Time tracking<svg><use href="#i-minus"/></svg></button></h3><p id="ft-1">Your crew clocks in from their phones. Check hours by worker and by job before payroll.</p></div>
+      <div class="featline"><h3><button type="button" aria-expanded="false" aria-controls="ft-2"><span class="mono">02</span>Crew management<svg><use href="#i-cross"/></svg></button></h3><p id="ft-2" hidden>Assign your crew to job sites and see who is on the clock, where they are and when they started.</p></div>
+      <div class="featline"><h3><button type="button" aria-expanded="false" aria-controls="ft-3"><span class="mono">03</span>AI plan takeoff<svg><use href="#i-cross"/></svg></button></h3><p id="ft-3" hidden>Upload an electrical plan and AI counts the devices on each sheet. Check the counts before you order.</p></div>
+      <div class="featline"><h3><button type="button" aria-expanded="false" aria-controls="ft-4"><span class="mono">04</span>Job costs<svg><use href="#i-cross"/></svg></button></h3><p id="ft-4" hidden>Crew hours and materials add up by job, so you see what each one costs while the work is going on.</p></div>
+      <div class="featline"><h3><button type="button" aria-expanded="false" aria-controls="ft-5"><span class="mono">05</span>Timesheets<svg><use href="#i-cross"/></svg></button></h3><p id="ft-5" hidden>Your crew submits hours for the week. Review them in one place and approve them before payroll.</p></div>
+      <div class="featline"><h3><button type="button" aria-expanded="false" aria-controls="ft-6"><span class="mono">06</span>Reports &amp; inspections<svg><use href="#i-cross"/></svg></button></h3><p id="ft-6" hidden>Get a reminder before each inspection, and save hours and job reports as PDF files.</p></div>
+    </div>
+  </div>
+  <div class="fieldbg">
+    <img src="assets/field.webp" width="1122" height="1402" loading="lazy" alt="Electrician in a hard hat checks his phone on site">
+    <div class="phone" id="feat-phone" role="img" aria-label="Sample app screen: Time tracking"><div class="screen" aria-hidden="true">
+      <div class="bt status"><span>9:41</span><div class="pill"></div><span>5G <i class="bat"></i></span></div>
+      <div class="bt apphead"><div class="logo"><svg width="38" height="40"><use href="#i-logo"/></svg><span>Volt<i>Tracking</i></span></div><svg width="18" height="18"><use href="#i-menu"/></svg></div>
+      <div class="scrs">
+        <div class="scr on" id="scr-hours">
+          <div class="mono gold">Time tracking</div><div class="h4">Today’s crew</div>
+          <div class="panel"><div class="small dim">Total hours today</div><div class="big">21h 30m</div><div class="bars"><i style="height:39%"></i><i style="height:55%"></i><i style="height:72%"></i><i style="height:63%"></i><i style="height:94%"></i><i style="height:82%"></i><i style="height:100%"></i><i style="height:85%"></i><i style="height:68%"></i><i style="height:47%"></i><i style="height:33%"></i><i style="height:26%"></i></div></div>
+          <div class="bt sub"><b>Field crew</b><span class="dim">3 people</span></div>
+          <div class="bt notice"><div class="flex"><div class="who">MS</div>Mike S.</div><b>7h 30m</b></div>
+          <div class="bt notice"><div class="flex"><div class="who">AR</div>Ana R.</div><b>7h 15m</b></div>
+          <div class="bt notice"><div class="flex"><div class="who">JT</div>James T.</div><b>6h 45m</b></div>
+          <div class="btn full">View timesheets <svg width="20" height="20"><use href="#i-arrow"/></svg></div>
+        </div>
+        <div class="scr">
+          <div class="mono gold">Crew management</div><div class="h4">On site now</div>
+          <div class="panel"><div class="small dim">On the clock</div><div class="big">3 of 4</div><div class="dots"><i></i><i></i><i></i><i class="off"></i></div></div>
+          <div class="bt sub"><b>Assignments</b><span class="dim">2 job sites</span></div>
+          <div class="bt notice"><div class="flex"><div class="who">MS</div><span>Mike S.<br><span class="dim">Maple Ave</span></span></div><b>7:02 AM</b></div>
+          <div class="bt notice"><div class="flex"><div class="who">AR</div><span>Ana R.<br><span class="dim">Maple Ave</span></span></div><b>7:10 AM</b></div>
+          <div class="bt notice"><div class="flex"><div class="who">JT</div><span>James T.<br><span class="dim">Harbor St</span></span></div><b>7:45 AM</b></div>
+          <div class="btn full">Assign crew <svg width="20" height="20"><use href="#i-arrow"/></svg></div>
+        </div>
+        <div class="scr">
+          <div class="mono gold">AI plan takeoff</div><div class="h4">Sheet E1.01</div>
+          <div class="panel sheet-pic"><svg viewBox="0 0 226 112"><g fill="none" stroke="#777" stroke-width="2"><path d="M3 3h220v106H3zM98 3v42M98 66v43M98 66h52M168 66h55"/></g><g fill="none" stroke="#fc0" stroke-width="1.8"><circle cx="30" cy="28" r="6"/><circle cx="68" cy="28" r="6"/><circle cx="30" cy="82" r="6"/><circle cx="68" cy="82" r="6"/><circle cx="130" cy="28" r="6"/><circle cx="190" cy="28" r="6"/><circle cx="125" cy="92" r="6"/><circle cx="190" cy="92" r="6"/></g><g fill="#fc0" stroke="none"><path d="M87 50h8v8h-8zM104 74h8v8h-8zM154 52h8v8h-8z"/></g></svg></div>
+          <div class="bt sub"><b>Devices counted</b><span class="dim">51 total</span></div>
+          <div class="bt notice tall"><span>Duplex receptacles</span><b>24</b></div>
+          <div class="bt notice tall"><span>Light fixtures</span><b>18</b></div>
+          <div class="bt notice tall"><span>Switches</span><b>9</b></div>
+          <div class="btn full">Check counts <svg width="20" height="20"><use href="#i-arrow"/></svg></div>
+        </div>
+        <div class="scr">
+          <div class="mono gold">Job costs</div><div class="h4">Maple Ave</div>
+          <div class="panel"><div class="small dim">Cost to date</div><div class="big">$4,860</div><div class="split-bar"><i style="width:60.5%"></i><i></i></div><div class="bt small dim" style="margin-top:12px"><span>Labor</span><span>Materials</span></div></div>
+          <div class="bt sub"><b>Breakdown</b><span class="dim">This job</span></div>
+          <div class="bt notice tall"><span>Labor</span><b>$2,940</b></div>
+          <div class="bt notice tall"><span>Materials</span><b>$1,920</b></div>
+          <div class="bt notice tall"><span>Crew hours</span><b>84h</b></div>
+          <div class="btn full">View job <svg width="20" height="20"><use href="#i-arrow"/></svg></div>
+        </div>
+        <div class="scr">
+          <div class="mono gold">Timesheets</div><div class="h4">This week</div>
+          <div class="panel"><div class="small dim">Crew total</div><div class="big">112h 30m</div><div class="dots"><i></i><i></i><i class="off"></i></div></div>
+          <div class="bt sub"><b>To approve</b><span class="dim">2 of 3 in</span></div>
+          <div class="bt notice"><div class="flex"><div class="who">MS</div><span>Mike S.<br><span class="dim">Submitted</span></span></div><b>38h 30m</b></div>
+          <div class="bt notice"><div class="flex"><div class="who">AR</div><span>Ana R.<br><span class="dim">Submitted</span></span></div><b>37h 15m</b></div>
+          <div class="bt notice"><div class="flex"><div class="who">JT</div><span>James T.<br><span class="dim">Reminder sent</span></span></div><b>36h 45m</b></div>
+          <div class="btn full">Approve hours <svg width="20" height="20"><use href="#i-arrow"/></svg></div>
+        </div>
+        <div class="scr">
+          <div class="mono gold">Inspections</div><div class="h4">Coming up</div>
+          <div class="panel"><div class="small dim">Thursday, 9:00 AM</div><div class="big">Rough-in</div><div class="row" style="margin:0 0 6px"><svg class="y" width="18" height="18"><use href="#i-pin"/></svg>Maple Ave</div><div class="row" style="margin:0"><svg class="y" width="18" height="18"><use href="#i-time"/></svg>Reminder in 2 days</div></div>
+          <div class="bt sub"><b>Reports</b><span class="dim">PDF</span></div>
+          <div class="bt notice tall"><span>Weekly hours</span><svg class="y" width="18" height="18"><use href="#i-file"/></svg></div>
+          <div class="bt notice tall"><span>Job costs</span><svg class="y" width="18" height="18"><use href="#i-file"/></svg></div>
+          <div class="bt notice tall"><span>Materials list</span><svg class="y" width="18" height="18"><use href="#i-file"/></svg></div>
+          <div class="btn full">Open reports <svg width="20" height="20"><use href="#i-arrow"/></svg></div>
+        </div>
+      </div>
+      <div class="lower"></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- 06 Included -->
+<section id="included" class="pad dark line">
+  <p class="tag">What’s included</p>
+  <h2>Your website. <em>Your app.</em></h2>
+  <div class="split wide">
+    <div>
+      <div class="bt inc"><div class="flex gap"><svg class="y" width="37" height="37"><use href="#i-web"/></svg><h3>Business website</h3></div><b class="gold">$1,500</b></div>
+      <ul>
+        <li class="row"><svg class="y" width="20" height="20"><use href="#i-check"/></svg>Custom design, development and mobile layout</li>
+        <li class="row"><svg class="y" width="20" height="20"><use href="#i-check"/></svg>Services, project gallery and customer reviews</li>
+        <li class="row"><svg class="y" width="20" height="20"><use href="#i-check"/></svg>Estimate request form and Google Maps</li>
+        <li class="row"><svg class="y" width="20" height="20"><use href="#i-check"/></svg>Search engine optimization (SEO)</li>
+        <li class="row"><svg class="y" width="20" height="20"><use href="#i-check"/></svg>Google Business Profile setup</li>
+        <li class="row"><svg class="y" width="20" height="20"><use href="#i-check"/></svg>Hosting and domain for the first year</li>
+      </ul>
+    </div>
+    <div>
+      <div class="bt inc"><div class="flex gap"><svg class="y" width="37" height="37"><use href="#i-mobile"/></svg><h3>App setup</h3></div><b class="gold">$500</b></div>
+      <ul>
+        <li class="row"><svg class="y" width="20" height="20"><use href="#i-check"/></svg>Personalized setup for your company</li>
+        <li class="row"><svg class="y" width="20" height="20"><use href="#i-check"/></svg>Website requests delivered to your leads list</li>
+        <li class="row"><svg class="y" width="20" height="20"><use href="#i-check"/></svg>Crew time tracking and timesheets</li>
+        <li class="row"><svg class="y" width="20" height="20"><use href="#i-check"/></svg>AI device counts from electrical plans</li>
+        <li class="row"><svg class="y" width="20" height="20"><use href="#i-check"/></svg>Job costs, reports and inspections</li>
+        <li class="row"><svg class="y" width="20" height="20"><use href="#i-check"/></svg>Getting started help and technical support</li>
+      </ul>
+    </div>
+  </div>
+  <div class="bt line inc-foot"><span class="flex gap"><svg class="y" width="23" height="23"><use href="#i-time"/></svg> Your first month of VoltTracking is free from activation.</span><a class="gold flex gap" href="../#pricing">View app plans <svg width="21" height="21"><use href="#i-arrow"/></svg></a></div>
+</section>
+
+<!-- 07 How it works -->
+<section id="how-it-works" class="pad line">
+  <p class="tag">How it works</p>
+  <h2>From preview <em>to launch.</em></h2>
+  <ol class="four">
+    <li><div class="bt"><span class="num gold">01</span><svg class="y" width="31" height="31"><use href="#i-desktop"/></svg></div><h3>Preview</h3><p>Add your name, location, phone and logo to see a sample website.</p></li>
+    <li><div class="bt"><span class="num gold">02</span><svg class="y" width="31" height="31"><use href="#i-lock"/></svg></div><h3>Reserve</h3><p>Pick an app plan and pay a $500 deposit toward your kit.</p></li>
+    <li><div class="bt"><span class="num gold">03</span><svg class="y" width="31" height="31"><use href="#i-file"/></svg></div><h3>Review</h3><p>Send your materials. Review the site in 3–5 business days.</p></li>
+    <li><div class="bt"><span class="num gold">04</span><svg class="y" width="31" height="31"><use href="#i-bolt"/></svg></div><h3>Launch</h3><p>Approve your site and pay the remaining $1,500. We launch your site and activate the app.</p></li>
+  </ol>
+</section>
+
+<!-- 08 Pricing -->
+<section id="pricing" class="pad grid line">
+  <span id="price"></span>
+  <div class="split price">
+    <div class="yellow offer d">
+      <p class="tag">VoltTracking Business Kit</p>
+      <div class="num total">$2,000</div>
+      <b>Website + personalized app setup</b>
+      <div class="offer-text">Reserve with a <b>$500 deposit.</b> Pay the remaining $1,500 once you approve your website.</div>
+      <a class="btn black full" href="#reserve">Reserve my kit — $500 <svg width="20" height="20"><use href="#i-arrow"/></svg></a>
+      <p class="mid small">The deposit is non-refundable once work begins.</p>
+    </div>
+    <div>
+      <div class="d"><p class="tag">Payment schedule</p><h2>What you pay &amp; when</h2></div>
+      <div class="m"><p class="tag">Business Kit</p><h2>Reserve <em>your kit.</em></h2><div class="bt"><div class="num">$2,000</div><span class="small dim">Website + setup</span></div></div>
+      <ol class="sched">
+        <li class="bt now"><span class="flex gap"><i></i><span><b>Today</b><span class="dim small">Reservation deposit</span></span></span><b>$500</b></li>
+        <li class="bt"><span class="flex gap"><i></i><span><b>After approval</b><span class="dim small">Remaining balance</span></span></span><b>$1,500</b></li>
+        <li class="bt"><span class="flex gap"><i></i><span><b>First app month</b><span class="dim small">Starts at activation</span></span></span><b class="gold">Free</b></li>
+        <li class="bt"><span class="flex gap"><i></i><span><b>From month 2</b><span class="dim small">Your selected app plan</span></span></span><b>From $99/mo</b></li>
+        <li class="bt"><span class="flex gap"><i></i><span><b>After year 1</b><span class="dim small">Hosting and domain</span></span></span><b>$99/yr</b></li>
+      </ol>
+      <div class="m"><a class="btn full" href="#reserve">Reserve for $500 <svg width="20" height="20"><use href="#i-arrow"/></svg></a><p class="small mid dim">Your deposit is non-refundable<br>once work begins.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 Comparison -->
+<section id="compare" class="pad line">
+  <p class="tag">Compare packages</p>
+  <h2>Choose what <em>fits your crew.</em></h2>
+  <table class="compare" role="table" aria-label="App only, Website only and Business Kit compared">
+    <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Compare options</th><th role="columnheader" scope="col">App only</th><th role="columnheader" scope="col">Website only</th><th role="columnheader" scope="col">Business Kit</th></tr></thead>
+    <tbody role="rowgroup">
+      <tr role="row"><th role="rowheader" scope="row">One-time cost</th><td role="cell">—</td><td role="cell">$1,500</td><td role="cell">$2,000</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Custom website</th><td role="cell">—</td><td role="cell"><svg class="y" width="18" height="18"><use href="#i-check"/></svg>Included</td><td role="cell"><svg class="y" width="18" height="18"><use href="#i-check"/></svg>Included</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Hosting &amp; domain</th><td role="cell">—</td><td role="cell">First year included</td><td role="cell">First year included</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">VoltTracking app</th><td role="cell">From $99/mo</td><td role="cell">—</td><td role="cell">From $99/mo</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Personalized app setup</th><td role="cell">—</td><td role="cell">—</td><td role="cell"><svg class="y" width="18" height="18"><use href="#i-check"/></svg>Included</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Website leads in VoltTracking</th><td role="cell">—</td><td role="cell">—</td><td role="cell"><svg class="y" width="18" height="18"><use href="#i-check"/></svg>Included</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">App offer</th><td role="cell">14 days free + 50% off month one</td><td role="cell">—</td><td role="cell">First month free</td></tr>
+      <tr role="row" class="go"><th role="rowheader" scope="row"><span class="sr">Next step</span></th><td role="cell"><a href="../#pricing">View app plans <svg width="16" height="16"><use href="#i-up"/></svg></a></td><td role="cell"><a href="#inquiry" data-want="Website only">Request website <svg width="16" height="16"><use href="#i-up"/></svg></a></td><td role="cell"><a href="#reserve">Reserve for $500 <svg width="16" height="16"><use href="#i-up"/></svg></a></td></tr>
+    </tbody>
+  </table>
+  <p class="small dim compare-note">Hosting and domain renew at $99/year after year one. The Business Kit app plan starts billing after the free month.</p>
+</section>
+
+<!-- 10 FAQ -->
+<section id="faq" class="pad dark faq line">
+  <div>
+    <p class="tag">Frequently asked questions</p>
+    <h2>Before you<br><em>reserve.</em></h2>
+    <p>Have a question about your crew, website or plan?</p>
+    <div class="act"><a class="btn outline" href="#inquiry" data-want="Website + app">Send an inquiry <svg width="20" height="20"><use href="#i-mail"/></svg></a></div>
+  </div>
+  <div id="questions">
+    <div class="quest"><h3><button type="button" aria-expanded="true" aria-controls="q-1">What do you need to build my website?<svg class="y" width="20" height="20"><use href="#i-minus"/></svg></button></h3><p id="q-1">Send your company details, logo, service area, list of services and project photos. Your site will be ready for review in 3–5 business days once we have your materials.</p></div>
+    <div class="quest"><h3><button type="button" aria-expanded="false" aria-controls="q-2">Does the $500 deposit count toward the $2,000?<svg class="y" width="20" height="20"><use href="#i-cross"/></svg></button></h3><p id="q-2" hidden>Yes. The $500 is part of the $2,000 total setup. You pay the remaining $1,500 after you approve your website.</p></div>
+    <div class="quest"><h3><button type="button" aria-expanded="false" aria-controls="q-3">Can I use a domain I already own?<svg class="y" width="20" height="20"><use href="#i-cross"/></svg></button></h3><p id="q-3" hidden>Yes, you can use your own domain. Our team will review the connection details with you.</p></div>
+    <div class="quest"><h3><button type="button" aria-expanded="false" aria-controls="q-4">Where do website requests go?<svg class="y" width="20" height="20"><use href="#i-cross"/></svg></button></h3><p id="q-4" hidden>With the Business Kit, each request from the estimate form on your website goes to your leads list in VoltTracking, with the customer’s contact details and project.</p></div>
+    <div class="quest"><h3><button type="button" aria-expanded="false" aria-controls="q-5">When does my app subscription begin?<svg class="y" width="20" height="20"><use href="#i-cross"/></svg></button></h3><p id="q-5" hidden>Your free month starts when we activate your account, not on the day you reserve. Monthly billing for the plan you picked starts after the free month ends.</p></div>
+    <div class="quest"><h3><button type="button" aria-expanded="false" aria-controls="q-6">What if I cancel after work begins?<svg class="y" width="20" height="20"><use href="#i-cross"/></svg></button></h3><p id="q-6" hidden>The $500 deposit is non-refundable once work begins. The remaining $1,500 is due only after you approve your website.</p></div>
+    <div class="quest"><h3><button type="button" aria-expanded="false" aria-controls="q-7">What support do I get with setup?<svg class="y" width="20" height="20"><use href="#i-cross"/></svg></button></h3><p id="q-7" hidden>We set up VoltTracking for your company, help you get started and give you technical support.</p></div>
+  </div>
+</section>
+
+<!-- 11 Final call -->
+<section class="final">
+  <img src="assets/van.webp" width="1672" height="941" loading="lazy" alt="">
+  <div>
+    <p class="tag">VoltTracking Business Kit</p>
+    <h2>Ready for your<br><em>next job?</em></h2>
+    <p>Your website, your leads and your crew in one kit.</p>
+    <div class="act"><a class="btn" href="#reserve">Reserve for $500 <svg width="20" height="20"><use href="#i-arrow"/></svg></a><a class="btn outline" href="#website-preview" data-start>Preview my website <svg width="20" height="20"><use href="#i-up"/></svg></a></div>
+    <p class="small">$2,000 total setup &nbsp; / &nbsp; $1,500 after approval</p>
+  </div>
+</section>
 </main>
 
-<footer class="wrap"><a class="brand" href="../"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4.5 13.6h6L9.6 22l9.9-12.6h-6.4z"/></svg></span>VoltTracking</a><div class="foot-links"><a href="../privacy.html">Privacy Policy</a><a href="../terms.html">Terms of Service</a></div><span>© 2026 VoltTracking</span></footer>
-<script src="website.js?v=4"></script>
+<footer class="foot">
+  <div class="bt">
+    <a class="logo" href="../" aria-label="VoltTracking home"><svg width="38" height="40"><use href="#i-logo"/></svg><span>Volt<i>Tracking</i></span></a>
+    <nav aria-label="Footer"><a href="#website-preview">Website preview</a><a href="#app-features">App features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#inquiry">Contact</a></nav>
+    <a class="gold flex gap" href="#top">Back to top <svg class="to-top" width="21" height="21"><use href="#i-arrow"/></svg></a>
+  </div>
+  <div class="bt line small dim legal"><span>© 2026 VoltTracking</span><span data-area-list>New Jersey &nbsp; / &nbsp; New York &nbsp; / &nbsp; Pennsylvania</span><span><a href="../privacy.html">Privacy Policy</a> &nbsp; &nbsp; <a href="../terms.html">Terms of Service</a></span></div>
+</footer>
+
+<!-- Watch demo: a short walkthrough built from the pictures in sections 04 and 05 -->
+<dialog class="view demo grid" id="demo" aria-labelledby="demo-h">
+  <button type="button" class="close link small dim" data-close>Close &nbsp;<svg width="11" height="11"><use href="#i-close"/></svg></button>
+  <div class="pad demo-in">
+    <div>
+      <p class="tag">Product walkthrough</p>
+      <h2 id="demo-h" tabindex="-1">See how<br><em>it works.</em></h2>
+      <ol class="chapters">
+        <li><button type="button" data-ch="0"><span class="mono">01</span><b>A customer asks for an estimate</b><span>They fill in the form on your website.</span></button></li>
+        <li><button type="button" data-ch="1"><span class="mono">02</span><b>You get the lead</b><span>The request opens in VoltTracking with a name, phone and project.</span></button></li>
+        <li><button type="button" data-ch="2"><span class="mono">03</span><b>Your crew does the job</b><span>They clock in from their phones. You see hours by worker.</span></button></li>
+      </ol>
+      <div class="act"><button type="button" class="btn outline" id="demo-play"><svg width="16" height="16"><use href="#i-pause"/></svg> <span>Pause</span></button><a class="btn" href="#website-preview" data-start>Preview my website <svg width="20" height="20"><use href="#i-arrow"/></svg></a></div>
+      <p class="small dim">Example with sample data.</p>
+    </div>
+    <div class="demo-stage" id="demo-stage" aria-hidden="true"></div>
+  </div>
+</dialog>
+
+<!-- Full screen preview -->
+<dialog class="view full-view" id="full" aria-label="Full screen website preview">
+  <div class="bt full-bar"><span class="small dim">Website preview</span><button type="button" class="close link small dim" data-close>Close &nbsp;<svg width="11" height="11"><use href="#i-close"/></svg></button></div>
+  <div id="full-stage"></div>
+</dialog>
+
+<!-- 13, 14, 15 Reservation -->
+<dialog class="view grid" id="reserve" aria-label="Reserve your Business Kit">
+  <div class="pad top">
+    <div class="bt res-head">
+      <div class="logo"><svg width="38" height="40"><use href="#i-logo"/></svg><span>Volt<i>Tracking</i></span></div>
+      <ol class="flex gap res-steps" id="res-steps"><li>Company</li><li>App plan</li><li>Deposit</li></ol>
+      <button type="button" class="close link small dim" data-close>Close &nbsp;<svg width="11" height="11"><use href="#i-close"/></svg></button>
+    </div>
+
+    <div class="res" data-panel="company">
+      <form id="f-company" novalidate>
+        <p class="tag">Reserve your Business Kit</p>
+        <h2 tabindex="-1">Company <em>details.</em></h2>
+        <div class="box">
+          <div class="split tight">
+            <div><label for="c-name">Full name</label><input id="c-name" name="name" type="text" maxlength="120" autocomplete="name" placeholder="Alex Morgan" aria-describedby="c-name-e"><p class="err" id="c-name-e" role="alert"></p></div>
+            <div><label for="c-company">Company</label><input id="c-company" name="company" type="text" maxlength="60" autocomplete="organization" placeholder="Hudson Electric" aria-describedby="c-company-e"><p class="err" id="c-company-e" role="alert"></p></div>
+          </div>
+          <label for="c-email">Business email</label><input id="c-email" name="email" type="email" maxlength="200" autocomplete="email" placeholder="alex@hudson.example" aria-describedby="c-email-e"><p class="err" id="c-email-e" role="alert"></p>
+          <div class="split tight">
+            <div><label for="c-place">City and state</label><input id="c-place" name="place" type="text" maxlength="60" placeholder="Hoboken, NJ" aria-describedby="c-place-e"><p class="err" id="c-place-e" role="alert"></p></div>
+            <div><label for="c-phone">Phone</label><input id="c-phone" name="phone" type="tel" maxlength="24" autocomplete="tel" placeholder="(201) 555-0148" aria-describedby="c-phone-e"><p class="err" id="c-phone-e" role="alert"></p></div>
+          </div>
+          <p class="small area-note" id="area-note" role="status" hidden></p>
+          <button class="btn full" type="submit">Choose an app plan <svg width="20" height="20"><use href="#i-arrow"/></svg></button>
+        </div>
+      </form>
+      <div class="res-side">
+        <div id="res-site"></div>
+        <p class="small mid dim">Website preview &nbsp; / &nbsp; <a class="gold" href="#website-preview" data-start="edit">Edit your details</a></p>
+      </div>
+    </div>
+
+    <div class="res" data-panel="plan" hidden>
+      <form id="f-plan" novalidate>
+        <p class="tag">Reserve your Business Kit</p>
+        <h2 tabindex="-1">Choose your <em>app plan.</em></h2>
+        <p>Pick a plan now. Your free month begins when we activate your account. Billing starts one month later.</p>
+        <fieldset id="plans"><legend class="sr">App plan</legend></fieldset>
+        <button class="btn full" type="submit">Continue to deposit <svg width="20" height="20"><use href="#i-arrow"/></svg></button>
+        <button type="button" class="link small dim center" data-go="company">Back to company details</button>
+      </form>
+      <div data-order></div>
+    </div>
+
+    <div class="res" data-panel="deposit" hidden>
+      <form id="f-pay" novalidate>
+        <p class="tag">Reservation deposit</p>
+        <h2 tabindex="-1">Reserve for <em>$500.</em></h2>
+        <div class="box">
+          <div class="bt pay-head"><div class="flex gap"><svg class="y" width="22" height="22"><use href="#i-lock"/></svg><b>Secure payment</b></div><span class="stripe">stripe</span></div>
+          <div id="pay-card">
+            <label for="p-name">Name on card</label><input id="p-name" type="text" maxlength="120" autocomplete="cc-name" placeholder="Full name" aria-describedby="p-name-e"><p class="err" id="p-name-e" role="alert"></p>
+            <span class="lab" id="card-l">Card information</span>
+            <div class="field" id="card" role="group" aria-labelledby="card-l"><span class="dim">Card number</span><span class="dim">MM / YY &nbsp; &nbsp; CVC</span></div>
+          </div>
+          <p class="small" id="pay-later" hidden>Card payments are not open on this page yet. Send your reservation and we’ll email you a secure Stripe link for the $500 deposit.</p>
+          <label class="agree small" for="p-agree"><input id="p-agree" type="checkbox" aria-describedby="p-agree-e"><span>I agree to the deposit terms and recurring charges shown in the order summary.</span></label>
+          <p class="err" id="p-agree-e" role="alert"></p>
+          <p class="err pay-err" id="pay-err" role="alert"></p>
+          <button class="btn full" type="submit" id="pay-btn"><span>Pay $500 deposit</span> <svg width="20" height="20"><use href="#i-lock"/></svg></button>
+        </div>
+        <button type="button" class="link small dim center" data-go="plan">Back to app plans</button>
+      </form>
+      <div data-order></div>
+    </div>
+
+    <div class="res" data-panel="done" hidden>
+      <div>
+        <p class="tag" id="done-tag">Reservation</p>
+        <h2 tabindex="-1" id="done-h"></h2>
+        <p id="done-p"></p>
+        <div class="act"><button type="button" class="btn" data-close>Back to the website <svg width="20" height="20"><use href="#i-arrow"/></svg></button></div>
+      </div>
+      <div data-order></div>
+    </div>
+  </div>
+</dialog>
+
+<!-- 16 Inquiry -->
+<dialog class="view glow" id="inquiry" aria-labelledby="inq-h">
+  <button type="button" class="close link small dim" data-close>Close &nbsp;<svg width="11" height="11"><use href="#i-close"/></svg></button>
+  <div class="pad split inq">
+    <div>
+      <p class="tag">Talk to VoltTracking</p>
+      <h2 id="inq-h" tabindex="-1">Have a<br><em>question?</em></h2>
+      <p>Tell us what you need. We’ll get in touch about your website, app setup or both.</p>
+      <p class="act"><svg class="y" width="21" height="21"><use href="#i-mail"/></svg><b>No deposit required to ask.</b></p>
+      <img class="inq-photo" src="assets/crew.webp" width="1672" height="941" loading="lazy" alt="">
+    </div>
+    <form class="box" id="f-inq" novalidate>
+      <div id="inq-fields">
+        <div class="split tight">
+          <div><label for="q-name">Full name</label><input id="q-name" name="name" type="text" maxlength="120" autocomplete="name" placeholder="Alex Morgan" aria-describedby="q-name-e"><p class="err" id="q-name-e" role="alert"></p></div>
+          <div><label for="q-company">Company</label><input id="q-company" name="company" type="text" maxlength="60" autocomplete="organization" placeholder="Hudson Electric" aria-describedby="q-company-e"><p class="err" id="q-company-e" role="alert"></p></div>
+        </div>
+        <label for="q-email">Business email</label><input id="q-email" name="email" type="email" maxlength="200" autocomplete="email" placeholder="alex@hudson.example" aria-describedby="q-email-e"><p class="err" id="q-email-e" role="alert"></p>
+        <div class="split tight">
+          <div><label for="q-place">City and state</label><input id="q-place" name="place" type="text" maxlength="60" placeholder="Hoboken, NJ" aria-describedby="q-place-e"><p class="err" id="q-place-e" role="alert"></p></div>
+          <div><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" maxlength="24" autocomplete="tel" placeholder="(201) 555-0148" aria-describedby="q-phone-e"><p class="err" id="q-phone-e" role="alert"></p></div>
+        </div>
+        <label for="q-want">I’m interested in</label><span class="sel"><select id="q-want" name="want"><option>Website + app</option><option>Website only</option></select></span>
+        <label for="q-msg">How can we help?</label><textarea id="q-msg" name="message" maxlength="1500" placeholder="Can I keep my current domain when you build the new site?"></textarea>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
+        <p class="err pay-err" id="inq-err" role="alert"></p>
+        <button class="btn full" type="submit" id="inq-btn"><span>Send my inquiry</span> <svg width="20" height="20"><use href="#i-arrow"/></svg></button>
+      </div>
+      <div id="inq-done" hidden><h3 tabindex="-1" id="inq-done-h"></h3><p id="inq-done-p"></p><button type="button" class="btn full" data-close>Back to the website <svg width="20" height="20"><use href="#i-arrow"/></svg></button></div>
+    </form>
+  </div>
+</dialog>
+
+<script src="kit.js?v=2"></script>
 </body>
 </html>
