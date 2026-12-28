@@ -7,7 +7,7 @@ const AREA = [['NJ', 'New Jersey'], ['NY', 'New York'], ['PA', 'Pennsylvania']];
 // Same plans and prices as main.js and the billing function. The kit is for 2 to 10 people, so Business is not shown.
 const PLANS = [{ id: 'starter', label: 'Starter · Up to 10 workers', price: 99 }, { id: 'pro', label: 'Pro · Up to 25 workers', price: 199 }];
 // The existing sign-up endpoint (Supabase function "early-access").
-const LEAD_API = 'https://yifstssweklevbuvzdnc.supabase.co/functions/v1/early-access';
+const FORM_API = 'https://yifstssweklevbuvzdnc.supabase.co/functions/v1/early-access';
 // Stripe deposit. Both are needed: the "kit-deposit" function address and the PUBLISHABLE key (pk_test_... or pk_live_...).
 // While they are empty no card field is loaded and nothing can be charged.
 const PAY = { api: '', key: '' };
@@ -303,7 +303,7 @@ async function demoPay() {
   finish('Demo, no payment taken', 'Test <em>complete.</em>', 'This is where a customer sees that the $500 deposit was received. No card was charged, nothing was sent and no reservation was created.');
 }
 async function sendReservation() {
-  await post(LEAD_API, { name: draft.name, email: draft.email, phone: draft.phone, crew: '', plan: 'Kit, ' + planOf().label.split(' ')[0] + ' plan', company: draft.company + ', ' + place(draft), source: 'website-package', _honey: '' });
+  await post(FORM_API, { name: draft.name, email: draft.email, phone: draft.phone, crew: '', plan: 'Kit, ' + planOf().label.split(' ')[0] + ' plan', company: draft.company + ', ' + place(draft), source: 'website-package', _honey: '' });
   if (window.gtag) gtag('event', 'generate_lead', { form: 'business-kit' });
   draft.kit = ''; save();
   finish('Request sent', 'We got <em>your request.</em>', 'No payment was taken. We’ll email ' + '\u0001' + ' a secure Stripe link for the $500 deposit.');
@@ -329,7 +329,7 @@ fInq.addEventListener('submit', async e => {
   try {
     if (!LIVE) { await wait(calm ? 100 : 700); done('Demo, nothing was sent', 'On volttracking.app this inquiry goes to contact@volttracking.app and the customer gets a confirmation email.'); }
     else {
-      const out = await post(LEAD_API, { name: draft.name, email: draft.email, phone: draft.phone, crew: '', plan: $('#q-want').value, company: draft.company + ', ' + place(draft), source: 'website-package', message: msg, _honey: fInq.elements._honey.value });
+      const out = await post(FORM_API, { name: draft.name, email: draft.email, phone: draft.phone, crew: '', plan: $('#q-want').value, company: draft.company + ', ' + place(draft), source: 'website-package', message: msg, _honey: fInq.elements._honey.value });
       if (window.gtag) gtag('event', 'generate_lead', { form: 'kit-inquiry' });
       // The endpoint answers message:true once it stores the message field. Until then, ask for it by email.
       done('We got your inquiry.', 'We’ll get in touch soon. Check ' + draft.email + ' for a message from us.' + (msg && !out.message ? ' Please reply to it with your question, so we have it in writing.' : ''));
@@ -376,18 +376,11 @@ function onScroll() {
 }
 addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
 
-// ===== Website to app: plays once when it comes into view =====
-const flow = $('#flow');
-if (!calm && 'IntersectionObserver' in window && flow.getBoundingClientRect().top > innerHeight) {
-  flow.classList.add('wait');
-  const seen = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { seen.disconnect(); flow.classList.replace('wait', 'run'); } }, { threshold: innerWidth > 760 ? .45 : .2 });
-  seen.observe(flow);
-}
-
 // ===== Watch demo =====
 const demoStage = $('#demo-stage'), chapters = $$('.chapters li'), playBtn = $('#demo-play');
 let ch = 0, timer = 0, left = 5000, since = 0;
-const scenes = [() => $('.reqform').cloneNode(true), () => $('#lead-phone').cloneNode(true), () => { const n = $('#feat-phone').cloneNode(true); $$('.scr', n).forEach((s, i) => s.className = i ? 'scr' : 'scr on first'); return n; }];
+const screenOf = i => () => { const n = $('#feat-phone').cloneNode(true); $$('.scr', n).forEach((s, j) => s.className = j === i ? 'scr on first' : 'scr'); return n; };
+const scenes = [() => $('#t-request').content.firstElementChild.cloneNode(true), screenOf(0), screenOf(3)]; // the form, Time tracking, Job costs
 function playDemo(i) {
   ch = i; const n = scenes[i](); n.removeAttribute('id'); $$('[id]', n).forEach(x => x.removeAttribute('id')); n.classList.add('scene-in'); demoStage.replaceChildren(n);
   chapters.forEach((c, k) => { c.classList.toggle('on', k === i); if (k === i) $('button', c).setAttribute('aria-current', 'step'); else $('button', c).removeAttribute('aria-current'); });

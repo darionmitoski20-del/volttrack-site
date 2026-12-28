@@ -168,21 +168,11 @@ select{padding-right:44px;cursor:pointer}select option{background:#101010;color:
 .scr.on{animation:scr .35s ease-out}.scr.first{animation:none}
 @keyframes scr{from{opacity:0;transform:translateY(8px)}}
 
-/* ---------- 04 website to app ---------- */
-.flow-text{width:500px}.flow-text .lines{margin-top:35px}.flow-text li{padding:17px 0}
-.flow-pic{position:relative;width:660px;height:590px;display:flex;align-items:center;flex:none}
+/* ---------- request form in the walkthrough ---------- */
 .reqform{width:354px;background:#fafafa;color:#112734;border-radius:10px;padding:29px}
 .reqform .webname{letter-spacing:-.8px}.reqform .h4{margin:24px 0 15px}
 .rq{border:1px solid #ccc;padding:12px 14px;border-radius:4px;margin:10px 0;font-size:15px}.reqform .btn{height:46px;margin-top:16px}
-.flow-pic .phone{position:absolute;right:1px}
-.flow-arrow{position:absolute;left:318px;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;border:5px solid #202020;z-index:2}
-.flow-pic.wait .rq,.flow-pic.wait .reqform .btn,.flow-pic.wait .lead-in>*{opacity:0}
-.flow-pic.run .rq{animation:rise .4s both}.flow-pic.run .rq:nth-of-type(4){animation-delay:.25s}.flow-pic.run .rq:nth-of-type(5){animation-delay:.5s}
-.flow-pic.run .reqform .btn{animation:rise .35s .95s both}
-.flow-pic.run .flow-arrow{animation:push .7s 1.35s ease-in-out both}
-.flow-pic.run .lead-in>*{animation:rise .5s 1.95s both}.flow-pic.run .lead-in>*:nth-child(n+4){animation-delay:2.3s}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
-@keyframes push{35%{transform:translateX(-14px)}70%{transform:translateX(12px) scale(1.12)}}
 
 /* ---------- 05 features ---------- */
 .feat{display:grid;grid-template-columns:580px minmax(0,1fr);gap:50px;align-items:center}
@@ -295,22 +285,21 @@ dialog::backdrop{background:#0d0d0d}
 .demo-stage{height:640px;display:grid;place-items:center}.demo-stage>*{grid-area:1/1;position:static!important;transform:none!important}
 .demo-stage>.scene-in{animation:rise .5s both}
 .demo-stage .reqform.scene-in .rq,.demo-stage .reqform.scene-in .btn{animation:rise .4s .5s both}.demo-stage .reqform.scene-in .rq:nth-of-type(4){animation-delay:1.2s}.demo-stage .reqform.scene-in .rq:nth-of-type(5){animation-delay:1.9s}.demo-stage .reqform.scene-in .btn{animation-delay:2.9s}
-.demo-stage .phone.scene-in .lead-in>*,.demo-stage .phone.scene-in .notice{animation:rise .5s .6s both}
+.demo-stage .phone.scene-in .notice{animation:rise .5s .6s both}
 .demo-stage .bars i{transform-origin:bottom;animation:grow .7s .3s both}
 @keyframes grow{from{transform:scaleY(0)}}
 
 /* ---------- between the 1440 design and phones ---------- */
 @media(max-width:1439px){.hero{background-size:auto,auto 102%,auto}}
-@media(max-width:1366px){.flow{gap:24px}.flow-text{width:auto;flex:1}}
 @media(max-width:1300px){.links{gap:26px}.kit{gap:50px}.preview{grid-template-columns:400px minmax(0,1fr);gap:48px}.feat{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}.belt li{font-size:16px;gap:11px}.price{gap:56px}.split.wide{gap:60px}.offer{padding:36px}.offer .total{font-size:104px}#pricing .split h2{font-size:52px}.res{gap:50px}.faq{grid-template-columns:360px minmax(0,1fr);gap:50px}.demo-in{gap:50px}}
 @media(max-width:1180px){
   .hero{padding-block:56px;background-size:auto,auto 101%,auto;background-position:0 0,18% 50%,0 0}
   .foot .bt{gap:24px}.foot nav{gap:22px}
   .links{gap:20px}.nav .logo{font-size:23px}
   .belt{height:auto;padding-block:22px;display:grid;grid-template-columns:repeat(2,auto);gap:16px 40px;justify-content:space-between}.belt .sep{display:none}
-  .preview,.flow,.feat{display:grid;grid-template-columns:minmax(0,1fr);gap:56px}.pv-side{display:contents}
+  .preview,.feat{display:grid;grid-template-columns:minmax(0,1fr);gap:56px}.pv-side{display:contents}
   .preview{gap:0}.preview .wiz{max-width:560px;width:100%}.pv-main{margin-top:52px}
-  .flow-pic{margin:auto}.fieldbg{margin-left:0;height:640px;position:relative;top:0}.fieldbg .phone{left:32px}
+  .fieldbg{margin-left:0;height:640px;position:relative;top:0}.fieldbg .phone{left:32px}
   .four{grid-template-columns:1fr 1fr;gap:44px 36px}
   .res,.demo-in{grid-template-columns:minmax(0,1fr)}.res-side{max-width:560px}
   .demo-stage{margin:auto}
@@ -349,8 +338,7 @@ dialog::backdrop{background:#0d0d0d}
   .wiz-top{height:16px}
   .wiz input:not([type=file]),.wiz select{height:44px;margin:4px 0 11px;padding-inline:12px}.wiz .sel:after{top:15px}.wiz .err:not(:empty){margin:-5px 0 10px}
   .pv-main{margin-top:40px}.stage-note{margin-top:18px}
-  .flow-text{width:auto}.flow-pic{width:100%;height:auto;flex-direction:column;gap:0}.reqform{width:100%;max-width:354px;padding:24px}.flow-arrow{position:relative;left:0;margin:-16px 0}.flow-arrow svg{transform:rotate(90deg)}.flow-pic .phone{position:relative;right:0}
-  @keyframes push{35%{transform:translateY(-10px)}70%{transform:translateY(10px) scale(1.12)}}
+  .reqform{width:100%;max-width:354px;padding:24px}
   .feat{gap:36px}.featline p{margin:8px 0 2px;font-size:16px}
   .fieldbg{height:auto;padding:300px 0 28px;margin-inline:calc(var(--gut)*-1);display:grid;place-items:center}.fieldbg>img{position:absolute;inset:0;object-position:70% 0;-webkit-mask:linear-gradient(#000 45%,transparent 85%);mask:linear-gradient(#000 45%,transparent 85%)}.fieldbg .phone{position:relative;left:0;bottom:0;transform:none}#app-features{padding-bottom:36px}
   #included h2,#compare h2{margin-bottom:34px}h3{font-size:34px}.inc svg{width:30px;height:30px}.inc .gap{gap:12px}.inc h3{font-size:clamp(26px,7.7vw,32px)}.row{align-items:flex-start}.row svg{margin-top:3px}.screen .row svg{margin-top:0}
