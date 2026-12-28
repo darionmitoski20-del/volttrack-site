@@ -205,9 +205,9 @@ function drawOrder() {
   const who = [draft.company, place(draft)].filter(Boolean);
   $$('[data-order]').forEach(o => {
     o.innerHTML = '<div class="box order"><div class="bt"><h3>Business Kit</h3><svg class="y" width="29" height="29"><use href="#i-bolt"/></svg></div><p class="dim small who-for"></p>'
-      + [['Website', '$1,500'], ['App setup', '$500'], ['Total setup', '$2,000'], ['After approval', '$1,500']].map(([t, v]) => '<div class="bt order-row">' + t + '<b>' + v + '</b></div>').join('')
-      + '<div class="bt line due"><b>' + (paid ? 'Paid today' : 'Due today') + '</b><div class="num gold">$500</div></div><p class="small dim">Your deposit counts toward the $2,000 total. It becomes non-refundable once work begins.</p>'
-      + '<p class="line small later">App &nbsp; · &nbsp; Free for month one, then $' + planOf().price + '/month<br>Hosting &amp; domain &nbsp; · &nbsp; Free for year one, then $99/year</p></div>';
+      + [['Website', '$1,500'], ['App setup', 'Included'], ['Total', '$1,500'], ['After approval', '$1,000']].map(([t, v]) => '<div class="bt order-row">' + t + '<b>' + v + '</b></div>').join('')
+      + '<div class="bt line due"><b>' + (paid ? 'Paid today' : 'Due today') + '</b><div class="num gold">$500</div></div><p class="small dim">Your deposit counts toward the $1,500 total. It becomes non-refundable once work begins.</p>'
+      + '<p class="line small later">App &nbsp; · &nbsp; Free for 2 months, then $' + planOf().price + '/month<br>Hosting &amp; domain &nbsp; · &nbsp; Free for year one, then $99/year</p></div>';
     $('.who-for', o).textContent = who.join(' \u00a0 / \u00a0 ');
   });
 }

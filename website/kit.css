@@ -175,7 +175,9 @@ select{padding-right:44px;cursor:pointer}select option{background:#101010;color:
 
 /* ---------- 06, 07, 08 ---------- */
 #included h2{margin-bottom:56px}
-.inc{border-bottom:1px solid #494949;padding-bottom:24px;margin-bottom:27px}.inc b{font-weight:700;font-size:26px}
+.inc{border-bottom:1px solid #494949;padding-bottom:24px;margin-bottom:27px}.inc b{font-weight:700;font-size:26px}.inc .per{font-size:24px;line-height:1.2;text-align:right;margin:-5px 0}.inc .per small{display:block;margin-top:3px;font-size:14px;font-weight:500;color:var(--dim)}
+@media(min-width:981px) and (max-width:1439px){.inc{min-height:64px}.inc h3{font-size:clamp(25px,2.6vw,37px);white-space:nowrap}.inc .gap{gap:12px}.inc .per{font-size:clamp(16px,1.6vw,22px);white-space:nowrap}.inc .per small{font-size:13px}}
+@media(max-width:375px){#included .inc h3{font-size:24px}}
 .inc-foot{margin-top:34px;padding-top:28px;gap:24px}.inc-foot a{white-space:nowrap}
 .four{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;margin-top:60px}
 .four .bt{border-bottom:2px solid var(--y);padding-bottom:20px}.four .num{font-size:64px}.four h3{margin:26px 0 12px}.four p{font-size:18px}
@@ -326,6 +328,7 @@ dialog::backdrop{background:#0d0d0d}
   .feat{gap:36px}.featline p{margin:8px 0 2px;font-size:16px}
   .fieldbg{height:auto;padding:300px 0 28px;margin-inline:calc(var(--gut)*-1);display:grid;place-items:center}.fieldbg>img{position:absolute;inset:0;object-position:70% 0;-webkit-mask:linear-gradient(#000 45%,transparent 85%);mask:linear-gradient(#000 45%,transparent 85%)}.fieldbg .phone{position:relative;left:0;bottom:0;transform:none}#app-features{padding-bottom:36px}
   #included h2,#compare h2{margin-bottom:34px}h3{font-size:34px}.inc svg{width:30px;height:30px}.inc .gap{gap:12px}.inc h3{font-size:clamp(26px,7.7vw,32px)}.row{align-items:flex-start}.row svg{margin-top:3px}
+  .inc:has(.per){flex-wrap:wrap}.inc .per{width:100%;margin:12px 0 0;padding-left:42px;font-size:22px;text-align:left}
   .inc-foot{flex-wrap:wrap;gap:20px;align-items:flex-start}.inc-foot>span{align-items:flex-start}
   .four{grid-template-columns:minmax(0,1fr);gap:40px;margin-top:36px}.four .bt{padding-bottom:12px}.four h3{margin:18px 0 8px}.four p{font-size:16px}
   #pricing .m .num{font-size:56px}#pricing .m .small{font-size:13px}#pricing .m .btn+p{margin-top:16px}

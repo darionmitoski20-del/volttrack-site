@@ -17,7 +17,7 @@ const FAQ = [
   { id: 'ai_count', q: 'Can VoltTracking actually count devices from my electrical plans?',
     a: 'Yes. Upload your electrical plans and let AI identify and count devices. Review the results before putting together your bid.' },
   { id: 'website', q: 'Can you also build a website for my electrical business?',
-    a: 'Yes. A website is **$1,500**. Website + app is **$2,000 upfront**, with crew setup and your **first month of the app free**. Your monthly plan starts in month two.' },
+    a: 'Yes. A website is **$1,500**. Website + app is also **$1,500 upfront**, with crew setup and your **first 2 months of the app free**. Your monthly plan starts in month three.' },
 ];
 
 (function () {
