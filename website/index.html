@@ -16,7 +16,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/hero.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="kit.css?v=6">
+<link rel="stylesheet" href="kit.css?v=8">
 <script src="../track.js?v=8"></script>
 </head>
 <body>
@@ -44,6 +44,9 @@
 <symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></symbol>
 <symbol id="i-mail" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM2 5l10 8L22 5"/></symbol>
 <symbol id="i-car" viewBox="0 0 24 24"><path d="M2 6h12v12H8M3 18H2V6M14 10h4l4 4v4h-2M8 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0M19 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21.5h4M8.5 15q0-2-1.5-3.5a6.5 6.5 0 1 1 10 0Q15.5 13 15.5 15z"/></symbol>
+<symbol id="i-outlet" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM9.5 8v3.5m5-3.5v3.5M10.5 17a1.5 1.5 0 0 1 3 0z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M2.5 12 12 3.5l9.5 8.5M5 10v10.5h14V10M10 20.5V14h4v6.5"/></symbol>
 <symbol id="i-logo" viewBox="0 0 36 36"><rect width="36" height="36" rx="9" fill="#ffcc00" stroke="none"/><path fill="#0d0d0d" stroke="none" transform="translate(7 7) scale(.9167)" d="M13.5 2 4.5 13.6h6L9.6 22l9.9-12.6h-6.4z"/></symbol>
 </defs></svg>
 
@@ -181,7 +184,7 @@
           <button type="button" class="tab" data-device="desktop" aria-pressed="true"><svg width="18" height="18"><use href="#i-desktop"/></svg> Desktop</button>
           <button type="button" class="tab" data-device="mobile" aria-pressed="false"><svg width="17" height="17"><use href="#i-mobile"/></svg> Mobile</button>
         </div>
-        <a class="small full-link" href="#full">Full screen &nbsp;<svg width="16" height="16"><use href="#i-up"/></svg></a>
+        <a class="small full-link" href="#full">Full website &nbsp;<svg width="16" height="16"><use href="#i-up"/></svg></a>
       </div>
       <div class="stage" id="stage">
         <div class="browser" data-site>
@@ -401,9 +404,72 @@
 </dialog>
 
 <!-- Full screen preview -->
-<dialog class="view full-view" id="full" aria-label="Full screen website preview">
-  <div class="bt full-bar"><span class="small dim">Website preview</span><button type="button" class="close link small dim" data-close>Close &nbsp;<svg width="11" height="11"><use href="#i-close"/></svg></button></div>
+<template id="t-site">
+  <div class="wsec wserv" data-sec="services">
+    <div class="wlead"><p class="wh2" role="heading" aria-level="2">What we do</p><p>Electrical work for homes and small businesses in <span data-f="city">Hoboken</span> and the towns around it.</p><button type="button" class="wlink" data-to="contact">Request an estimate <svg width="17" height="17" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+    <ul class="wlist">
+      <li><svg width="26" height="26" aria-hidden="true"><use href="#i-bolt"/></svg><div><p class="wh3" role="heading" aria-level="3">Panel upgrades</p><p>More power, and room for new circuits.</p></div></li>
+      <li><svg width="26" height="26" aria-hidden="true"><use href="#i-car"/></svg><div><p class="wh3" role="heading" aria-level="3">EV chargers</p><p>A home charger wired to your panel.</p></div></li>
+      <li><svg width="26" height="26" aria-hidden="true"><use href="#i-tool"/></svg><div><p class="wh3" role="heading" aria-level="3">Electrical repairs</p><p>Dead outlets, tripping breakers and flickering lights.</p></div></li>
+      <li><svg width="26" height="26" aria-hidden="true"><use href="#i-bulb"/></svg><div><p class="wh3" role="heading" aria-level="3">Lighting</p><p>Recessed, outdoor and under-cabinet lights.</p></div></li>
+      <li><svg width="26" height="26" aria-hidden="true"><use href="#i-outlet"/></svg><div><p class="wh3" role="heading" aria-level="3">Outlets and switches</p><p>New outlets, GFCI protection and dimmers.</p></div></li>
+      <li><svg width="26" height="26" aria-hidden="true"><use href="#i-home"/></svg><div><p class="wh3" role="heading" aria-level="3">Renovation wiring</p><p>Kitchens, bathrooms, basements and additions.</p></div></li>
+    </ul>
+  </div>
+  <div class="wsec wwork" data-sec="work">
+    <p class="wh2" role="heading" aria-level="2">Our work</p>
+    <div class="wgrid">
+      <figure class="w-crew"><img src="assets/crew.webp" width="1672" height="941" loading="lazy" alt=""><figcaption>Commercial wiring</figcaption></figure>
+      <figure class="w-hero"><img src="assets/hero.webp" width="1774" height="887" loading="lazy" alt=""><figcaption>Panel upgrade</figcaption></figure>
+      <figure class="w-field"><img src="assets/field.webp" width="1122" height="1402" loading="lazy" alt=""><figcaption>New construction</figcaption></figure>
+      <figure class="w-van"><img src="assets/van.webp" width="1672" height="941" loading="lazy" alt=""><figcaption>Home service call</figcaption></figure>
+    </div>
+    <p class="wnote">Sample photos. Your site shows your own projects.</p>
+  </div>
+  <div class="wsec wsteps">
+    <p class="wh2" role="heading" aria-level="2">How it works</p>
+    <ol>
+      <li><b>1</b><p class="wh3" role="heading" aria-level="3">Send a request</p><p>Call us or fill in the form. Tell us what you need and where.</p></li>
+      <li><b>2</b><p class="wh3" role="heading" aria-level="3">Get your estimate</p><p>We look at the job and send you the price before we start.</p></li>
+      <li><b>3</b><p class="wh3" role="heading" aria-level="3">We do the work</p><p>We show up, finish the job and leave the place clean.</p></li>
+    </ol>
+  </div>
+  <div class="wsec wrev" data-sec="reviews">
+    <p class="wh2" role="heading" aria-level="2">Reviews</p>
+    <ul>
+      <li><div class="wtop"><div class="wstars" role="img" aria-label="5 out of 5 stars"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.9 6.2.8-4.5 4.4 1.1 6.4L12 17.4 6.4 20.5l1.1-6.4L3 9.7l6.200-.8z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.9 6.2.8-4.5 4.4 1.1 6.4L12 17.4 6.4 20.5l1.1-6.4L3 9.7l6.200-.8z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.9 6.2.8-4.5 4.4 1.1 6.4L12 17.4 6.4 20.5l1.1-6.4L3 9.7l6.200-.8z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.9 6.2.8-4.5 4.4 1.1 6.4L12 17.4 6.4 20.5l1.1-6.4L3 9.7l6.200-.8z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.9 6.2.8-4.5 4.4 1.1 6.4L12 17.4 6.4 20.5l1.1-6.4L3 9.7l6.200-.8z"/></svg></div><span class="wtag">Sample review</span></div><p class="wsay">The old panel tripped every time the dryer ran. They replaced it in one day, labeled every breaker and showed me what each one does.</p><p class="wwho"><b>Karen M.</b>Panel upgrade</p></li>
+      <li><div class="wtop"><div class="wstars" role="img" aria-label="5 out of 5 stars"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.9 6.2.8-4.5 4.4 1.1 6.4L12 17.4 6.4 20.5l1.1-6.4L3 9.7l6.200-.8z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.9 6.2.8-4.5 4.4 1.1 6.4L12 17.4 6.4 20.5l1.1-6.4L3 9.7l6.200-.8z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.9 6.2.8-4.5 4.4 1.1 6.4L12 17.4 6.4 20.5l1.1-6.4L3 9.7l6.200-.8z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.9 6.2.8-4.5 4.4 1.1 6.4L12 17.4 6.4 20.5l1.1-6.4L3 9.7l6.200-.8z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.9 6.2.8-4.5 4.4 1.1 6.4L12 17.4 6.4 20.5l1.1-6.4L3 9.7l6.200-.8z"/></svg></div><span class="wtag">Sample review</span></div><p class="wsay">I had a price the next morning and a working charger by Friday. The garage was cleaner than before they came.</p><p class="wwho"><b>David R.</b>EV charger</p></li>
+      <li><div class="wtop"><div class="wstars" role="img" aria-label="5 out of 5 stars"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.9 6.2.8-4.5 4.4 1.1 6.4L12 17.4 6.4 20.5l1.1-6.4L3 9.7l6.200-.8z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.9 6.2.8-4.5 4.4 1.1 6.4L12 17.4 6.4 20.5l1.1-6.4L3 9.7l6.200-.8z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.9 6.2.8-4.5 4.4 1.1 6.4L12 17.4 6.4 20.5l1.1-6.4L3 9.7l6.200-.8z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.9 6.2.8-4.5 4.4 1.1 6.4L12 17.4 6.4 20.5l1.1-6.4L3 9.7l6.200-.8z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.9 6.2.8-4.5 4.4 1.1 6.4L12 17.4 6.4 20.5l1.1-6.4L3 9.7l6.200-.8z"/></svg></div><span class="wtag">Sample review</span></div><p class="wsay">Eight recessed lights in the kitchen, all in line and on a dimmer. On time both days and easy to talk to.</p><p class="wwho"><b>Priya S.</b>Lighting</p></li>
+    </ul>
+    <p class="wnote">Your site shows the real Google reviews from your customers.</p>
+  </div>
+  <div class="wsec wcontact" data-sec="contact">
+    <div>
+      <p class="wh2" role="heading" aria-level="2">Tell us about the job</p>
+      <dl>
+        <div><dt>Phone</dt><dd data-f="phone">(201) 555-0148</dd></div>
+        <div><dt>Service area</dt><dd><span data-f="long">Hoboken, New Jersey</span> and nearby towns</dd></div>
+        <div><dt>Hours</dt><dd>Monday to Friday, 7 AM to 5 PM</dd></div>
+      </dl>
+      <div class="wmap"><svg viewBox="0 0 560 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#dfe6ea" d="M0 0h560v240H0z"/><path fill="#c9dccb" d="M52 34h104v66H52zM402 146h96v70h-96z"/><path fill="#bcd3e2" d="M0 206c90-30 150 22 236 4 66-14 104 2 146 30H0z"/><g fill="none" stroke="#fff" stroke-width="9"><path d="M-10 118h580M180-10v190M380-10v170M-10 20l570 40M290-10l-24 220M480-10l28 260"/></g><path fill="none" stroke="#f3cf75" stroke-width="13" d="M-10 176 570 72"/></svg><span><svg width="22" height="22" aria-hidden="true"><use href="#i-pin"/></svg><b data-f="short">Hoboken, NJ</b></span></div>
+      <p class="wnote">Your site has a Google map of your service area.</p>
+    </div>
+    <form id="w-est" class="wform" novalidate autocomplete="off">
+      <label>Your name<input type="text" maxlength="80" value="Jamie Rivera"></label>
+      <label>Phone<input type="tel" maxlength="24" value="(201) 555-0123"></label>
+      <label>What do you need?<select><option>Panel upgrades</option><option selected>EV chargers</option><option>Electrical repairs</option><option>Lighting</option><option>Outlets and switches</option><option>Renovation wiring</option></select></label>
+      <label>Details<textarea rows="4" maxlength="600">I need an EV charger in my garage. The panel is in the basement, about 40 feet away.</textarea></label>
+      <button type="submit" class="btn webbtn">Request an estimate <svg width="17" height="17" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <p class="wsent" role="status">Sample request. This is a preview, so nothing is sent.</p>
+    </form>
+  </div>
+  <div class="wfoot"><b data-f="company">Hudson Electric</b><span data-f="long">Hoboken, New Jersey</span><span data-f="phone">(201) 555-0148</span><span>License no. 000000 (sample)</span></div>
+</template>
+
+<dialog class="view full-view" id="full" aria-label="Full website preview">
+  <div class="bt full-bar"><span class="small dim">Website preview<span class="d"> &nbsp;/&nbsp; Sample content</span></span><button type="button" class="close link small dim" data-close>Close &nbsp;<svg width="11" height="11"><use href="#i-close"/></svg></button></div>
   <div id="full-stage"></div>
+  <div class="full-end"><p>Services, photos, hours and reviews are samples. We build your site with yours.</p><a class="btn" href="#reserve">Reserve my kit — $500 <svg width="20" height="20"><use href="#i-arrow"/></svg></a></div>
 </dialog>
 
 <!-- 13, 14, 15 Reservation -->
@@ -518,6 +584,6 @@
   </div>
 </dialog>
 
-<script src="kit.js?v=5"></script>
+<script src="kit.js?v=6"></script>
 </body>
 </html>

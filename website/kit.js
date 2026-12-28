@@ -68,11 +68,18 @@ document.addEventListener('focusout', e => { if (e.target.name === 'phone' && re
 const stage = $('#stage'), sites = [$('.browser', stage)];
 ['#res-site', '#full-stage'].forEach(s => { const n = sites[0].cloneNode(true); $(s).append(n); sites.push(n); });
 $$('img', $('#full-stage')).forEach(i => i.loading = 'lazy');
+// The full view shows the whole website: the same top, then the sections from #t-site.
+const whole = $('#full-stage .site'); whole.append($('#t-site').content.cloneNode(true)); $('.webbot', whole).remove();
+$('.webnav', whole).innerHTML = [['services', 'Services'], ['work', 'Our work'], ['reviews', 'Reviews'], ['contact', 'Contact']].map(([k, t]) => '<button type="button" data-to="' + k + '">' + t + '</button>').join('');
+$('.webcopy .webbtn', whole).outerHTML = '<button type="button" data-to="contact" class="btn webbtn">' + $('.webcopy .webbtn', whole).innerHTML + '</button>';
+whole.addEventListener('click', e => { const b = e.target.closest('[data-to]'); if (b) $('[data-sec="' + b.dataset.to + '"]', whole).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); });
+$('#w-est').onsubmit = e => { e.preventDefault(); const m = $('.wsent', e.target); m.classList.add('on'); m.textContent = 'Nothing was sent: this is a preview. On your live site this request goes to your email.'; };
+$('.site', stage).onclick = () => { location.hash = 'full'; };
 
 function drawSite() {
   const own = !!(draft.company || draft.city || draft.phone || draft.logo);
   const d = own ? { company: draft.company || 'Your company', city: draft.city || 'Your city', state: draft.state, phone: draft.phone || 'Your phone' } : SAMPLE;
-  const text = { company: d.company, phone: d.phone, short: d.city + ', ' + d.state, long: d.city + ', ' + stateName(d.state) };
+  const text = { company: d.company, phone: d.phone, city: d.city, short: d.city + ', ' + d.state, long: d.city + ', ' + stateName(d.state) };
   [...sites, $('.pv-facts')].forEach(root => {
     $$('[data-f]', root).forEach(n => n.textContent = text[n.dataset.f]);
     const brand = $('[data-brand]', root); if (!brand) return;
