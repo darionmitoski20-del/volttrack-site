@@ -349,12 +349,10 @@ if (!LIVE) {
 // ===== App features: click, keyboard, or scrolling past =====
 const rows = $$('.featline'), screens = $$('.scr'), names = rows.map(r => $('button', r).textContent.replace(/^\d+/, ''));
 let feat = 0, held = false;
-screens[0].classList.add('first');
 function showFeature(i) {
-  if (i === feat) return; feat = i; screens[0].classList.remove('first');
+  if (i === feat) return; feat = i;
   rows.forEach((r, k) => { const on = k === i, b = $('button', r); r.classList.toggle('on', on); b.setAttribute('aria-expanded', String(on)); icon($('svg', b), on ? 'minus' : 'cross'); $('p', r).hidden = !on; });
   screens.forEach((s, k) => s.classList.toggle('on', k === i));
-  $('#feat-phone').setAttribute('aria-label', 'Sample app screen: ' + names[i]);
 }
 rows.forEach((r, i) => $('button', r).onclick = () => { held = true; showFeature(i); event('feature', 'name', names[i]); });
 
@@ -379,7 +377,7 @@ addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFra
 // ===== Watch demo =====
 const demoStage = $('#demo-stage'), chapters = $$('.chapters li'), playBtn = $('#demo-play');
 let ch = 0, timer = 0, left = 5000, since = 0;
-const screenOf = i => () => { const n = $('#feat-phone').cloneNode(true); $$('.scr', n).forEach((s, j) => s.className = j === i ? 'scr on first' : 'scr'); return n; };
+const screenOf = i => () => { const n = $('#feat-phone').cloneNode(true); $$('.scr', n).forEach((s, j) => { s.loading = 'eager'; s.className = j === i ? 'scr on' : 'scr'; }); return n; };
 const scenes = [() => $('#t-request').content.firstElementChild.cloneNode(true), screenOf(0), screenOf(3)]; // the form, Time tracking, Job costs
 function playDemo(i) {
   ch = i; const n = scenes[i](); n.removeAttribute('id'); $$('[id]', n).forEach(x => x.removeAttribute('id')); n.classList.add('scene-in'); demoStage.replaceChildren(n);

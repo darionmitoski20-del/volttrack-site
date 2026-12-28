@@ -145,28 +145,15 @@ select{padding-right:44px;cursor:pointer}select option{background:#101010;color:
 @container (max-width:400px){.webhead{padding:0 16px}.webname{font-size:16px}.webphone{padding:7px 9px;font-size:11px}.webhero{padding:44px 18px 52px}.webh{font-size:32px;letter-spacing:-1.3px}.webbot{display:grid;gap:14px;padding:20px 18px;font-size:13px}.webname img{max-width:120px;max-height:36px}}
 @container (min-width:900px){.webhead{height:92px;padding:0 48px;font-size:16px}.webname{font-size:27px;gap:7px}.webname svg{width:32px;height:32px}.webname img{max-width:240px;max-height:62px}.webphone{padding:11px 18px}.webhero{padding:clamp(70px,14vh,150px) 48px}.webcopy .mono{font-size:14px}.webh{font-size:66px;letter-spacing:-3px;margin:18px 0 32px}.browser .webbtn{font-size:17px;height:56px;padding:0 24px}.webbot{padding:36px 48px;font-size:18px}.webbot svg{width:28px;height:28px}}
 
-/* ---------- phones ---------- */
+/* ---------- phone with real pictures of the app (assets/app, sample data) ---------- */
 .phone{background:#080808;border-radius:47px;box-shadow:0 0 0 2px #373737,0 0 0 4px #868686,0 0 0 6px #242424,0 25px 48px #0008;width:301px;padding:9px;flex:none;position:relative}
-.screen{background:#171717;border-radius:39px;overflow:hidden;padding:0 17px 9px;font-size:13px;line-height:1.35}
-.status{height:43px;padding:0 7px;font-weight:700;font-size:11px}.pill{background:#040404;width:88px;height:23px;border-radius:21px}
-.bat{display:inline-block;width:12px;height:6px;margin-left:2px;background:#fff;vertical-align:1px;transform:skew(-25deg)}
-.apphead{margin-bottom:14px}
-.screen .logo{font-size:16px;letter-spacing:-.7px;gap:5px}.screen .logo svg{width:23px}
-.screen .btn{font-size:13px;height:39px}.screen .small{font-size:12px}.screen .mono{font-size:10px;letter-spacing:1px}.screen .row{font-size:13px;gap:8px}
-.who{background:#2c2c2c;border-radius:100%;width:32px;height:32px;display:grid;place-items:center;font-size:11px;font-weight:800;flex:none}.who.jr{background:var(--y);color:var(--k)}
-.lower{margin:18px auto 0;height:4px;border-radius:5px;width:93px;background:#eee}
-.panel{background:#242424;border:1px solid #393939;padding:14px;border-radius:10px}.notice{padding:14px 0;border-bottom:1px solid #404040}
-.screen .h4{line-height:1.35}
-.scr{display:none}.scr.on{display:flex;flex-direction:column;min-height:531.83px}
-.scr .h4{margin:8px 0 19px}.scr .big{font:42px/normal Bar;margin:3px 0 12px;text-transform:none;letter-spacing:-.45px}
-.bars{display:flex;align-items:end;height:62px;gap:7px}.bars i{width:100%;background:var(--y)}.bars i:nth-child(n+10){background:#4c4c4c}
-.dots,.split-bar{display:flex;gap:7px}.dots i{height:8px;width:100%;background:var(--y)}.dots .off{background:#4c4c4c}
-.split-bar{gap:3px}.split-bar i{height:10px;background:var(--y)}.split-bar i+i{flex:1;background:#777}
-.sheet-pic svg{width:100%;height:auto;display:block}
-.sub{margin-top:22px}.scr .notice .flex{gap:8px}.scr .notice .dim{font-size:11.5px}.scr .notice{min-height:61px}
-.scr .btn{margin:auto 0 9px}.scr .notice:nth-last-child(2){margin-bottom:18px}
-.scr.on{animation:scr .35s ease-out}.scr.first{animation:none}
-@keyframes scr{from{opacity:0;transform:translateY(8px)}}
+.screen{background:#fff;border-radius:39px;overflow:hidden;position:relative;color:#0d1526}
+.status{height:43px;padding:0 24px;font-weight:700;font-size:11px;line-height:1.35}.pill{background:#040404;width:88px;height:23px;border-radius:21px}
+.bat{display:inline-block;width:12px;height:6px;margin-left:2px;background:currentColor;vertical-align:1px;transform:skew(-25deg)}
+.lower{position:absolute;left:50%;bottom:8px;height:4px;border-radius:5px;width:93px;margin-left:-46px;background:#0d1526}
+.scrs{position:relative;aspect-ratio:780/1698}
+.scr{position:absolute;inset:0;width:100%;height:100%;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.scr.on{opacity:1;visibility:visible;transition:opacity .3s}
 
 /* ---------- request form in the walkthrough ---------- */
 .reqform{width:354px;background:#fafafa;color:#112734;border-radius:10px;padding:29px}
@@ -285,9 +272,6 @@ dialog::backdrop{background:#0d0d0d}
 .demo-stage{height:640px;display:grid;place-items:center}.demo-stage>*{grid-area:1/1;position:static!important;transform:none!important}
 .demo-stage>.scene-in{animation:rise .5s both}
 .demo-stage .reqform.scene-in .rq,.demo-stage .reqform.scene-in .btn{animation:rise .4s .5s both}.demo-stage .reqform.scene-in .rq:nth-of-type(4){animation-delay:1.2s}.demo-stage .reqform.scene-in .rq:nth-of-type(5){animation-delay:1.9s}.demo-stage .reqform.scene-in .btn{animation-delay:2.9s}
-.demo-stage .phone.scene-in .notice{animation:rise .5s .6s both}
-.demo-stage .bars i{transform-origin:bottom;animation:grow .7s .3s both}
-@keyframes grow{from{transform:scaleY(0)}}
 
 /* ---------- between the 1440 design and phones ---------- */
 @media(max-width:1439px){.hero{background-size:auto,auto 102%,auto}}
@@ -341,7 +325,7 @@ dialog::backdrop{background:#0d0d0d}
   .reqform{width:100%;max-width:354px;padding:24px}
   .feat{gap:36px}.featline p{margin:8px 0 2px;font-size:16px}
   .fieldbg{height:auto;padding:300px 0 28px;margin-inline:calc(var(--gut)*-1);display:grid;place-items:center}.fieldbg>img{position:absolute;inset:0;object-position:70% 0;-webkit-mask:linear-gradient(#000 45%,transparent 85%);mask:linear-gradient(#000 45%,transparent 85%)}.fieldbg .phone{position:relative;left:0;bottom:0;transform:none}#app-features{padding-bottom:36px}
-  #included h2,#compare h2{margin-bottom:34px}h3{font-size:34px}.inc svg{width:30px;height:30px}.inc .gap{gap:12px}.inc h3{font-size:clamp(26px,7.7vw,32px)}.row{align-items:flex-start}.row svg{margin-top:3px}.screen .row svg{margin-top:0}
+  #included h2,#compare h2{margin-bottom:34px}h3{font-size:34px}.inc svg{width:30px;height:30px}.inc .gap{gap:12px}.inc h3{font-size:clamp(26px,7.7vw,32px)}.row{align-items:flex-start}.row svg{margin-top:3px}
   .inc-foot{flex-wrap:wrap;gap:20px;align-items:flex-start}.inc-foot>span{align-items:flex-start}
   .four{grid-template-columns:minmax(0,1fr);gap:40px;margin-top:36px}.four .bt{padding-bottom:12px}.four h3{margin:18px 0 8px}.four p{font-size:16px}
   #pricing .m .num{font-size:56px}#pricing .m .small{font-size:13px}#pricing .m .btn+p{margin-top:16px}
