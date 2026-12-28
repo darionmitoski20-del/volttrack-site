@@ -28,7 +28,8 @@
   document.addEventListener('click', function (e) {
     var el = e.target.closest('a,button'); if (!el) return;
     var href = el.getAttribute('href') || '';
-    if (href.indexOf('app.volttracking.app') > -1) track('open_demo');
+    if (el.dataset.product) track('product_menu', 'product', el.dataset.product);
+    else if (href.indexOf('app.volttracking.app') > -1) track('open_demo');
     else if (href.indexOf('websitedmowolttrack') > -1) track('open_sample_site');
     else if (href.indexOf('website/') === 0) track('website_page_link');
     else if (href.indexOf('buy.stripe.com') > -1) track('test_checkout');

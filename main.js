@@ -192,3 +192,14 @@ document.addEventListener('click', e => {
   const f = document.getElementById('f-plan');
   if (a && f) f.value = a.dataset.plan;
 });
+
+// ---------- the sample website with the visitor's company name ----------
+$('#try').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('#t-name').value.trim(), msg = $('#t-msg');
+  msg.classList.toggle('err', !name);
+  if (!name) { msg.textContent = 'Please enter your company name.'; $('#t-name').focus(); return; }
+  msg.textContent = 'Opened in a new tab.';
+  if (window.track) track('see_my_website');
+  window.open('https://darionmitoski20-del.github.io/websitedmowolttrack/?n=' + encodeURIComponent(name), '_blank', 'noopener');
+});

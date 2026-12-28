@@ -15,8 +15,9 @@
 <meta name="theme-color" content="#0d1526">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="home.css?v=3">
-<script src="track.js?v=7"></script>
+<link rel="stylesheet" href="home.css?v=4">
+<link rel="stylesheet" href="products.css?v=1">
+<script src="track.js?v=8"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -25,7 +26,12 @@
 <div class="top">
 <header class="wrap head">
   <a class="brand" href="#main" aria-label="VoltTracking"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4.5 13.6h6L9.6 22l9.9-12.6h-6.4z"/></svg></span>VoltTracking</a>
-  <nav id="nav" aria-label="Main"><a href="#plans">Plan reader</a><a href="#week">Reminders</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a></nav>
+  <nav class="products" aria-label="What we offer">
+    <a href="#pricing" data-product="app"><b><span class="lg">VoltTracking </span>App</b><i>from $99/month</i></a>
+    <a href="website/" data-product="website"><b><span class="lg">Business </span>Website</b><i>$1,500 once</i></a>
+    <a href="website/#price" data-product="website_app"><b>Website + App<span class="lg"> Setup</span></b><i>$2,000 + plan<span class="lg"> from month 2</span></i></a>
+  </nav>
+  <nav id="nav" aria-label="Main"><a href="#plans">Plan reader</a><a class="m" href="#week">Reminders</a><a class="m" href="#pricing">Pricing</a><a href="#faq">Questions</a></nav>
   <a class="btn small" href="#early-access">Start free trial</a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
 </header>
@@ -141,7 +147,8 @@
   </form>
 </div></section>
 
-<section id="need-site" class="paper site"><div class="wrap"><div><h2>Need a website too?</h2><p>We build it for your company, and every job request goes to your email. $1,500 once, or $2,000 with VoltTracking and crew setup.</p></div><a class="btn" href="website/">See your website</a></div></section>
+<section id="need-site" class="paper site"><div class="wrap"><div><h2>See a website with your company name</h2><p>We build it for you, and every job request goes to your email. $1,500 once, or $2,000 with the app and crew setup.</p><p><a href="website/">What you get and how it works</a></p></div>
+<form id="try" novalidate><label for="t-name">Company name</label><div><input id="t-name" type="text" maxlength="60" autocomplete="organization" placeholder="Johnson Electric" aria-describedby="t-msg"><button class="btn" type="submit">Show my website</button></div><p id="t-msg" role="status" aria-live="polite">Opens a sample in a new tab. Nothing is saved.</p></form></div></section>
 
 <section id="faq" class="wrap faq"><h2>Questions</h2><div class="faq-list"></div></section>
 
@@ -149,7 +156,7 @@
 
 <footer class="wrap foot"><span>© 2026 VoltTracking</span><a href="mailto:contact@volttracking.app">contact@volttracking.app</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></footer>
 <script src="plan/plan.js?v=2"></script>
-<script src="main.js?v=21"></script>
+<script src="main.js?v=22"></script>
 <script src="quiz.js?v=6"></script>
 <script src="faq.js?v=3"></script>
 </body>

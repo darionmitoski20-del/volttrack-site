@@ -48,5 +48,5 @@ document.querySelectorAll('[data-want]').forEach(function (a) {
   a.addEventListener('click', function () { $('#s-want').value = a.dataset.want; });
 });
 
-$('.menu').onclick = function () { $('.menu').setAttribute('aria-expanded', $('nav').classList.toggle('open')); };
-$('nav').onclick = function () { $('nav').classList.remove('open'); $('.menu').setAttribute('aria-expanded', false); };
+$('.menu').onclick = function () { $('.menu').setAttribute('aria-expanded', $('#nav').classList.toggle('open')); };
+$('#nav').onclick = function () { $('#nav').classList.remove('open'); $('.menu').setAttribute('aria-expanded', false); };

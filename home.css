@@ -105,7 +105,8 @@ nav{display:flex;gap:26px;margin-left:auto;font-size:16px}nav a{text-decoration:
 .lead-form .sr{position:absolute;left:0;top:0;width:1px;height:1px;padding:0;margin:0;border:0;opacity:0;pointer-events:none}
 .trial .formmsg{min-height:24px;margin-top:14px;font-size:16px}.trial .formmsg.ok{color:var(--green);font-weight:620}.trial .formmsg.err{color:#b3261e;font-weight:620}
 .price-note{margin-top:36px;color:var(--soft);font-size:16px}.testpay{margin-top:32px;padding:14px 18px;border:2px solid var(--volt);border-radius:9px}
-.site.paper{margin-top:0;padding:64px 0}.site .wrap{display:flex;justify-content:space-between;align-items:center;gap:40px}.site h2{font-size:clamp(26px,2.8vw,36px)}.site p{margin-top:10px;color:var(--soft);max-width:60ch}.site .btn{flex:none}
+.site.paper{margin-top:0;padding:72px 0}.site .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:72px;align-items:center}.site h2{font-size:clamp(28px,3.1vw,40px)}.site p{margin-top:12px;color:var(--soft);max-width:52ch}.site p a{color:var(--ink);font-weight:620}
+.site label{font-weight:620}.site form div{display:flex;gap:12px;margin-top:8px}.site input{flex:1;min-width:0;height:56px;padding:0 16px;border:1px solid #8493b0;border-radius:9px;background:#fff;font-size:17px}.site input::placeholder{color:#65738f}.site input:focus{outline:3px solid var(--blue);outline-offset:0;border-color:var(--blue)}.site form .btn{min-height:56px;background:var(--navy);color:#fff}.site form .btn:hover{background:var(--navy2)}.site form p{font-size:15px}.site form .err{color:#b3261e;font-weight:620}
 .faq{padding-top:112px}
 
 /* privacy and terms */
@@ -113,6 +114,7 @@ nav{display:flex;gap:26px;margin-left:auto;font-size:16px}nav a{text-decoration:
 .doc{max-width:760px;padding:72px 0 96px}.doc h1{font-size:clamp(36px,4.6vw,56px)}.doc h2{font-size:24px;font-stretch:104%;letter-spacing:-.01em;margin-top:40px}.doc p{margin-top:12px;color:#33415e}
 
 @media(max-width:1020px){
+  .site .wrap{grid-template-columns:minmax(0,1fr);gap:28px}
   .quiz .wrap,.trial .wrap{grid-template-columns:1fr;gap:40px}
   .hero{grid-template-columns:1fr;gap:28px;padding-top:44px}.lead{max-width:600px}
   .reader{grid-template-columns:1fr}.view{border-right:0;border-bottom:1px solid var(--line)}.sheets{margin-bottom:0}
@@ -120,7 +122,7 @@ nav{display:flex;gap:26px;margin-left:auto;font-size:16px}nav a{text-decoration:
   nav{display:none}nav.open{display:flex;flex-direction:column;gap:0;position:absolute;z-index:8;top:80px;left:0;right:0;background:var(--navy);padding:8px 24px 24px;border-top:1px solid #33425f}nav.open a{padding:13px 0;font-size:18px}
 }
 @media(max-width:760px){
-  .card{padding:24px 20px}.quiz-card{min-height:530px}.trial{padding:68px 0}.site.paper{padding:52px 0}.site .wrap{flex-direction:column;align-items:flex-start;gap:22px}.faq{padding-top:72px}.two{grid-template-columns:1fr}.doc{padding:44px 0 64px}
+  .card{padding:24px 20px}.quiz-card{min-height:530px}.trial{padding:68px 0}.site.paper{padding:56px 0}.faq{padding-top:72px}.two{grid-template-columns:1fr}.doc{padding:44px 0 64px}
   .wrap{width:calc(100% - 36px)}body{font-size:16px}
   .head{height:68px;gap:14px}nav.open{top:68px}.brand{font-size:18px;gap:8px}.mark{width:32px;height:32px}.btn.small{padding:0 13px;font-size:14px}
   .hero{padding:32px 0 34px}.acts .btn{flex:1 1 auto}
@@ -132,6 +134,7 @@ nav{display:flex;gap:26px;margin-left:auto;font-size:16px}nav a{text-decoration:
   .bill{display:flex}.bill button{flex:1;padding:0 8px;font-size:15px}
   .faq{grid-template-columns:1fr;gap:24px;padding-bottom:72px}
 }
-@media(max-width:380px){.head{gap:8px}.btn.small{padding:0 10px;font-size:13px}}
-@media(max-width:345px){.top:not(.plainhead) .btn.small{display:none}.menu{margin-left:auto}}
+@media(max-width:480px){.site form div{flex-direction:column}.site input{flex:none}}
+@media(max-width:380px){header.head{gap:0 8px}.hero h1{font-size:clamp(31px,9.3vw,34px)}.btn.small{padding:0 10px;font-size:13px}}
+@media(max-width:355px){.top:not(.plainhead) .btn.small{display:none}.menu{margin-left:auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
