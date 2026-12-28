@@ -177,6 +177,7 @@ select{padding-right:44px;cursor:pointer}select option{background:#101010;color:
 #included h2{margin-bottom:56px}
 .inc{border-bottom:1px solid #494949;padding-bottom:24px;margin-bottom:27px}.inc b{font-weight:700;font-size:26px}.inc .per{font-size:24px;line-height:1.2;text-align:right;margin:-5px 0}.inc .per small{display:block;margin-top:3px;font-size:14px;font-weight:500;color:var(--dim)}
 @media(min-width:981px) and (max-width:1439px){.inc{min-height:64px}.inc h3{font-size:clamp(25px,2.6vw,37px);white-space:nowrap}.inc .gap{gap:12px}.inc .per{font-size:clamp(16px,1.6vw,22px);white-space:nowrap}.inc .per small{font-size:13px}}
+@media(min-width:981px) and (max-width:1180px){.inc .per small{font-size:12px;letter-spacing:-.02em}.inc .gap{gap:10px}.inc h3{font-size:24px}}
 @media(max-width:375px){#included .inc h3{font-size:24px}}
 .inc-foot{margin-top:34px;padding-top:28px;gap:24px}.inc-foot a{white-space:nowrap}
 .four{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;margin-top:60px}
