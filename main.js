@@ -148,6 +148,7 @@ document.querySelectorAll('.lead-form').forEach(form => {
     e.preventDefault();
     const payload = {};
     ['name', 'email', 'company', 'phone', 'crew', 'plan', 'source', '_honey'].forEach(k => payload[k] = (data.get(k) || '').toString().trim());
+    Object.assign(payload, window.vtFrom ? { came_from: vtFrom.from, ad: vtFrom.ad || '' } : {});  // from.js
     fetch(LEAD_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
       .then(async res => {
         const out = await res.json().catch(() => ({}));
